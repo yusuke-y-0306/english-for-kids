@@ -164,3 +164,10 @@ SW が裏で取りに行くため、初回描画を待たせない。再生の�
 生成時にだけテキスト（英単語）を送り、実行時には何も送らない。再配布・商用利用の
 条件は Microsoft 側の規約を確認すること（気になる場合は piper などの完全ローカル
 TTS に差し替えられる。差し替え先は `scripts/generate-audio.mjs` の `synthesize()` だけ）。
+
+## チャンツの音声（#89）
+
+チャンツは「1 行 = 1 ファイル」で、単語とは別の木に置く
+（`public/audio/chants/<id>/<行番号>-<速さ>.mp3`）。語ごとのタイミングは
+edge-tts の WordBoundary から取り、`content/chants/_audio.json` に固定する。
+生成・検証・画面は [chants.md](chants.md) を参照。

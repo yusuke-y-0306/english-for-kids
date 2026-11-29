@@ -123,6 +123,7 @@ const steps = [
   { ciName: "Check model manifest", label: "models", cmd: "npm", args: ["run", "models:check"] },
   { ciName: "Check vocabulary content", label: "vocabulary", cmd: "npm", args: ["run", "vocabulary:check"] },
   { ciName: "Check word audio assets", label: "audio", cmd: "npm", args: ["run", "audio:check"] },
+  { ciName: "Check chant content and audio", label: "chants", cmd: "npm", args: ["run", "chants:check"] },
   { ciName: "Build", label: "build", cmd: "npm", args: ["run", "build"], needsBuild: true },
   { ciName: "Check ASR engine assets", label: "asr-assets", cmd: "node", args: ["scripts/asr-engine.mjs", "--check"], needsBuild: true },
   {

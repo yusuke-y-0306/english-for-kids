@@ -113,8 +113,20 @@ function prepareLabel(
   }
 }
 
-export default function PronunciationPanel() {
-  const [wordIndex, setWordIndex] = useState(0);
+/**
+ * `?word=cat` で 1 語を指定して開ける（チャンツの「🎤 いう」導線 — issue #89）。
+ * 語彙に無い語・指定なしは先頭から始める。URL は小文字で来るので en を正規化して照合する。
+ */
+function initialWordIndex(word: string | null): number {
+  if (!word) return 0;
+  const wanted = word.trim().toLowerCase();
+  if (!wanted) return 0;
+  const index = PRACTICE_WORDS.findIndex((item) => item.en.toLowerCase() === wanted);
+  return index >= 0 ? index : 0;
+}
+
+export default function PronunciationPanel({ initialWord = null }: { initialWord?: string | null }) {
+  const [wordIndex, setWordIndex] = useState(() => initialWordIndex(initialWord));
   const [phase, setPhase] = useState<Phase>("ready");
   const [result, setResult] = useState<Result | null>(null);
   const [decision, setDecision] = useState<Decision | null>(null);

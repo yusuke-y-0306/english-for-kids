@@ -1,0 +1,46 @@
+{
+  "id": "baby-family",
+  "en": "My Happy Family",
+  "title": "わたしの かぞく",
+  "emoji": "👨‍👩‍👧",
+  "ja": "かぞくの なまえと、できることを うたうよ。",
+  "tags": [
+    "family",
+    "verbs"
+  ],
+  "practice": "family",
+  "lines": [
+    {
+      "en": "My mother, my father.",
+      "ja": "わたしの おかあさん、おとうさん。"
+    },
+    {
+      "en": "My sister, my brother.",
+      "ja": "わたしの おねえさん、おにいさん。"
+    },
+    {
+      "en": "Baby, baby, baby!",
+      "ja": "あかちゃん、あかちゃん、あかちゃん！"
+    },
+    {
+      "en": "Mother can cook.",
+      "ja": "おかあさんは りょうりが できる。"
+    },
+    {
+      "en": "Father can read.",
+      "ja": "おとうさんは ほんが よめる。"
+    },
+    {
+      "en": "Sister can sing.",
+      "ja": "おねえさんは うたえる。"
+    },
+    {
+      "en": "Brother can run.",
+      "ja": "おにいさんは はしれる。"
+    },
+    {
+      "en": "My happy family!",
+      "ja": "たのしい わたしの かぞく！"
+    }
+  ]
+}

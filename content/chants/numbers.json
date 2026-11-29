@@ -1,0 +1,46 @@
+{
+  "id": "numbers",
+  "en": "One, Two, Three!",
+  "title": "かぞえうた",
+  "emoji": "🔢",
+  "ja": "1から 8まで、リズムで かぞえる うた。",
+  "tags": [
+    "numbers",
+    "animals"
+  ],
+  "practice": "one",
+  "lines": [
+    {
+      "en": "One, two, three!",
+      "ja": "いち、に、さん！"
+    },
+    {
+      "en": "Three, two, one!",
+      "ja": "さん、に、いち！"
+    },
+    {
+      "en": "One cat, one dog.",
+      "ja": "いっぴきの ねこ、いっぴきの いぬ。"
+    },
+    {
+      "en": "One fish, one bird.",
+      "ja": "いっぴきの さかな、いっぴきの とり。"
+    },
+    {
+      "en": "Look and see!",
+      "ja": "みて みて！"
+    },
+    {
+      "en": "One, two, three!",
+      "ja": "いち、に、さん！"
+    },
+    {
+      "en": "Four, five, six!",
+      "ja": "よん、ご、ろく！"
+    },
+    {
+      "en": "Six, seven, eight!",
+      "ja": "ろく、なな、はち！"
+    }
+  ]
+}

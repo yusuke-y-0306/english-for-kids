@@ -1,0 +1,45 @@
+{
+  "id": "actions",
+  "en": "Jump and Run",
+  "title": "からだを うごかそう",
+  "emoji": "🤸",
+  "ja": "うごきの ことばを からだで おぼえる うた。",
+  "tags": [
+    "verbs"
+  ],
+  "practice": "jump",
+  "lines": [
+    {
+      "en": "Jump, jump, jump!",
+      "ja": "ジャンプ、ジャンプ、ジャンプ！"
+    },
+    {
+      "en": "Run, run, run!",
+      "ja": "はしれ、はしれ、はしれ！"
+    },
+    {
+      "en": "Jump and run.",
+      "ja": "ジャンプして はしる。"
+    },
+    {
+      "en": "Swim, swim, swim!",
+      "ja": "およげ、およげ、およげ！"
+    },
+    {
+      "en": "Dance, dance, dance!",
+      "ja": "おどれ、おどれ、おどれ！"
+    },
+    {
+      "en": "Swim and dance.",
+      "ja": "およいで おどる。"
+    },
+    {
+      "en": "Sing and play!",
+      "ja": "うたって あそぼう！"
+    },
+    {
+      "en": "Jump, run, play!",
+      "ja": "ジャンプ、はしる、あそぶ！"
+    }
+  ]
+}

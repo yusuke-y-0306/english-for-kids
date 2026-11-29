@@ -1,0 +1,3077 @@
+{
+  "voice": "en-US-JennyNeural",
+  "rates": {
+    "normal": "-10%",
+    "slow": "-30%"
+  },
+  "chants": {
+    "actions": {
+      "lines": [
+        {
+          "normal": {
+            "src": "/audio/chants/actions/1-normal.mp3",
+            "durationMs": 1978,
+            "words": [
+              {
+                "w": "Jump",
+                "start": 106,
+                "end": 522
+              },
+              {
+                "w": "jump",
+                "start": 633,
+                "end": 1008
+              },
+              {
+                "w": "jump",
+                "start": 1119,
+                "end": 1578
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/actions/1-slow.mp3",
+            "durationMs": 2414,
+            "words": [
+              {
+                "w": "Jump",
+                "start": 121,
+                "end": 657
+              },
+              {
+                "w": "jump",
+                "start": 800,
+                "end": 1282
+              },
+              {
+                "w": "jump",
+                "start": 1425,
+                "end": 2014
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/actions/2-normal.mp3",
+            "durationMs": 2117,
+            "words": [
+              {
+                "w": "Run",
+                "start": 106,
+                "end": 522
+              },
+              {
+                "w": "run",
+                "start": 744,
+                "end": 1064
+              },
+              {
+                "w": "run",
+                "start": 1286,
+                "end": 1717
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/actions/2-slow.mp3",
+            "durationMs": 2593,
+            "words": [
+              {
+                "w": "Run",
+                "start": 121,
+                "end": 657
+              },
+              {
+                "w": "run",
+                "start": 943,
+                "end": 1354
+              },
+              {
+                "w": "run",
+                "start": 1639,
+                "end": 2193
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/actions/3-normal.mp3",
+            "durationMs": 1464,
+            "words": [
+              {
+                "w": "Jump",
+                "start": 106,
+                "end": 425
+              },
+              {
+                "w": "and",
+                "start": 439,
+                "end": 578
+              },
+              {
+                "w": "run",
+                "start": 592,
+                "end": 1064
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/actions/3-slow.mp3",
+            "durationMs": 1754,
+            "words": [
+              {
+                "w": "Jump",
+                "start": 121,
+                "end": 532
+              },
+              {
+                "w": "and",
+                "start": 550,
+                "end": 729
+              },
+              {
+                "w": "run",
+                "start": 746,
+                "end": 1354
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/actions/4-normal.mp3",
+            "durationMs": 2269,
+            "words": [
+              {
+                "w": "Swim",
+                "start": 106,
+                "end": 647
+              },
+              {
+                "w": "swim",
+                "start": 758,
+                "end": 1231
+              },
+              {
+                "w": "swim",
+                "start": 1342,
+                "end": 1869
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/actions/4-slow.mp3",
+            "durationMs": 2789,
+            "words": [
+              {
+                "w": "Swim",
+                "start": 121,
+                "end": 818
+              },
+              {
+                "w": "swim",
+                "start": 961,
+                "end": 1568
+              },
+              {
+                "w": "swim",
+                "start": 1711,
+                "end": 2389
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/actions/5-normal.mp3",
+            "durationMs": 2519,
+            "words": [
+              {
+                "w": "Dance",
+                "start": 106,
+                "end": 661
+              },
+              {
+                "w": "dance",
+                "start": 828,
+                "end": 1342
+              },
+              {
+                "w": "dance",
+                "start": 1494,
+                "end": 2119
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/actions/5-slow.mp3",
+            "durationMs": 3111,
+            "words": [
+              {
+                "w": "Dance",
+                "start": 121,
+                "end": 836
+              },
+              {
+                "w": "dance",
+                "start": 1050,
+                "end": 1711
+              },
+              {
+                "w": "dance",
+                "start": 1907,
+                "end": 2711
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/actions/6-normal.mp3",
+            "durationMs": 1631,
+            "words": [
+              {
+                "w": "Swim",
+                "start": 106,
+                "end": 453
+              },
+              {
+                "w": "and",
+                "start": 467,
+                "end": 592
+              },
+              {
+                "w": "dance",
+                "start": 606,
+                "end": 1231
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/actions/6-slow.mp3",
+            "durationMs": 1968,
+            "words": [
+              {
+                "w": "Swim",
+                "start": 121,
+                "end": 568
+              },
+              {
+                "w": "and",
+                "start": 586,
+                "end": 746
+              },
+              {
+                "w": "dance",
+                "start": 764,
+                "end": 1568
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/actions/7-normal.mp3",
+            "durationMs": 1589,
+            "words": [
+              {
+                "w": "Sing",
+                "start": 106,
+                "end": 494
+              },
+              {
+                "w": "and",
+                "start": 508,
+                "end": 619
+              },
+              {
+                "w": "play",
+                "start": 633,
+                "end": 1189
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/actions/7-slow.mp3",
+            "durationMs": 1914,
+            "words": [
+              {
+                "w": "Sing",
+                "start": 121,
+                "end": 621
+              },
+              {
+                "w": "and",
+                "start": 639,
+                "end": 782
+              },
+              {
+                "w": "play",
+                "start": 800,
+                "end": 1514
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/actions/8-normal.mp3",
+            "durationMs": 2228,
+            "words": [
+              {
+                "w": "Jump",
+                "start": 106,
+                "end": 508
+              },
+              {
+                "w": "run",
+                "start": 731,
+                "end": 1092
+              },
+              {
+                "w": "play",
+                "start": 1286,
+                "end": 1828
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/actions/8-slow.mp3",
+            "durationMs": 2736,
+            "words": [
+              {
+                "w": "Jump",
+                "start": 121,
+                "end": 639
+              },
+              {
+                "w": "run",
+                "start": 925,
+                "end": 1389
+              },
+              {
+                "w": "play",
+                "start": 1639,
+                "end": 2336
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "baby-family": {
+      "lines": [
+        {
+          "normal": {
+            "src": "/audio/chants/baby-family/1-normal.mp3",
+            "durationMs": 2144,
+            "words": [
+              {
+                "w": "My",
+                "start": 106,
+                "end": 300
+              },
+              {
+                "w": "mother",
+                "start": 314,
+                "end": 786
+              },
+              {
+                "w": "my",
+                "start": 981,
+                "end": 1119
+              },
+              {
+                "w": "father",
+                "start": 1133,
+                "end": 1744
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/baby-family/1-slow.mp3",
+            "durationMs": 2629,
+            "words": [
+              {
+                "w": "My",
+                "start": 121,
+                "end": 371
+              },
+              {
+                "w": "mother",
+                "start": 389,
+                "end": 996
+              },
+              {
+                "w": "my",
+                "start": 1246,
+                "end": 1425
+              },
+              {
+                "w": "father",
+                "start": 1443,
+                "end": 2229
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/baby-family/2-normal.mp3",
+            "durationMs": 2214,
+            "words": [
+              {
+                "w": "My",
+                "start": 106,
+                "end": 314
+              },
+              {
+                "w": "sister",
+                "start": 328,
+                "end": 897
+              },
+              {
+                "w": "my",
+                "start": 1092,
+                "end": 1231
+              },
+              {
+                "w": "brother",
+                "start": 1244,
+                "end": 1814
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/baby-family/2-slow.mp3",
+            "durationMs": 2718,
+            "words": [
+              {
+                "w": "My",
+                "start": 121,
+                "end": 389
+              },
+              {
+                "w": "sister",
+                "start": 407,
+                "end": 1139
+              },
+              {
+                "w": "my",
+                "start": 1389,
+                "end": 1568
+              },
+              {
+                "w": "brother",
+                "start": 1586,
+                "end": 2318
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/baby-family/3-normal.mp3",
+            "durationMs": 2381,
+            "words": [
+              {
+                "w": "Baby",
+                "start": 106,
+                "end": 578
+              },
+              {
+                "w": "baby",
+                "start": 800,
+                "end": 1244
+              },
+              {
+                "w": "baby",
+                "start": 1453,
+                "end": 1981
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/baby-family/3-slow.mp3",
+            "durationMs": 2932,
+            "words": [
+              {
+                "w": "Baby",
+                "start": 121,
+                "end": 729
+              },
+              {
+                "w": "baby",
+                "start": 1014,
+                "end": 1586
+              },
+              {
+                "w": "baby",
+                "start": 1854,
+                "end": 2532
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/baby-family/4-normal.mp3",
+            "durationMs": 1644,
+            "words": [
+              {
+                "w": "Mother",
+                "start": 106,
+                "end": 481
+              },
+              {
+                "w": "can",
+                "start": 494,
+                "end": 689
+              },
+              {
+                "w": "cook",
+                "start": 703,
+                "end": 1244
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/baby-family/4-slow.mp3",
+            "durationMs": 1986,
+            "words": [
+              {
+                "w": "Mother",
+                "start": 121,
+                "end": 604
+              },
+              {
+                "w": "can",
+                "start": 621,
+                "end": 871
+              },
+              {
+                "w": "cook",
+                "start": 889,
+                "end": 1586
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/baby-family/5-normal.mp3",
+            "durationMs": 1631,
+            "words": [
+              {
+                "w": "Father",
+                "start": 106,
+                "end": 564
+              },
+              {
+                "w": "can",
+                "start": 578,
+                "end": 800
+              },
+              {
+                "w": "read",
+                "start": 814,
+                "end": 1231
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/baby-family/5-slow.mp3",
+            "durationMs": 1968,
+            "words": [
+              {
+                "w": "Father",
+                "start": 121,
+                "end": 711
+              },
+              {
+                "w": "can",
+                "start": 729,
+                "end": 1014
+              },
+              {
+                "w": "read",
+                "start": 1032,
+                "end": 1568
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/baby-family/6-normal.mp3",
+            "durationMs": 1797,
+            "words": [
+              {
+                "w": "Sister",
+                "start": 106,
+                "end": 619
+              },
+              {
+                "w": "can",
+                "start": 633,
+                "end": 883
+              },
+              {
+                "w": "sing",
+                "start": 897,
+                "end": 1397
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/baby-family/6-slow.mp3",
+            "durationMs": 2182,
+            "words": [
+              {
+                "w": "Sister",
+                "start": 121,
+                "end": 782
+              },
+              {
+                "w": "can",
+                "start": 800,
+                "end": 1121
+              },
+              {
+                "w": "sing",
+                "start": 1139,
+                "end": 1782
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/baby-family/7-normal.mp3",
+            "durationMs": 1547,
+            "words": [
+              {
+                "w": "Brother",
+                "start": 106,
+                "end": 481
+              },
+              {
+                "w": "can",
+                "start": 494,
+                "end": 703
+              },
+              {
+                "w": "run",
+                "start": 717,
+                "end": 1147
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/baby-family/7-slow.mp3",
+            "durationMs": 1861,
+            "words": [
+              {
+                "w": "Brother",
+                "start": 121,
+                "end": 604
+              },
+              {
+                "w": "can",
+                "start": 621,
+                "end": 889
+              },
+              {
+                "w": "run",
+                "start": 907,
+                "end": 1461
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/baby-family/8-normal.mp3",
+            "durationMs": 1742,
+            "words": [
+              {
+                "w": "My",
+                "start": 106,
+                "end": 300
+              },
+              {
+                "w": "happy",
+                "start": 314,
+                "end": 633
+              },
+              {
+                "w": "family",
+                "start": 647,
+                "end": 1342
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/baby-family/8-slow.mp3",
+            "durationMs": 2111,
+            "words": [
+              {
+                "w": "My",
+                "start": 121,
+                "end": 371
+              },
+              {
+                "w": "happy",
+                "start": 389,
+                "end": 800
+              },
+              {
+                "w": "family",
+                "start": 818,
+                "end": 1711
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "big-bear": {
+      "lines": [
+        {
+          "normal": {
+            "src": "/audio/chants/big-bear/1-normal.mp3",
+            "durationMs": 1825,
+            "words": [
+              {
+                "w": "Big",
+                "start": 106,
+                "end": 494
+              },
+              {
+                "w": "big",
+                "start": 675,
+                "end": 911
+              },
+              {
+                "w": "bear",
+                "start": 925,
+                "end": 1425
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/big-bear/1-slow.mp3",
+            "durationMs": 2218,
+            "words": [
+              {
+                "w": "Big",
+                "start": 121,
+                "end": 621
+              },
+              {
+                "w": "big",
+                "start": 854,
+                "end": 1157
+              },
+              {
+                "w": "bear",
+                "start": 1175,
+                "end": 1818
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/big-bear/2-normal.mp3",
+            "durationMs": 2047,
+            "words": [
+              {
+                "w": "Small",
+                "start": 106,
+                "end": 731
+              },
+              {
+                "w": "small",
+                "start": 842,
+                "end": 1203
+              },
+              {
+                "w": "bird",
+                "start": 1217,
+                "end": 1647
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/big-bear/2-slow.mp3",
+            "durationMs": 2504,
+            "words": [
+              {
+                "w": "Small",
+                "start": 121,
+                "end": 925
+              },
+              {
+                "w": "small",
+                "start": 1068,
+                "end": 1532
+              },
+              {
+                "w": "bird",
+                "start": 1550,
+                "end": 2104
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/big-bear/3-normal.mp3",
+            "durationMs": 2172,
+            "words": [
+              {
+                "w": "Big",
+                "start": 106,
+                "end": 383
+              },
+              {
+                "w": "bear",
+                "start": 397,
+                "end": 856
+              },
+              {
+                "w": "small",
+                "start": 967,
+                "end": 1314
+              },
+              {
+                "w": "bird",
+                "start": 1328,
+                "end": 1772
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/big-bear/3-slow.mp3",
+            "durationMs": 2664,
+            "words": [
+              {
+                "w": "Big",
+                "start": 121,
+                "end": 479
+              },
+              {
+                "w": "bear",
+                "start": 496,
+                "end": 1086
+              },
+              {
+                "w": "small",
+                "start": 1229,
+                "end": 1675
+              },
+              {
+                "w": "bird",
+                "start": 1693,
+                "end": 2264
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/big-bear/4-normal.mp3",
+            "durationMs": 1533,
+            "words": [
+              {
+                "w": "Bear",
+                "start": 106,
+                "end": 397
+              },
+              {
+                "w": "can",
+                "start": 411,
+                "end": 606
+              },
+              {
+                "w": "walk",
+                "start": 619,
+                "end": 1133
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/big-bear/4-slow.mp3",
+            "durationMs": 1843,
+            "words": [
+              {
+                "w": "Bear",
+                "start": 121,
+                "end": 496
+              },
+              {
+                "w": "can",
+                "start": 514,
+                "end": 764
+              },
+              {
+                "w": "walk",
+                "start": 782,
+                "end": 1443
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/big-bear/5-normal.mp3",
+            "durationMs": 1617,
+            "words": [
+              {
+                "w": "Bird",
+                "start": 106,
+                "end": 411
+              },
+              {
+                "w": "can",
+                "start": 425,
+                "end": 675
+              },
+              {
+                "w": "sing",
+                "start": 689,
+                "end": 1217
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/big-bear/5-slow.mp3",
+            "durationMs": 1950,
+            "words": [
+              {
+                "w": "Bird",
+                "start": 121,
+                "end": 514
+              },
+              {
+                "w": "can",
+                "start": 532,
+                "end": 854
+              },
+              {
+                "w": "sing",
+                "start": 871,
+                "end": 1550
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/big-bear/6-normal.mp3",
+            "durationMs": 2339,
+            "words": [
+              {
+                "w": "Walk",
+                "start": 106,
+                "end": 606
+              },
+              {
+                "w": "bear",
+                "start": 772,
+                "end": 1217
+              },
+              {
+                "w": "walk",
+                "start": 1397,
+                "end": 1939
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/big-bear/6-slow.mp3",
+            "durationMs": 2879,
+            "words": [
+              {
+                "w": "Walk",
+                "start": 121,
+                "end": 764
+              },
+              {
+                "w": "bear",
+                "start": 979,
+                "end": 1550
+              },
+              {
+                "w": "walk",
+                "start": 1782,
+                "end": 2479
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/big-bear/7-normal.mp3",
+            "durationMs": 2242,
+            "words": [
+              {
+                "w": "Sing",
+                "start": 106,
+                "end": 619
+              },
+              {
+                "w": "bird",
+                "start": 786,
+                "end": 1147
+              },
+              {
+                "w": "sing",
+                "start": 1328,
+                "end": 1842
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/big-bear/7-slow.mp3",
+            "durationMs": 2754,
+            "words": [
+              {
+                "w": "Sing",
+                "start": 121,
+                "end": 782
+              },
+              {
+                "w": "bird",
+                "start": 996,
+                "end": 1461
+              },
+              {
+                "w": "sing",
+                "start": 1693,
+                "end": 2354
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/big-bear/8-normal.mp3",
+            "durationMs": 2172,
+            "words": [
+              {
+                "w": "Big",
+                "start": 106,
+                "end": 383
+              },
+              {
+                "w": "bear",
+                "start": 397,
+                "end": 856
+              },
+              {
+                "w": "small",
+                "start": 967,
+                "end": 1314
+              },
+              {
+                "w": "bird",
+                "start": 1328,
+                "end": 1772
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/big-bear/8-slow.mp3",
+            "durationMs": 2664,
+            "words": [
+              {
+                "w": "Big",
+                "start": 121,
+                "end": 479
+              },
+              {
+                "w": "bear",
+                "start": 496,
+                "end": 1086
+              },
+              {
+                "w": "small",
+                "start": 1229,
+                "end": 1675
+              },
+              {
+                "w": "bird",
+                "start": 1693,
+                "end": 2264
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "cat-and-dog": {
+      "lines": [
+        {
+          "normal": {
+            "src": "/audio/chants/cat-and-dog/1-normal.mp3",
+            "durationMs": 2436,
+            "words": [
+              {
+                "w": "Cat",
+                "start": 106,
+                "end": 592
+              },
+              {
+                "w": "cat",
+                "start": 786,
+                "end": 1272
+              },
+              {
+                "w": "cat",
+                "start": 1467,
+                "end": 2036
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/cat-and-dog/1-slow.mp3",
+            "durationMs": 3004,
+            "words": [
+              {
+                "w": "Cat",
+                "start": 121,
+                "end": 746
+              },
+              {
+                "w": "cat",
+                "start": 996,
+                "end": 1621
+              },
+              {
+                "w": "cat",
+                "start": 1871,
+                "end": 2604
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/cat-and-dog/2-normal.mp3",
+            "durationMs": 2325,
+            "words": [
+              {
+                "w": "Dog",
+                "start": 106,
+                "end": 592
+              },
+              {
+                "w": "dog",
+                "start": 800,
+                "end": 1231
+              },
+              {
+                "w": "dog",
+                "start": 1439,
+                "end": 1925
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/cat-and-dog/2-slow.mp3",
+            "durationMs": 2861,
+            "words": [
+              {
+                "w": "Dog",
+                "start": 121,
+                "end": 746
+              },
+              {
+                "w": "dog",
+                "start": 1014,
+                "end": 1568
+              },
+              {
+                "w": "dog",
+                "start": 1836,
+                "end": 2461
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/cat-and-dog/3-normal.mp3",
+            "durationMs": 1492,
+            "words": [
+              {
+                "w": "Cat",
+                "start": 106,
+                "end": 411
+              },
+              {
+                "w": "and",
+                "start": 425,
+                "end": 550
+              },
+              {
+                "w": "dog",
+                "start": 564,
+                "end": 1092
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/cat-and-dog/3-slow.mp3",
+            "durationMs": 1789,
+            "words": [
+              {
+                "w": "Cat",
+                "start": 121,
+                "end": 514
+              },
+              {
+                "w": "and",
+                "start": 532,
+                "end": 693
+              },
+              {
+                "w": "dog",
+                "start": 711,
+                "end": 1389
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/cat-and-dog/4-normal.mp3",
+            "durationMs": 1492,
+            "words": [
+              {
+                "w": "Cat",
+                "start": 106,
+                "end": 439
+              },
+              {
+                "w": "can",
+                "start": 453,
+                "end": 647
+              },
+              {
+                "w": "run",
+                "start": 661,
+                "end": 1092
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/cat-and-dog/4-slow.mp3",
+            "durationMs": 1789,
+            "words": [
+              {
+                "w": "Cat",
+                "start": 121,
+                "end": 550
+              },
+              {
+                "w": "can",
+                "start": 568,
+                "end": 818
+              },
+              {
+                "w": "run",
+                "start": 836,
+                "end": 1389
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/cat-and-dog/5-normal.mp3",
+            "durationMs": 1519,
+            "words": [
+              {
+                "w": "Dog",
+                "start": 106,
+                "end": 425
+              },
+              {
+                "w": "can",
+                "start": 439,
+                "end": 633
+              },
+              {
+                "w": "jump",
+                "start": 647,
+                "end": 1119
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/cat-and-dog/5-slow.mp3",
+            "durationMs": 1825,
+            "words": [
+              {
+                "w": "Dog",
+                "start": 121,
+                "end": 532
+              },
+              {
+                "w": "can",
+                "start": 550,
+                "end": 800
+              },
+              {
+                "w": "jump",
+                "start": 818,
+                "end": 1425
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/cat-and-dog/6-normal.mp3",
+            "durationMs": 2269,
+            "words": [
+              {
+                "w": "Run",
+                "start": 106,
+                "end": 564
+              },
+              {
+                "w": "cat",
+                "start": 772,
+                "end": 1231
+              },
+              {
+                "w": "run",
+                "start": 1453,
+                "end": 1869
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/cat-and-dog/6-slow.mp3",
+            "durationMs": 2789,
+            "words": [
+              {
+                "w": "Run",
+                "start": 121,
+                "end": 711
+              },
+              {
+                "w": "cat",
+                "start": 979,
+                "end": 1568
+              },
+              {
+                "w": "run",
+                "start": 1854,
+                "end": 2389
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/cat-and-dog/7-normal.mp3",
+            "durationMs": 2144,
+            "words": [
+              {
+                "w": "Jump",
+                "start": 106,
+                "end": 536
+              },
+              {
+                "w": "dog",
+                "start": 703,
+                "end": 1147
+              },
+              {
+                "w": "jump",
+                "start": 1286,
+                "end": 1744
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/cat-and-dog/7-slow.mp3",
+            "durationMs": 2629,
+            "words": [
+              {
+                "w": "Jump",
+                "start": 121,
+                "end": 675
+              },
+              {
+                "w": "dog",
+                "start": 889,
+                "end": 1461
+              },
+              {
+                "w": "jump",
+                "start": 1639,
+                "end": 2229
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/cat-and-dog/8-normal.mp3",
+            "durationMs": 2117,
+            "words": [
+              {
+                "w": "Cat",
+                "start": 106,
+                "end": 425
+              },
+              {
+                "w": "and",
+                "start": 439,
+                "end": 564
+              },
+              {
+                "w": "dog",
+                "start": 578,
+                "end": 1036
+              },
+              {
+                "w": "play",
+                "start": 1189,
+                "end": 1717
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/cat-and-dog/8-slow.mp3",
+            "durationMs": 2593,
+            "words": [
+              {
+                "w": "Cat",
+                "start": 121,
+                "end": 532
+              },
+              {
+                "w": "and",
+                "start": 550,
+                "end": 711
+              },
+              {
+                "w": "dog",
+                "start": 729,
+                "end": 1318
+              },
+              {
+                "w": "play",
+                "start": 1514,
+                "end": 2193
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "colors": {
+      "lines": [
+        {
+          "normal": {
+            "src": "/audio/chants/colors/1-normal.mp3",
+            "durationMs": 2033,
+            "words": [
+              {
+                "w": "Red",
+                "start": 106,
+                "end": 522
+              },
+              {
+                "w": "red",
+                "start": 731,
+                "end": 1022
+              },
+              {
+                "w": "red",
+                "start": 1231,
+                "end": 1633
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/colors/1-slow.mp3",
+            "durationMs": 2486,
+            "words": [
+              {
+                "w": "Red",
+                "start": 121,
+                "end": 657
+              },
+              {
+                "w": "red",
+                "start": 925,
+                "end": 1300
+              },
+              {
+                "w": "red",
+                "start": 1568,
+                "end": 2086
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/colors/2-normal.mp3",
+            "durationMs": 2464,
+            "words": [
+              {
+                "w": "Blue",
+                "start": 106,
+                "end": 619
+              },
+              {
+                "w": "blue",
+                "start": 842,
+                "end": 1314
+              },
+              {
+                "w": "blue",
+                "start": 1550,
+                "end": 2064
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/colors/2-slow.mp3",
+            "durationMs": 3039,
+            "words": [
+              {
+                "w": "Blue",
+                "start": 121,
+                "end": 782
+              },
+              {
+                "w": "blue",
+                "start": 1068,
+                "end": 1675
+              },
+              {
+                "w": "blue",
+                "start": 1979,
+                "end": 2639
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/colors/3-normal.mp3",
+            "durationMs": 2367,
+            "words": [
+              {
+                "w": "Red",
+                "start": 106,
+                "end": 397
+              },
+              {
+                "w": "hat",
+                "start": 411,
+                "end": 814
+              },
+              {
+                "w": "blue",
+                "start": 994,
+                "end": 1244
+              },
+              {
+                "w": "socks",
+                "start": 1258,
+                "end": 1967
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/colors/3-slow.mp3",
+            "durationMs": 2914,
+            "words": [
+              {
+                "w": "Red",
+                "start": 121,
+                "end": 496
+              },
+              {
+                "w": "hat",
+                "start": 514,
+                "end": 1032
+              },
+              {
+                "w": "blue",
+                "start": 1264,
+                "end": 1586
+              },
+              {
+                "w": "socks",
+                "start": 1604,
+                "end": 2514
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/colors/4-normal.mp3",
+            "durationMs": 2492,
+            "words": [
+              {
+                "w": "Green",
+                "start": 106,
+                "end": 425
+              },
+              {
+                "w": "shirt",
+                "start": 439,
+                "end": 925
+              },
+              {
+                "w": "yellow",
+                "start": 1092,
+                "end": 1411
+              },
+              {
+                "w": "shoes",
+                "start": 1425,
+                "end": 2092
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/colors/4-slow.mp3",
+            "durationMs": 3075,
+            "words": [
+              {
+                "w": "Green",
+                "start": 121,
+                "end": 532
+              },
+              {
+                "w": "shirt",
+                "start": 550,
+                "end": 1175
+              },
+              {
+                "w": "yellow",
+                "start": 1389,
+                "end": 1800
+              },
+              {
+                "w": "shoes",
+                "start": 1818,
+                "end": 2675
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/colors/5-normal.mp3",
+            "durationMs": 2325,
+            "words": [
+              {
+                "w": "Black",
+                "start": 106,
+                "end": 508
+              },
+              {
+                "w": "cat",
+                "start": 522,
+                "end": 994
+              },
+              {
+                "w": "white",
+                "start": 1189,
+                "end": 1467
+              },
+              {
+                "w": "bird",
+                "start": 1481,
+                "end": 1925
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/colors/5-slow.mp3",
+            "durationMs": 2861,
+            "words": [
+              {
+                "w": "Black",
+                "start": 121,
+                "end": 639
+              },
+              {
+                "w": "cat",
+                "start": 657,
+                "end": 1264
+              },
+              {
+                "w": "white",
+                "start": 1514,
+                "end": 1871
+              },
+              {
+                "w": "bird",
+                "start": 1889,
+                "end": 2461
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/colors/6-normal.mp3",
+            "durationMs": 2269,
+            "words": [
+              {
+                "w": "Pink",
+                "start": 106,
+                "end": 411
+              },
+              {
+                "w": "dress",
+                "start": 425,
+                "end": 869
+              },
+              {
+                "w": "orange",
+                "start": 994,
+                "end": 1369
+              },
+              {
+                "w": "bag",
+                "start": 1383,
+                "end": 1869
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/colors/6-slow.mp3",
+            "durationMs": 2789,
+            "words": [
+              {
+                "w": "Pink",
+                "start": 121,
+                "end": 514
+              },
+              {
+                "w": "dress",
+                "start": 532,
+                "end": 1104
+              },
+              {
+                "w": "orange",
+                "start": 1264,
+                "end": 1746
+              },
+              {
+                "w": "bag",
+                "start": 1764,
+                "end": 2389
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/colors/7-normal.mp3",
+            "durationMs": 2283,
+            "words": [
+              {
+                "w": "Red",
+                "start": 106,
+                "end": 536
+              },
+              {
+                "w": "blue",
+                "start": 703,
+                "end": 1217
+              },
+              {
+                "w": "green",
+                "start": 1342,
+                "end": 1883
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/colors/7-slow.mp3",
+            "durationMs": 2807,
+            "words": [
+              {
+                "w": "Red",
+                "start": 121,
+                "end": 675
+              },
+              {
+                "w": "blue",
+                "start": 889,
+                "end": 1550
+              },
+              {
+                "w": "green",
+                "start": 1711,
+                "end": 2407
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/colors/8-normal.mp3",
+            "durationMs": 1297,
+            "words": [
+              {
+                "w": "Look",
+                "start": 106,
+                "end": 369
+              },
+              {
+                "w": "at",
+                "start": 383,
+                "end": 494
+              },
+              {
+                "w": "me",
+                "start": 508,
+                "end": 897
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/colors/8-slow.mp3",
+            "durationMs": 1539,
+            "words": [
+              {
+                "w": "Look",
+                "start": 121,
+                "end": 461
+              },
+              {
+                "w": "at",
+                "start": 479,
+                "end": 621
+              },
+              {
+                "w": "me",
+                "start": 639,
+                "end": 1139
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "home": {
+      "lines": [
+        {
+          "normal": {
+            "src": "/audio/chants/home/1-normal.mp3",
+            "durationMs": 1450,
+            "words": [
+              {
+                "w": "In",
+                "start": 106,
+                "end": 286
+              },
+              {
+                "w": "my",
+                "start": 300,
+                "end": 467
+              },
+              {
+                "w": "house",
+                "start": 481,
+                "end": 1050
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/home/1-slow.mp3",
+            "durationMs": 1736,
+            "words": [
+              {
+                "w": "In",
+                "start": 121,
+                "end": 354
+              },
+              {
+                "w": "my",
+                "start": 371,
+                "end": 586
+              },
+              {
+                "w": "house",
+                "start": 604,
+                "end": 1336
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/home/2-normal.mp3",
+            "durationMs": 1339,
+            "words": [
+              {
+                "w": "On",
+                "start": 106,
+                "end": 286
+              },
+              {
+                "w": "my",
+                "start": 300,
+                "end": 453
+              },
+              {
+                "w": "bed",
+                "start": 467,
+                "end": 939
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/home/2-slow.mp3",
+            "durationMs": 1593,
+            "words": [
+              {
+                "w": "On",
+                "start": 121,
+                "end": 354
+              },
+              {
+                "w": "my",
+                "start": 371,
+                "end": 568
+              },
+              {
+                "w": "bed",
+                "start": 586,
+                "end": 1193
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/home/3-normal.mp3",
+            "durationMs": 1533,
+            "words": [
+              {
+                "w": "Under",
+                "start": 106,
+                "end": 397
+              },
+              {
+                "w": "the",
+                "start": 411,
+                "end": 522
+              },
+              {
+                "w": "table",
+                "start": 536,
+                "end": 1133
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/home/3-slow.mp3",
+            "durationMs": 1843,
+            "words": [
+              {
+                "w": "Under",
+                "start": 121,
+                "end": 496
+              },
+              {
+                "w": "the",
+                "start": 514,
+                "end": 657
+              },
+              {
+                "w": "table",
+                "start": 675,
+                "end": 1443
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/home/4-normal.mp3",
+            "durationMs": 1436,
+            "words": [
+              {
+                "w": "Near",
+                "start": 106,
+                "end": 383
+              },
+              {
+                "w": "the",
+                "start": 397,
+                "end": 522
+              },
+              {
+                "w": "door",
+                "start": 536,
+                "end": 1036
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/home/4-slow.mp3",
+            "durationMs": 1718,
+            "words": [
+              {
+                "w": "Near",
+                "start": 121,
+                "end": 479
+              },
+              {
+                "w": "the",
+                "start": 496,
+                "end": 657
+              },
+              {
+                "w": "door",
+                "start": 675,
+                "end": 1318
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/home/5-normal.mp3",
+            "durationMs": 1464,
+            "words": [
+              {
+                "w": "On",
+                "start": 106,
+                "end": 286
+              },
+              {
+                "w": "the",
+                "start": 300,
+                "end": 411
+              },
+              {
+                "w": "sofa",
+                "start": 425,
+                "end": 1064
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/home/5-slow.mp3",
+            "durationMs": 1754,
+            "words": [
+              {
+                "w": "On",
+                "start": 121,
+                "end": 354
+              },
+              {
+                "w": "the",
+                "start": 371,
+                "end": 514
+              },
+              {
+                "w": "sofa",
+                "start": 532,
+                "end": 1354
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/home/6-normal.mp3",
+            "durationMs": 1464,
+            "words": [
+              {
+                "w": "By",
+                "start": 106,
+                "end": 286
+              },
+              {
+                "w": "the",
+                "start": 300,
+                "end": 425
+              },
+              {
+                "w": "window",
+                "start": 439,
+                "end": 1064
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/home/6-slow.mp3",
+            "durationMs": 1754,
+            "words": [
+              {
+                "w": "By",
+                "start": 121,
+                "end": 354
+              },
+              {
+                "w": "the",
+                "start": 371,
+                "end": 532
+              },
+              {
+                "w": "window",
+                "start": 550,
+                "end": 1354
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/home/7-normal.mp3",
+            "durationMs": 1297,
+            "words": [
+              {
+                "w": "In",
+                "start": 106,
+                "end": 258
+              },
+              {
+                "w": "the",
+                "start": 272,
+                "end": 369
+              },
+              {
+                "w": "cup",
+                "start": 383,
+                "end": 897
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/home/7-slow.mp3",
+            "durationMs": 1539,
+            "words": [
+              {
+                "w": "In",
+                "start": 121,
+                "end": 318
+              },
+              {
+                "w": "the",
+                "start": 336,
+                "end": 461
+              },
+              {
+                "w": "cup",
+                "start": 479,
+                "end": 1139
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/home/8-normal.mp3",
+            "durationMs": 1506,
+            "words": [
+              {
+                "w": "Look",
+                "start": 106,
+                "end": 411
+              },
+              {
+                "w": "and",
+                "start": 425,
+                "end": 564
+              },
+              {
+                "w": "see",
+                "start": 578,
+                "end": 1106
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/home/8-slow.mp3",
+            "durationMs": 1807,
+            "words": [
+              {
+                "w": "Look",
+                "start": 121,
+                "end": 514
+              },
+              {
+                "w": "and",
+                "start": 532,
+                "end": 711
+              },
+              {
+                "w": "see",
+                "start": 729,
+                "end": 1407
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "numbers": {
+      "lines": [
+        {
+          "normal": {
+            "src": "/audio/chants/numbers/1-normal.mp3",
+            "durationMs": 2256,
+            "words": [
+              {
+                "w": "One",
+                "start": 106,
+                "end": 550
+              },
+              {
+                "w": "two",
+                "start": 744,
+                "end": 1161
+              },
+              {
+                "w": "three",
+                "start": 1369,
+                "end": 1856
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/numbers/1-slow.mp3",
+            "durationMs": 2771,
+            "words": [
+              {
+                "w": "One",
+                "start": 121,
+                "end": 693
+              },
+              {
+                "w": "two",
+                "start": 943,
+                "end": 1479
+              },
+              {
+                "w": "three",
+                "start": 1746,
+                "end": 2371
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/numbers/2-normal.mp3",
+            "durationMs": 2269,
+            "words": [
+              {
+                "w": "Three",
+                "start": 106,
+                "end": 619
+              },
+              {
+                "w": "two",
+                "start": 800,
+                "end": 1189
+              },
+              {
+                "w": "one",
+                "start": 1411,
+                "end": 1869
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/numbers/2-slow.mp3",
+            "durationMs": 2789,
+            "words": [
+              {
+                "w": "Three",
+                "start": 121,
+                "end": 782
+              },
+              {
+                "w": "two",
+                "start": 1014,
+                "end": 1514
+              },
+              {
+                "w": "one",
+                "start": 1800,
+                "end": 2389
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/numbers/3-normal.mp3",
+            "durationMs": 2339,
+            "words": [
+              {
+                "w": "One",
+                "start": 106,
+                "end": 439
+              },
+              {
+                "w": "cat",
+                "start": 453,
+                "end": 925
+              },
+              {
+                "w": "one",
+                "start": 1119,
+                "end": 1397
+              },
+              {
+                "w": "dog",
+                "start": 1411,
+                "end": 1939
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/numbers/3-slow.mp3",
+            "durationMs": 2879,
+            "words": [
+              {
+                "w": "One",
+                "start": 121,
+                "end": 550
+              },
+              {
+                "w": "cat",
+                "start": 568,
+                "end": 1175
+              },
+              {
+                "w": "one",
+                "start": 1425,
+                "end": 1782
+              },
+              {
+                "w": "dog",
+                "start": 1800,
+                "end": 2479
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/numbers/4-normal.mp3",
+            "durationMs": 2256,
+            "words": [
+              {
+                "w": "One",
+                "start": 106,
+                "end": 439
+              },
+              {
+                "w": "fish",
+                "start": 453,
+                "end": 981
+              },
+              {
+                "w": "one",
+                "start": 1106,
+                "end": 1383
+              },
+              {
+                "w": "bird",
+                "start": 1397,
+                "end": 1856
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/numbers/4-slow.mp3",
+            "durationMs": 2771,
+            "words": [
+              {
+                "w": "One",
+                "start": 121,
+                "end": 550
+              },
+              {
+                "w": "fish",
+                "start": 568,
+                "end": 1246
+              },
+              {
+                "w": "one",
+                "start": 1407,
+                "end": 1764
+              },
+              {
+                "w": "bird",
+                "start": 1782,
+                "end": 2371
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/numbers/5-normal.mp3",
+            "durationMs": 1506,
+            "words": [
+              {
+                "w": "Look",
+                "start": 106,
+                "end": 411
+              },
+              {
+                "w": "and",
+                "start": 425,
+                "end": 564
+              },
+              {
+                "w": "see",
+                "start": 578,
+                "end": 1106
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/numbers/5-slow.mp3",
+            "durationMs": 1807,
+            "words": [
+              {
+                "w": "Look",
+                "start": 121,
+                "end": 514
+              },
+              {
+                "w": "and",
+                "start": 532,
+                "end": 711
+              },
+              {
+                "w": "see",
+                "start": 729,
+                "end": 1407
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/numbers/6-normal.mp3",
+            "durationMs": 2256,
+            "words": [
+              {
+                "w": "One",
+                "start": 106,
+                "end": 550
+              },
+              {
+                "w": "two",
+                "start": 744,
+                "end": 1161
+              },
+              {
+                "w": "three",
+                "start": 1369,
+                "end": 1856
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/numbers/6-slow.mp3",
+            "durationMs": 2771,
+            "words": [
+              {
+                "w": "One",
+                "start": 121,
+                "end": 693
+              },
+              {
+                "w": "two",
+                "start": 943,
+                "end": 1479
+              },
+              {
+                "w": "three",
+                "start": 1746,
+                "end": 2371
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/numbers/7-normal.mp3",
+            "durationMs": 2603,
+            "words": [
+              {
+                "w": "Four",
+                "start": 106,
+                "end": 758
+              },
+              {
+                "w": "five",
+                "start": 897,
+                "end": 1383
+              },
+              {
+                "w": "six",
+                "start": 1606,
+                "end": 2203
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/numbers/7-slow.mp3",
+            "durationMs": 3218,
+            "words": [
+              {
+                "w": "Four",
+                "start": 121,
+                "end": 961
+              },
+              {
+                "w": "five",
+                "start": 1139,
+                "end": 1764
+              },
+              {
+                "w": "six",
+                "start": 2050,
+                "end": 2818
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/numbers/8-normal.mp3",
+            "durationMs": 2492,
+            "words": [
+              {
+                "w": "Six",
+                "start": 106,
+                "end": 689
+              },
+              {
+                "w": "seven",
+                "start": 953,
+                "end": 1467
+              },
+              {
+                "w": "eight",
+                "start": 1633,
+                "end": 2092
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/numbers/8-slow.mp3",
+            "durationMs": 3075,
+            "words": [
+              {
+                "w": "Six",
+                "start": 121,
+                "end": 871
+              },
+              {
+                "w": "seven",
+                "start": 1211,
+                "end": 1871
+              },
+              {
+                "w": "eight",
+                "start": 2086,
+                "end": 2675
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "sun-up": {
+      "lines": [
+        {
+          "normal": {
+            "src": "/audio/chants/sun-up/1-normal.mp3",
+            "durationMs": 2686,
+            "words": [
+              {
+                "w": "Sun",
+                "start": 106,
+                "end": 633
+              },
+              {
+                "w": "sun",
+                "start": 800,
+                "end": 1244
+              },
+              {
+                "w": "up",
+                "start": 1425,
+                "end": 1675
+              },
+              {
+                "w": "up",
+                "start": 1897,
+                "end": 2286
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/sun-up/1-slow.mp3",
+            "durationMs": 3325,
+            "words": [
+              {
+                "w": "Sun",
+                "start": 121,
+                "end": 800
+              },
+              {
+                "w": "sun",
+                "start": 1014,
+                "end": 1586
+              },
+              {
+                "w": "up",
+                "start": 1818,
+                "end": 2139
+              },
+              {
+                "w": "up",
+                "start": 2425,
+                "end": 2925
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/sun-up/2-normal.mp3",
+            "durationMs": 2325,
+            "words": [
+              {
+                "w": "Sun",
+                "start": 106,
+                "end": 439
+              },
+              {
+                "w": "is",
+                "start": 453,
+                "end": 592
+              },
+              {
+                "w": "up",
+                "start": 606,
+                "end": 897
+              },
+              {
+                "w": "sun",
+                "start": 1119,
+                "end": 1397
+              },
+              {
+                "w": "is",
+                "start": 1411,
+                "end": 1550
+              },
+              {
+                "w": "up",
+                "start": 1564,
+                "end": 1925
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/sun-up/2-slow.mp3",
+            "durationMs": 2861,
+            "words": [
+              {
+                "w": "Sun",
+                "start": 121,
+                "end": 550
+              },
+              {
+                "w": "is",
+                "start": 568,
+                "end": 746
+              },
+              {
+                "w": "up",
+                "start": 764,
+                "end": 1139
+              },
+              {
+                "w": "sun",
+                "start": 1425,
+                "end": 1782
+              },
+              {
+                "w": "is",
+                "start": 1800,
+                "end": 1979
+              },
+              {
+                "w": "up",
+                "start": 1996,
+                "end": 2461
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/sun-up/3-normal.mp3",
+            "durationMs": 2283,
+            "words": [
+              {
+                "w": "Red",
+                "start": 106,
+                "end": 425
+              },
+              {
+                "w": "sky",
+                "start": 439,
+                "end": 911
+              },
+              {
+                "w": "blue",
+                "start": 1106,
+                "end": 1328
+              },
+              {
+                "w": "sky",
+                "start": 1342,
+                "end": 1883
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/sun-up/3-slow.mp3",
+            "durationMs": 2807,
+            "words": [
+              {
+                "w": "Red",
+                "start": 121,
+                "end": 532
+              },
+              {
+                "w": "sky",
+                "start": 550,
+                "end": 1157
+              },
+              {
+                "w": "blue",
+                "start": 1407,
+                "end": 1693
+              },
+              {
+                "w": "sky",
+                "start": 1711,
+                "end": 2407
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/sun-up/4-normal.mp3",
+            "durationMs": 1533,
+            "words": [
+              {
+                "w": "Look",
+                "start": 106,
+                "end": 342
+              },
+              {
+                "w": "at",
+                "start": 356,
+                "end": 453
+              },
+              {
+                "w": "the",
+                "start": 467,
+                "end": 564
+              },
+              {
+                "w": "sun",
+                "start": 578,
+                "end": 1133
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/sun-up/4-slow.mp3",
+            "durationMs": 1843,
+            "words": [
+              {
+                "w": "Look",
+                "start": 121,
+                "end": 425
+              },
+              {
+                "w": "at",
+                "start": 443,
+                "end": 568
+              },
+              {
+                "w": "the",
+                "start": 586,
+                "end": 711
+              },
+              {
+                "w": "sun",
+                "start": 729,
+                "end": 1443
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/sun-up/5-normal.mp3",
+            "durationMs": 2575,
+            "words": [
+              {
+                "w": "Sun",
+                "start": 106,
+                "end": 439
+              },
+              {
+                "w": "is",
+                "start": 453,
+                "end": 578
+              },
+              {
+                "w": "hot",
+                "start": 592,
+                "end": 994
+              },
+              {
+                "w": "sun",
+                "start": 1217,
+                "end": 1494
+              },
+              {
+                "w": "is",
+                "start": 1508,
+                "end": 1647
+              },
+              {
+                "w": "hot",
+                "start": 1661,
+                "end": 2175
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/sun-up/5-slow.mp3",
+            "durationMs": 3182,
+            "words": [
+              {
+                "w": "Sun",
+                "start": 121,
+                "end": 550
+              },
+              {
+                "w": "is",
+                "start": 568,
+                "end": 729
+              },
+              {
+                "w": "hot",
+                "start": 746,
+                "end": 1264
+              },
+              {
+                "w": "sun",
+                "start": 1550,
+                "end": 1907
+              },
+              {
+                "w": "is",
+                "start": 1925,
+                "end": 2104
+              },
+              {
+                "w": "hot",
+                "start": 2121,
+                "end": 2782
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/sun-up/6-normal.mp3",
+            "durationMs": 2575,
+            "words": [
+              {
+                "w": "Hot",
+                "start": 106,
+                "end": 564
+              },
+              {
+                "w": "hot",
+                "start": 772,
+                "end": 1147
+              },
+              {
+                "w": "red",
+                "start": 1383,
+                "end": 1633
+              },
+              {
+                "w": "sun.",
+                "start": 1647,
+                "end": 2175
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/sun-up/6-slow.mp3",
+            "durationMs": 3182,
+            "words": [
+              {
+                "w": "Hot",
+                "start": 121,
+                "end": 711
+              },
+              {
+                "w": "hot",
+                "start": 979,
+                "end": 1461
+              },
+              {
+                "w": "red",
+                "start": 1764,
+                "end": 2086
+              },
+              {
+                "w": "sun.",
+                "start": 2104,
+                "end": 2782
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/sun-up/7-normal.mp3",
+            "durationMs": 2575,
+            "words": [
+              {
+                "w": "Sun",
+                "start": 106,
+                "end": 647
+              },
+              {
+                "w": "sun",
+                "start": 828,
+                "end": 1286
+              },
+              {
+                "w": "go",
+                "start": 1453,
+                "end": 1633
+              },
+              {
+                "w": "down",
+                "start": 1647,
+                "end": 2175
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/sun-up/7-slow.mp3",
+            "durationMs": 3182,
+            "words": [
+              {
+                "w": "Sun",
+                "start": 121,
+                "end": 818
+              },
+              {
+                "w": "sun",
+                "start": 1050,
+                "end": 1639
+              },
+              {
+                "w": "go",
+                "start": 1854,
+                "end": 2086
+              },
+              {
+                "w": "down",
+                "start": 2104,
+                "end": 2782
+              }
+            ]
+          }
+        },
+        {
+          "normal": {
+            "src": "/audio/chants/sun-up/8-normal.mp3",
+            "durationMs": 1839,
+            "words": [
+              {
+                "w": "See",
+                "start": 106,
+                "end": 383
+              },
+              {
+                "w": "you",
+                "start": 397,
+                "end": 717
+              },
+              {
+                "w": "sun",
+                "start": 911,
+                "end": 1439
+              }
+            ]
+          },
+          "slow": {
+            "src": "/audio/chants/sun-up/8-slow.mp3",
+            "durationMs": 2236,
+            "words": [
+              {
+                "w": "See",
+                "start": 121,
+                "end": 479
+              },
+              {
+                "w": "you",
+                "start": 496,
+                "end": 907
+              },
+              {
+                "w": "sun",
+                "start": 1157,
+                "end": 1836
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
