@@ -8,7 +8,8 @@ export type FeatureIconName =
   | "puzzle"
   | "mic"
   | "game"
-  | "chart";
+  | "chart"
+  | "music";
 
 export default function FeatureIcon({
   name,
@@ -67,6 +68,15 @@ export default function FeatureIcon({
           <rect x="18" y="6" width="12" height="22" rx="6" fill="#ff8fb0" stroke="#e0638b" />
           <path d="M11 22a13 13 0 0 0 26 0" stroke="#e0638b" />
           <path d="M24 35v7M17 42h14" stroke="#a17bf0" />
+        </svg>
+      );
+    case "music":
+      return (
+        <svg {...common}>
+          <path d="M20 34V13l16-3v19" fill="#fff8ec" stroke="#6a4bb5" />
+          <circle cx="15" cy="35" r="5" fill="#c9b3f5" stroke="#6a4bb5" />
+          <circle cx="31" cy="30" r="5" fill="#c9b3f5" stroke="#6a4bb5" />
+          <path d="M20 18l16-3" stroke="#ff8fb0" />
         </svg>
       );
     case "game":

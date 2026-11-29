@@ -1,0 +1,46 @@
+{
+  "id": "sun-up",
+  "en": "Sun Up!",
+  "title": "おひさま おはよう",
+  "emoji": "☀️",
+  "ja": "あさ、おひさまが のぼる うた。",
+  "tags": [
+    "weather",
+    "colors"
+  ],
+  "practice": "sun",
+  "lines": [
+    {
+      "en": "Sun, sun, up, up!",
+      "ja": "おひさま、おひさま、のぼれ のぼれ！"
+    },
+    {
+      "en": "Sun is up, sun is up.",
+      "ja": "おひさまが でた、おひさまが でた。"
+    },
+    {
+      "en": "Red sky, blue sky.",
+      "ja": "あかい そら、あおい そら。"
+    },
+    {
+      "en": "Look at the sun!",
+      "ja": "おひさまを みて！"
+    },
+    {
+      "en": "Sun is hot, sun is hot.",
+      "ja": "おひさまは あつい、あつい。"
+    },
+    {
+      "en": "Hot, hot, red sun.",
+      "ja": "あつい あつい あかい おひさま。"
+    },
+    {
+      "en": "Sun, sun, go down.",
+      "ja": "おひさま、しずんで いこう。"
+    },
+    {
+      "en": "See you, sun!",
+      "ja": "またね、おひさま！"
+    }
+  ]
+}

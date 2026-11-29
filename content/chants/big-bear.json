@@ -1,0 +1,47 @@
+{
+  "id": "big-bear",
+  "en": "Big Bear, Small Bird",
+  "title": "おおきな くま、ちいさな とり",
+  "emoji": "🐻",
+  "ja": "おおきいのと ちいさいのを くらべる うた。",
+  "tags": [
+    "animals",
+    "adjectives",
+    "verbs"
+  ],
+  "practice": "bear",
+  "lines": [
+    {
+      "en": "Big, big bear.",
+      "ja": "おおきい おおきい くま。"
+    },
+    {
+      "en": "Small, small bird.",
+      "ja": "ちいさい ちいさい とり。"
+    },
+    {
+      "en": "Big bear, small bird.",
+      "ja": "おおきな くま、ちいさな とり。"
+    },
+    {
+      "en": "Bear can walk.",
+      "ja": "くまは あるける。"
+    },
+    {
+      "en": "Bird can sing.",
+      "ja": "とりは うたえる。"
+    },
+    {
+      "en": "Walk, bear, walk!",
+      "ja": "あるけ、くま、あるけ！"
+    },
+    {
+      "en": "Sing, bird, sing!",
+      "ja": "うたえ、とり、うたえ！"
+    },
+    {
+      "en": "Big bear, small bird.",
+      "ja": "おおきな くま、ちいさな とり。"
+    }
+  ]
+}

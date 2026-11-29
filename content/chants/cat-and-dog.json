@@ -1,0 +1,46 @@
+{
+  "id": "cat-and-dog",
+  "en": "Cat and Dog",
+  "title": "ねこと いぬ",
+  "emoji": "🐱",
+  "ja": "ねこと いぬが はしって あそぶ うた。",
+  "tags": [
+    "animals",
+    "verbs"
+  ],
+  "practice": "cat",
+  "lines": [
+    {
+      "en": "Cat, cat, cat!",
+      "ja": "ねこ、ねこ、ねこ！"
+    },
+    {
+      "en": "Dog, dog, dog!",
+      "ja": "いぬ、いぬ、いぬ！"
+    },
+    {
+      "en": "Cat and dog.",
+      "ja": "ねこと いぬ。"
+    },
+    {
+      "en": "Cat can run.",
+      "ja": "ねこは はしれる。"
+    },
+    {
+      "en": "Dog can jump.",
+      "ja": "いぬは ジャンプできる。"
+    },
+    {
+      "en": "Run, cat, run!",
+      "ja": "はしれ、ねこ、はしれ！"
+    },
+    {
+      "en": "Jump, dog, jump!",
+      "ja": "とべ、いぬ、とべ！"
+    },
+    {
+      "en": "Cat and dog, play!",
+      "ja": "ねこと いぬ、あそぼう！"
+    }
+  ]
+}

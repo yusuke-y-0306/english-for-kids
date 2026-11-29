@@ -36,6 +36,12 @@ export default function SiteHeader() {
               カード
             </Link>
             <Link
+              href="/chants"
+              className="hidden rounded-full px-3 py-2 text-sm font-extrabold text-[#5b4a3c] transition hover:bg-white hover:text-ink sm:inline-block sm:px-4"
+            >
+              チャンツ
+            </Link>
+            <Link
               href="/build"
               className="hidden rounded-full px-3 py-2 text-sm font-extrabold text-[#5b4a3c] transition hover:bg-white hover:text-ink sm:inline-block sm:px-4"
             >

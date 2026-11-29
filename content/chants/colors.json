@@ -1,0 +1,47 @@
+{
+  "id": "colors",
+  "en": "Red, Blue, Green",
+  "title": "いろの うた",
+  "emoji": "🎨",
+  "ja": "いろを つなげて おぼえる うた。",
+  "tags": [
+    "colors",
+    "clothes",
+    "animals"
+  ],
+  "practice": "red",
+  "lines": [
+    {
+      "en": "Red, red, red!",
+      "ja": "あか、あか、あか！"
+    },
+    {
+      "en": "Blue, blue, blue!",
+      "ja": "あお、あお、あお！"
+    },
+    {
+      "en": "Red hat, blue socks.",
+      "ja": "あかい ぼうし、あおい くつした。"
+    },
+    {
+      "en": "Green shirt, yellow shoes.",
+      "ja": "みどりの シャツ、きいろい くつ。"
+    },
+    {
+      "en": "Black cat, white bird.",
+      "ja": "くろい ねこ、しろい とり。"
+    },
+    {
+      "en": "Pink dress, orange bag.",
+      "ja": "ピンクの ワンピース、オレンジの かばん。"
+    },
+    {
+      "en": "Red, blue, green!",
+      "ja": "あか、あお、みどり！"
+    },
+    {
+      "en": "Look at me!",
+      "ja": "わたしを みて！"
+    }
+  ]
+}

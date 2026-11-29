@@ -22,6 +22,8 @@
     "vocabulary:check": "node scripts/vocabulary-check.mjs",
     "audio:generate": "node scripts/generate-audio.mjs",
     "audio:check": "node scripts/audio-check.mjs",
+    "chants:generate": "node scripts/generate-chants.mjs",
+    "chants:check": "node scripts/chants-check.mjs",
     "bench:asr:words": "node scripts/asr-bench/words.mjs",
     "bench:asr:moonshine": "node scripts/asr-bench/moonshine.mjs",
     "bench:asr:report": "node scripts/asr-bench/report.mjs",

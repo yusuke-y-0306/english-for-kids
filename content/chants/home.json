@@ -1,0 +1,46 @@
+{
+  "id": "home",
+  "en": "In My House",
+  "title": "いえの なか",
+  "emoji": "🏠",
+  "ja": "in / on / under を からだで おぼえる うた。",
+  "tags": [
+    "home",
+    "prepositions"
+  ],
+  "practice": "window",
+  "lines": [
+    {
+      "en": "In my house.",
+      "ja": "わたしの いえの なか。"
+    },
+    {
+      "en": "On my bed.",
+      "ja": "わたしの ベッドの うえ。"
+    },
+    {
+      "en": "Under the table.",
+      "ja": "テーブルの した。"
+    },
+    {
+      "en": "Near the door.",
+      "ja": "ドアの ちかく。"
+    },
+    {
+      "en": "On the sofa.",
+      "ja": "ソファの うえ。"
+    },
+    {
+      "en": "By the window.",
+      "ja": "まどの そば。"
+    },
+    {
+      "en": "In the cup.",
+      "ja": "コップの なか。"
+    },
+    {
+      "en": "Look and see!",
+      "ja": "みて みて！"
+    }
+  ]
+}

@@ -54,6 +54,16 @@ const features: Feature[] = [
     ring: "#e0b21c",
   },
   {
+    icon: "music",
+    title: "チャンツ",
+    en: "Chants",
+    desc: "リズムに のって、うたで ことばを おぼえよう。",
+    href: "/chants",
+    bg: "bg-[#e9fbf5]",
+    ink: "text-[#0f6b53]",
+    ring: "#4fd1a5",
+  },
+  {
     icon: "puzzle",
     title: "単語ならべかえ",
     en: "Word Builder",
