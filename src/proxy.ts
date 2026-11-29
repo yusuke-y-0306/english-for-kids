@@ -59,15 +59,28 @@ function isLoopbackHost(hostname: string): boolean {
 }
 
 /**
- * 端末内推論エンジン (Moonshine) を動かすページ — issue #2
+ * 端末内推論エンジン (Moonshine) を動かすページと、その Worker — issue #2
  *
  * エンジンの embind 糊は `new Function` で関数を組み立てるため、
  * `'unsafe-eval'` が無いと **EvalError で止まる** (エラーも画面に出ず、
- * 「モデルを よみこみ中…」のまま固まる)。`'unsafe-eval'` は CSP を大きく
- * 弱めるので、**この経路だけ**に許可する。
+ * 「モデルを よみこみ中…」のまま固まる)。
+ *
+ * **ページだけでは足りない**: Worker の CSP は文書の CSP を継承せず、
+ * *ワーカースクリプト自身のレスポンスヘッダ* から作られる。pthread の Worker は
+ * `/asr/moonshine/moonshine.mjs` を読み込むので、この経路にも許可が要る。
+ * 無いとエンジン初期化の途中で
+ * `EvalError: Refused to evaluate a string as JavaScript…` で落ちる
+ * (2026-11-30 の実機報告。準備中の表示のまま止まり、画面に赤いエラーが出る)。
+ *
+ * `'unsafe-eval'` は CSP を大きく弱めるので、**この 2 経路だけ**に許可する。
+ * `/asr/` はビルド時に配る第 1 者製の静的ファイルだけ (個人情報は無い)。
  */
 function allowEvalPath(pathname: string): boolean {
-  return pathname === "/pronunciation" || pathname.startsWith("/pronunciation/");
+  return (
+    pathname === "/pronunciation" ||
+    pathname.startsWith("/pronunciation/") ||
+    pathname.startsWith("/asr/")
+  );
 }
 
 /** cookie の `Secure` を付けるか (session.ts の isSecureRequest と同じ判定) */

@@ -46,13 +46,20 @@ object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';
 - **`'wasm-unsafe-eval'` は必須**。無いと WASM のコンパイルが失敗し、推論だけが
   **無言で**死ぬ (例外は出ず、コンソールに 1 行出るだけ)。だから `npm run headers:check` で
   存在を固定している。
-- **`/pronunciation` だけ `'unsafe-eval'` を足している** (issue #2)。端末内推論エンジン
+- **`/pronunciation` と `/asr/` だけ `'unsafe-eval'` を足している** (issue #2)。端末内推論エンジン
   (Moonshine) の embind 糊が関数を `new Function(...)` で組み立てるため、無いと
   `EvalError: Refused to evaluate a string as JavaScript …` で止まる — しかも
   画面には出ず「モデルを よみこみ中…」のまま固まる (2026-11-18 の実機報告)。
-  `'unsafe-eval'` は CSP を大きく弱めるので、**許可するのはこの経路だけ**に絞り、
-  `npm run headers:check` で「他のページに漏れていないこと」を固定している。
+  ページだけでは足りない: **Worker の CSP は文書を継承せず、ワーカースクリプト自身の
+  レスポンスヘッダから作られる**。pthread の Worker が読む
+  `/asr/moonshine/moonshine.mjs` にも許可が要る (2026-11-30 の実機報告)。
+  `'unsafe-eval'` は CSP を大きく弱めるので、**許可するのはこの 2 経路だけ**に絞り、
+  `npm run headers:check` でページ側と Worker 側の両方を固定している。
   エンジンを使う画面 (`WasmWarmup`) もこのページにだけ置く。
+- **クライアント遷移では文書の CSP は変わらない** (`next/link`)。遷移元のページに
+  `'unsafe-eval'` が無ければ、`/pronunciation` の文書も eval 不可のままになる。
+  いまはエンジンが文書コンテキストで eval を使わないので動いているが、使うように
+  なったらこの導線は full reload (`<a>`) にする必要がある。
 - **`connect-src` が「音声もテキストも外部に送っていない」ことの機械的な証明**になる
   (issue #2 レビュー 高-3)。唯一の外部オリジンはモデル配信元で、しかも
   **モデルのディレクトリまで**絞ってある。値は `src/lib/speech/model-origin.ts` と
@@ -75,6 +82,8 @@ BASE_URL=http://127.0.0.1:3100 npm run headers:check
 - `connect-src` にモデル配信元以外が増えたら失敗
 - inline script に nonce が付いていなければ失敗
 - 外部オリジンの `<script src>` があれば失敗
+- 推論エンジンの Worker スクリプト (`/asr/moonshine/moonshine.mjs`) に
+  `'unsafe-eval'` が無ければ失敗
 
 **必ず `next start` (production build) に対して実行する**。`next dev` は HMR 用に
 `'unsafe-eval'` と `ws://` を足しているので、本番の姿を映さない。
