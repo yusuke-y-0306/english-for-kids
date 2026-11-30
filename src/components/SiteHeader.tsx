@@ -42,6 +42,12 @@ export default function SiteHeader() {
               チャンツ
             </Link>
             <Link
+              href="/books"
+              className="hidden rounded-full px-3 py-2 text-sm font-extrabold text-[#5b4a3c] transition hover:bg-white hover:text-ink sm:inline-block sm:px-4"
+            >
+              えほん
+            </Link>
+            <Link
               href="/build"
               className="hidden rounded-full px-3 py-2 text-sm font-extrabold text-[#5b4a3c] transition hover:bg-white hover:text-ink sm:inline-block sm:px-4"
             >

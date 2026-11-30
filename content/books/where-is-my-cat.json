@@ -1,0 +1,19 @@
+{
+  "id": "where-is-my-cat",
+  "en": "Where Is My Cat?",
+  "title": "ねこは どこ？",
+  "emoji": "🐱",
+  "ja": "ねこを さがしながら、in / on / under / behind を くりかえす おはなし。",
+  "tags": ["prepositions", "animals"],
+  "level": "pre-a1",
+  "pages": [
+    { "emoji": "🐱", "en": "Where is my cat?", "ja": "ねこは どこ？" },
+    { "emoji": "📦", "en": "Is it in the box?", "ja": "はこの なか？" },
+    { "emoji": "🛏️", "en": "Is it on the bed?", "ja": "ベッドの うえ？" },
+    { "emoji": "🪑", "en": "Is it under the table?", "ja": "テーブルの した？" },
+    { "emoji": "🚪", "en": "Is it behind the door?", "ja": "ドアの うしろ？" },
+    { "emoji": "🪟", "en": "Is it by the window?", "ja": "まどの そば？" },
+    { "emoji": "👀", "en": "Look! It is my cat!", "ja": "みて！ わたしの ねこだ！" },
+    { "emoji": "😴", "en": "My cat is on my bed.", "ja": "ねこは ベッドの うえで ねているよ。" }
+  ]
+}

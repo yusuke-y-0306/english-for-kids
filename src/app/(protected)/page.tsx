@@ -5,8 +5,10 @@ import FeatureIcon, { type FeatureIconName } from "@/components/FeatureIcon";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getUserContent } from "@/lib/auth/content";
 import { pickDailyWord, todayInTokyo } from "@/lib/daily";
+import { books } from "@/lib/books";
 import { todayKey } from "@/lib/progress/day";
 import { normalizeProgressState } from "@/lib/progress/state";
+import { summarizeBooks } from "@/lib/progress/summary";
 import { streakOf } from "@/lib/progress/streak";
 
 type Feature = {
@@ -64,6 +66,16 @@ const features: Feature[] = [
     ring: "#4fd1a5",
   },
   {
+    icon: "story",
+    title: "えほん",
+    en: "Picture Books",
+    desc: "みじかい おはなしを、1 ページずつ よんでみよう。",
+    href: "/books",
+    bg: "bg-[#f3f0e8]",
+    ink: "text-[#7a5a2e]",
+    ring: "#c9a227",
+  },
+  {
     icon: "puzzle",
     title: "単語ならべかえ",
     en: "Word Builder",
@@ -115,7 +127,12 @@ export default async function Home() {
   const content = await getUserContent(user.id);
   const daily = pickDailyWord(user.id, todayInTokyo());
   /* ホームの小さなバッジ (#69)。今日まだでも続いていれば「きょうも やろう」 */
-  const streak = streakOf(normalizeProgressState(content.data.progress).days, todayKey());
+  const progressState = normalizeProgressState(content.data.progress);
+  const streak = streakOf(progressState.days, todayKey());
+  const bookProgress = summarizeBooks(
+    progressState.books,
+    books.map((book) => book.id),
+  );
   const streakBadge = streak.studiedToday
     ? { icon: "🔥", text: `${streak.current} 日 れんぞく` }
     : streak.current > 0
@@ -157,6 +174,18 @@ export default async function Home() {
               </span>
               {streakBadge.text}
             </Link>
+
+            {bookProgress.read > 0 && (
+              <Link
+                href="/books"
+                className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#cfeab7] bg-[#eef7e2] px-3 py-2 text-xs font-extrabold text-[#3f6b1f] transition hover:-translate-y-0.5 hover:border-[#a9d789]"
+              >
+                <span aria-hidden className="text-base">
+                  📚
+                </span>
+                {bookProgress.read} さつ よんだ
+              </Link>
+            )}
 
             <div className="flex items-center gap-3 rounded-2xl bg-[#fff8e1] px-3 py-2">
               <span aria-hidden className="text-2xl">

@@ -1,9 +1,11 @@
 import { getUserContent, updateUserContent } from "@/lib/auth/content";
 import { withUserLock } from "@/lib/store/lock";
 import {
+  applyBookRead,
   applyCardView,
   applyQuizRound,
   normalizeProgressState,
+  type BookReadInput,
   type CardViewInput,
   type ProgressState,
   type QuizRoundInput,
@@ -84,6 +86,20 @@ export async function recordCardView(
   input: CardViewInput,
 ): Promise<{ state: ProgressState; duplicate: boolean }> {
   const { state, changed } = await mutateProgress(userId, (current) => applyCardView(current, input));
+  return { state, duplicate: !changed };
+}
+
+/**
+ * 絵本を 1 冊読み終えたことを記録する — issue #91
+ *
+ * `duplicate: true` は「もう読んだ本だった」= 何も足していない。
+ * クライアントは成功として扱ってよい (再読や再送で冊数が水増しされない)。
+ */
+export async function recordBookRead(
+  userId: string,
+  input: BookReadInput,
+): Promise<{ state: ProgressState; duplicate: boolean }> {
+  const { state, changed } = await mutateProgress(userId, (current) => applyBookRead(current, input));
   return { state, duplicate: !changed };
 }
 

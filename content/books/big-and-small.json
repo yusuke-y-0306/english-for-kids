@@ -1,0 +1,21 @@
+{
+  "id": "big-and-small",
+  "en": "Big and Small",
+  "title": "おおきいの ちいさいの",
+  "emoji": "🐻",
+  "ja": "どうぶつと いっしょに、はんたいの ことばを おぼえる おはなし。",
+  "tags": ["adjectives", "animals"],
+  "level": "pre-a1",
+  "pages": [
+    { "emoji": "🐻", "en": "The bear is big.", "ja": "くまは おおきい。" },
+    { "emoji": "🐦", "en": "The bird is small.", "ja": "とりは ちいさい。" },
+    { "emoji": "🐶", "en": "The dog is fast.", "ja": "いぬは はやい。" },
+    { "emoji": "🐟", "en": "The fish is slow.", "ja": "さかなは おそい。" },
+    { "emoji": "🐘", "en": "The elephant is tall.", "ja": "ぞうは せが たかい。" },
+    { "emoji": "🐰", "en": "The rabbit is short.", "ja": "うさぎは せが ひくい。" },
+    { "emoji": "😊", "en": "The cat is happy.", "ja": "ねこは うれしそう。" },
+    { "emoji": "🦁", "en": "The lion is sad.", "ja": "ライオンは かなしい。" },
+    { "emoji": "⚖️", "en": "Big and small, fast and slow.", "ja": "おおきいの ちいさいの、はやいの おそいの。" },
+    { "emoji": "👀", "en": "Look at the bear and the bird!", "ja": "くまと とりを みて！" }
+  ]
+}

@@ -87,10 +87,12 @@ describe("normalizeProgressState", () => {
           quiz: { rounds: 1, correct: 6, total: 8 },
           pronunciation: { attempts: 2, ok: 1 },
           cards: { views: 0 },
+          books: { read: 0 },
         },
       },
       words: { "cat-a": { correct: 1, wrong: 1, lastAt: NOW } },
       cards: {},
+      books: {},
       quizRoundIds: [],
       quizAnswerIds: [],
       cardEventIds: [],
@@ -573,8 +575,8 @@ describe("longestStreak — 保存する最長記録 (#69)", () => {
 
   test("画面を開いただけの日 (すべて 0) は数えない", () => {
     const days = {
-      "2026-11-01": { quiz: { rounds: 0, correct: 0, total: 0 }, pronunciation: { attempts: 0, ok: 0 }, cards: { views: 0 } },
-      "2026-11-02": { quiz: { rounds: 1, correct: 1, total: 1 }, pronunciation: { attempts: 0, ok: 0 }, cards: { views: 0 } },
+      "2026-11-01": { quiz: { rounds: 0, correct: 0, total: 0 }, pronunciation: { attempts: 0, ok: 0 }, cards: { views: 0 }, books: { read: 0 } },
+      "2026-11-02": { quiz: { rounds: 1, correct: 1, total: 1 }, pronunciation: { attempts: 0, ok: 0 }, cards: { views: 0 }, books: { read: 0 } },
     };
     assert.equal(longestStreakOf(days), 1);
   });
