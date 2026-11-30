@@ -5,6 +5,7 @@ import test, { describe } from "node:test";
 
 import { chantAudioPath } from "../../src/lib/audio/chant-assets.ts";
 import { buildChants } from "../../src/lib/chants/load.ts";
+import { pickPracticeWord } from "../../src/lib/chants/practice.ts";
 import {
   activeWordIndex,
   lineEndMs,
@@ -211,4 +212,48 @@ describe("実コンテンツ", () => {
     );
     assert.deepEqual([...new Set(referenced)].sort(), names);
   });
+
+  test("実コンテンツ: home / baby-family が前置詞・my を指さない", async () => {
+    const { chants } = await loadReal();
+    const byLower = new Map();
+    for (const category of (await import("../../src/lib/words.ts")).categories) {
+      for (const word of category.words) {
+        if (!byLower.has(word.en.toLowerCase())) {
+          byLower.set(word.en.toLowerCase(), { en: word.en, pos: word.pos });
+        }
+      }
+    }
+    const home = chants.find((c) => c.id === "home");
+    const family = chants.find((c) => c.id === "baby-family");
+    assert.ok(home && family);
+    assert.deepEqual(
+      home.lines.map((line) => pickPracticeWord(line.tokens, byLower)),
+      ["house", "bed", "table", "door", "sofa", "window", "cup", "look"],
+    );
+    assert.equal(pickPracticeWord(family.lines[0].tokens, byLower), "mother");
+  });
+});
+
+describe("発音練習に送る語 (pickPracticeWord)", () => {
+  const vocab = new Map([
+    ["my", { en: "my", pos: "function" }],
+    ["in", { en: "in", pos: "preposition" }],
+    ["mother", { en: "mother", pos: "noun" }],
+    ["house", { en: "house", pos: "noun" }],
+    ["run", { en: "run", pos: "verb" }],
+  ]);
+
+  test("機能語より内容語を優先する", () => {
+    assert.equal(pickPracticeWord(["My", "mother"], vocab), "mother");
+    assert.equal(pickPracticeWord(["In", "my", "house"], vocab), "house");
+  });
+
+  test("内容語が無ければ最初に当たった語を返す", () => {
+    assert.equal(pickPracticeWord(["In", "my"], vocab), "in");
+  });
+
+  test("語彙に無い語しか無ければ null", () => {
+    assert.equal(pickPracticeWord(["Zzz", "qqq"], vocab), null);
+  });
+
 });

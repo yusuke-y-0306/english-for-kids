@@ -40,4 +40,34 @@ test.describe("チャンツ", () => {
     await page.goto("/");
     await expect(page.getByRole("link", { name: /チャンツ/ }).first()).toBeVisible();
   });
+
+  /**
+   * Service Worker が有効な状態でも音が鳴ること — issue #89
+   *
+   * SW は `/audio/` を横取りしていたが、<audio> の初回取得は Range 付き (206) で、
+   * Cache API は 206 を保存できない。`cache.put` の TypeError が respondWith ごと
+   * 失敗し、音が一切鳴らなかった (カラオケのハイライトも止まる)。
+   * 上のテストは SW が activate する前なので、この経路を通っていなかった。
+   */
+  test("Service Worker が有効でも行の音声が鳴り、語がハイライトされる", async ({ page }) => {
+    await page.goto("/chants");
+    await page.evaluate(async () => {
+      await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+    });
+    await page.waitForFunction(
+      async () => (await navigator.serviceWorker.getRegistration())?.active?.state === "activated",
+      null,
+      { timeout: 60_000 },
+    );
+    await page.reload();
+    await page.waitForFunction(() => navigator.serviceWorker.controller !== null, null, {
+      timeout: 15_000,
+    });
+
+    await page.locator("main ul > li > button").first().click();
+    await page.getByRole("button", { name: "1 ぎょうめを きく" }).click();
+    await expect(
+      page.locator('[data-testid="chant-word"][aria-current="true"]').first(),
+    ).toBeVisible({ timeout: 10_000 });
+  });
 });

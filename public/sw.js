@@ -2,8 +2,9 @@
  * 単語音声のオフラインキャッシュ — issue #84
  *
  * 目的は「電波が無くても カードの よみあげが 鳴る」ことだけ。
- * **`/audio/` 以外には一切干渉しない** (Next の資産や API のキャッシュ戦略は
- * ここでは触らない)。アプリ本体のオフライン化は別の話として扱う。
+ * 対象は **単語音声 `/audio/words/` だけ**。チャンツの音声 (`/audio/chants/`) は
+ * 1 行ずつ別ファイルで数も多いので、ここでは横取りしない (issue #89)。
+ * Next の資産や API のキャッシュ戦略は触らない。アプリ本体のオフライン化も別の話。
  *
  * - install: `index.json` に並ぶ音声をまとめて取る (失敗しても install は続ける)
  * - fetch: キャッシュ優先。裏で取り直して更新する (stale-while-revalidate)
@@ -12,7 +13,7 @@
  */
 
 const CACHE_NAME = "efk-word-audio-v1";
-const AUDIO_PREFIX = "/audio/";
+const AUDIO_PREFIX = "/audio/words/";
 const INDEX_URL = "/audio/words/index.json";
 
 /**
@@ -114,9 +115,19 @@ self.addEventListener("fetch", (event) => {
         return cached;
       }
 
+      /*
+       * Range リクエスト (音声の初回取得はほぼこれ) は **キャッシュに保存できない**。
+       * Cache API は 206 を拒否するので、`cache.put` の TypeError が
+       * respondWith ごと失敗し、音が **一切鳴らない** (チャンツの再生と
+       * カラオケ表示が止まった真因 — issue #89)。
+       * 素通しして、ブラウザに任せる。
+       */
       const response = await fetch(request);
-      if (response.ok) {
-        await cache.put(request, response.clone());
+      const cacheable =
+        response.status === 200 && !request.headers.has("range");
+      if (cacheable) {
+        // 保存できなくても再生は続ける (キャッシュは「あれば得」程度)
+        await cache.put(request, response.clone()).catch(() => undefined);
       }
       return response;
     })(),
