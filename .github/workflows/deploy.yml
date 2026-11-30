@@ -29,6 +29,9 @@ jobs:
     name: deploy to VPS (ssh)
     runs-on: ubuntu-latest
     steps:
+      # NOTE: 起動待ちは **最大 30 秒ポーリング**する (2026-11-30 の #132 で、
+      #   `sleep 2` + 1 回の curl では足りず、起動前に healthcheck が走って
+      #   ロールバックした)。失敗時はサービスログを出してから戻す。
       # NOTE: ビルド前に `.next` を消す。VPS 上に古い `.next/dev/types/validator.ts` が
       #   残っていると、削除したルート (例: /api/auth/users) を参照して `next build` の
       #   型チェックが落ちる (2026-11-04 の #56 デプロイ失敗)。CI はクリーンな checkout
@@ -50,7 +53,7 @@ jobs:
               -o StrictHostKeyChecking=accept-new \
               -o ServerAliveInterval=30 \
               "${VPS_USER}@${VPS_HOST}" \
-              'set -euo pipefail; export XDG_RUNTIME_DIR="/run/user/$(id -u)"; cd "$HOME/apps/english-for-kids"; git fetch --prune origin; git reset --hard origin/main; rm -rf .next-build; npm ci; NEXT_DIST_DIR=.next-build npm run build; systemctl --user stop english-for-kids.service; rm -rf .next-prev; mv .next .next-prev; if ! mv .next-build .next; then mv .next-prev .next; systemctl --user start english-for-kids.service; exit 1; fi; systemctl --user start english-for-kids.service; sleep 2; if ! curl -fsS -o /dev/null http://127.0.0.1:3000/; then echo "healthcheck failed - rolling back" >&2; systemctl --user stop english-for-kids.service; rm -rf .next; mv .next-prev .next; systemctl --user start english-for-kids.service; exit 1; fi; rm -rf .next-prev; echo "deploy OK"; url_from_log() { journalctl --user -u cloudflared-quick -o cat --no-pager 2>/dev/null | grep -Eo "https://[a-z0-9-]+\.trycloudflare\.com" | tail -1; }; URL=$(url_from_log || true); if [ -z "${URL}" ] || ! curl -fsS -o /dev/null --max-time 10 "${URL}/login"; then echo "stale tunnel URL (${URL:-none}) - restarting cloudflared-quick"; systemctl --user restart cloudflared-quick; URL=""; for _ in $(seq 1 20); do sleep 3; URL=$(url_from_log || true); if [ -n "${URL}" ] && curl -fsS -o /dev/null --max-time 10 "${URL}/login"; then break; fi; URL=""; done; fi; if [ -z "${URL}" ]; then echo "tunnel URL not available" >&2; else echo "SITE_URL=${URL}"; fi' \
+              'set -euo pipefail; export XDG_RUNTIME_DIR="/run/user/$(id -u)"; cd "$HOME/apps/english-for-kids"; git fetch --prune origin; git reset --hard origin/main; rm -rf .next-build; npm ci; NEXT_DIST_DIR=.next-build npm run build; systemctl --user stop english-for-kids.service; rm -rf .next-prev; mv .next .next-prev; if ! mv .next-build .next; then mv .next-prev .next; systemctl --user start english-for-kids.service; exit 1; fi; systemctl --user start english-for-kids.service; healthy=0; for _ in $(seq 1 30); do if curl -fsS -o /dev/null http://127.0.0.1:3000/; then healthy=1; break; fi; sleep 1; done; if [ "$healthy" -ne 1 ]; then echo "healthcheck failed after 30s - rolling back" >&2; journalctl --user -u english-for-kids.service -n 40 --no-pager >&2 || true; systemctl --user stop english-for-kids.service; rm -rf .next; mv .next-prev .next; systemctl --user start english-for-kids.service; exit 1; fi; rm -rf .next-prev; echo "deploy OK"; url_from_log() { journalctl --user -u cloudflared-quick -o cat --no-pager 2>/dev/null | grep -Eo "https://[a-z0-9-]+\.trycloudflare\.com" | tail -1; }; URL=$(url_from_log || true); if [ -z "${URL}" ] || ! curl -fsS -o /dev/null --max-time 10 "${URL}/login"; then echo "stale tunnel URL (${URL:-none}) - restarting cloudflared-quick"; systemctl --user restart cloudflared-quick; URL=""; for _ in $(seq 1 20); do sleep 3; URL=$(url_from_log || true); if [ -n "${URL}" ] && curl -fsS -o /dev/null --max-time 10 "${URL}/login"; then break; fi; URL=""; done; fi; if [ -z "${URL}" ]; then echo "tunnel URL not available" >&2; else echo "SITE_URL=${URL}"; fi' \
               | tee /tmp/deploy.log
 
           # 公開URLは quick tunnel 由来で再起動ごとに変わる。デプロイのたびに
