@@ -12,6 +12,8 @@
  *  - connect-src にモデル配信元以外の外部オリジンが増えたら失敗
  *  - inline script に nonce が付いていなければ失敗 (hydration が壊れる)
  *  - 同一オリジン以外の <script src> があれば失敗
+ *  - 推論エンジンの Worker スクリプトに 'unsafe-eval' が無ければ失敗
+ *    (Worker の CSP は文書ではなく **スクリプト自身のレスポンス**から作られる)
  *
  * ブラウザでの確認 (CSP 違反 0 件 / crossOriginIsolated) は docs/security-headers.md の手順。
  */
@@ -187,6 +189,38 @@ async function main() {
       external.length === 0,
       `${label} 外部オリジンの script が無い (${srcs.length} 件すべて同一オリジン)`,
     );
+  }
+
+  /*
+   * 推論エンジンの Worker スクリプト — issue #2
+   *
+   * Worker の CSP は **文書の CSP を継承せず、ワーカースクリプト自身の
+   * レスポンスヘッダ** から作られる。ここに 'unsafe-eval' が無いと、pthread の
+   * Worker 内で embind 糊の `new Function` が EvalError になり、発音練習が
+   * 「エンジンを かくにん中…」で止まる。ページ側だけ許可しても足りない。
+   */
+  {
+    const path = "/asr/moonshine/moonshine.mjs";
+    const res = await fetch(`${BASE}${path}`);
+    const label = `${path} (${res.status})`;
+    check(res.ok, `${label} エンジンの Worker スクリプトが配信されている`);
+    const csp = res.headers.get("content-security-policy");
+    check(csp !== null, `${label} content-security-policy がある`);
+    if (csp) {
+      const scriptSrc = directivesOf(csp).get("script-src") ?? [];
+      check(
+        scriptSrc.includes("'unsafe-eval'"),
+        `${label} script-src 'unsafe-eval' (Worker の new Function 用)`,
+      );
+      check(
+        scriptSrc.includes("'wasm-unsafe-eval'"),
+        `${label} script-src 'wasm-unsafe-eval' (WASM 用)`,
+      );
+      check(
+        !scriptSrc.includes("'unsafe-inline'"),
+        `${label} script-src に 'unsafe-inline' が無い`,
+      );
+    }
   }
 
   for (const line of passes) console.log(`  ok   ${line}`);
