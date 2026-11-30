@@ -14,6 +14,7 @@ import { isMuted, subscribeMuted } from "@/lib/audio/settings";
 import { chants, findChant } from "@/lib/chants";
 import { activeWordIndex, lineProgress } from "@/lib/chants/karaoke";
 import type { ChantLine } from "@/lib/chants/load";
+import { pickPracticeWord, type PracticeCandidate } from "@/lib/chants/practice";
 import { categories } from "@/lib/words";
 
 /**
@@ -48,21 +49,17 @@ function displayParts(line: ChantLine): string[] {
   return spaced.length === line.tokens.length ? spaced : line.tokens;
 }
 
-/** 発音練習へ送る語。行の語のうち、既存語彙にあるものを 1 つ選ぶ */
-const WORD_BY_LOWER = new Map<string, string>();
+/** 発音練習へ送る語。行の語のうち、既存語彙にあるものを 1 つ選ぶ (内容語優先) */
+const WORD_BY_LOWER = new Map<string, PracticeCandidate>();
 for (const category of categories) {
   for (const word of category.words) {
     const key = word.en.toLowerCase();
-    if (!WORD_BY_LOWER.has(key)) WORD_BY_LOWER.set(key, word.en);
+    if (!WORD_BY_LOWER.has(key)) WORD_BY_LOWER.set(key, { en: word.en, pos: word.pos });
   }
 }
 
 function practiceWordFor(line: ChantLine): string | null {
-  for (const token of line.tokens) {
-    const found = WORD_BY_LOWER.get(token.toLowerCase());
-    if (found) return found;
-  }
-  return null;
+  return pickPracticeWord(line.tokens, WORD_BY_LOWER);
 }
 
 export default function ChantsPanel() {
