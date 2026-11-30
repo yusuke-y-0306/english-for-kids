@@ -4,10 +4,13 @@ import { allWordIds, categories } from "@/lib/words";
 import { dayKeyOf } from "./day";
 import { normalizeProgressState } from "./state";
 import { streakOf } from "./streak";
+import { books as bookCatalog } from "@/lib/books";
 import {
+  summarizeBooks,
   summarizeCategories,
   summarizeDaily,
   summarizeWords,
+  type BookProgress,
   type CategoryProgress,
   type DailySlice,
   type WordMastery,
@@ -42,6 +45,8 @@ export type ProgressSnapshot = {
   categories: CategoryProgress[];
   /** 発音の累計 (正は発音ストア。#66 の分担) */
   pronunciation: { totalAttempts: number; lastAttemptAt: string | null };
+  /** 絵本の読了 (issue #91) */
+  books: BookProgress;
 };
 
 export type SnapshotOptions = {
@@ -87,5 +92,6 @@ export async function loadProgressSnapshot(
       totalAttempts: pronunciation.totalAttempts,
       lastAttemptAt: pronunciation.lastAttemptAt,
     },
+    books: summarizeBooks(state.books, bookCatalog.map((book) => book.id)),
   };
 }

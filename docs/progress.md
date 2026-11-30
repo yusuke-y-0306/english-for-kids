@@ -9,9 +9,10 @@
 
 | キー | 内容 |
 |---|---|
-| `days["YYYY-MM-DD"]` | その日の `quiz.rounds / correct / total`、`pronunciation.attempts / ok`、`cards.views` |
+| `days["YYYY-MM-DD"]` | その日の `quiz.rounds / correct / total`、`pronunciation.attempts / ok`、`cards.views`、`books.read`（#91） |
 | `words[wordId]` | 単語ごとの `correct / wrong / lastAt`（クイズの正誤 + 移行時の発音シード。下記 #66） |
 | `cards[wordId]` | 単語ごとの `views / lastAt`（カードで意味を見た回数。クイズの正誤とは別勘定） |
+| `books[bookId]` | 絵本を読み終えた日時（`readAt`）。絵本 ID が冪等キー（#91） |
 | `quizRoundIds` | 直近に **完走した** クイズの `roundId`（ラウンド数の冪等キー。新しい順・最大 32 件） |
 | `quizAnswerIds` | 直近に記録したクイズの `answerId`（1 問ぶんの冪等キー。新しい順・最大 256 件） |
 | `cardEventIds` | 直近に記録したカード閲覧の `eventId`（冪等キー。新しい順・最大 64 件） |

@@ -54,6 +54,7 @@ export type DayLike = {
   quiz?: { rounds?: number; correct?: number; total?: number } | undefined;
   pronunciation?: { attempts?: number; ok?: number } | undefined;
   cards?: { views?: number } | undefined;
+  books?: { read?: number } | undefined;
 };
 
 export type DayMap = Record<string, DayLike | null | undefined>;
@@ -99,6 +100,7 @@ export type DailySlice = {
   };
   pronunciation: { attempts: number; ok: number };
   cards: { views: number };
+  books: { read: number };
   /** その日に何かしら学習したか (グラフの棒を出すかの判定) */
   studied: boolean;
 };
@@ -111,6 +113,7 @@ function sliceOf(input: ProgressInput, day: string): DailySlice {
   const attempts = num(entry?.pronunciation?.attempts);
   const ok = Math.min(num(entry?.pronunciation?.ok), attempts);
   const cardViews = num(entry?.cards?.views);
+  const booksRead = num(entry?.books?.read);
   return {
     day,
     quiz: {
@@ -121,8 +124,9 @@ function sliceOf(input: ProgressInput, day: string): DailySlice {
     },
     pronunciation: { attempts, ok },
     cards: { views: cardViews },
-    /* クイズは 1 問でも解けば学習した日 (ラウンド完走を待たない。#76) */
-    studied: total > 0 || rounds > 0 || attempts > 0 || cardViews > 0,
+    books: { read: booksRead },
+    /* クイズは 1 問でも解けば学習した日 (ラウンド完走を待たない。#76)。絵本も同じ */
+    studied: total > 0 || rounds > 0 || attempts > 0 || cardViews > 0 || booksRead > 0,
   };
 }
 
@@ -303,4 +307,33 @@ export function summarizeCategories(
       unseen: Math.max(0, total - mastered - learning),
     };
   });
+}
+
+/** 絵本の読了集計 — issue #91 */
+export type BookProgress = {
+  /** 読み終えた冊数（1 冊 = 1。再読は数えない） */
+  read: number;
+  /** 用意されている冊数 */
+  total: number;
+  /** 絵本 ID → 最初に読み終えた日時 (ISO 8601)。未読は含めない */
+  items: Record<string, string>;
+};
+
+/**
+ * 保存済みの読了記録 (`data.progress.books`) を集計する。
+ *
+ * 冊数は **用意されている絵本の ID** で数える。コンテンツから消えた絵本の
+ * 記録が残っていても、バッジが「4/3 冊」にならないようにするため。
+ * `bookIds` を引数で受けるのは、この層を import 無しに保つ流儀 (#67)。
+ */
+export function summarizeBooks(
+  books: Record<string, { readAt?: string } | undefined> | undefined,
+  bookIds: readonly string[],
+): BookProgress {
+  const items: Record<string, string> = {};
+  for (const id of bookIds) {
+    const entry = books?.[id];
+    if (entry && typeof entry.readAt === "string") items[id] = entry.readAt;
+  }
+  return { read: Object.keys(items).length, total: bookIds.length, items };
 }

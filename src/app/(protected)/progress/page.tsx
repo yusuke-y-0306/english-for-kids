@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import { getCurrentUser } from "@/lib/auth/session";
+import { books } from "@/lib/books";
 import { loadProgressSnapshot, type ProgressSnapshot } from "@/lib/progress/snapshot";
 import { MASTERY_LABELS, type DailySlice, type WordMastery } from "@/lib/progress/summary";
 import { findWordById } from "@/lib/words";
@@ -45,7 +46,8 @@ export default async function ProgressPage() {
   const isEmpty =
     snapshot.streak.lastStudyDay === null &&
     Object.keys(snapshot.words).length === 0 &&
-    snapshot.pronunciation.totalAttempts === 0;
+    snapshot.pronunciation.totalAttempts === 0 &&
+    snapshot.books.read === 0;
 
   return (
     <>
@@ -74,6 +76,7 @@ export default async function ProgressPage() {
             <TodayCard today={today} totalAttempts={snapshot.pronunciation.totalAttempts} />
             <ChartCard days={snapshot.days} />
             <CategoryCard snapshot={snapshot} />
+            <BooksCard snapshot={snapshot} />
             <WordsCard words={snapshot.words} />
           </div>
         )}
@@ -88,6 +91,62 @@ export default async function ProgressPage() {
         </Link>
       </footer>
     </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* 絵本 — issue #91                                                    */
+/* ------------------------------------------------------------------ */
+
+function BooksCard({ snapshot }: { snapshot: ProgressSnapshot }) {
+  const read = snapshot.books.items;
+  return (
+    <section className="rounded-[28px] border-4 border-white bg-[#eef7e2] px-5 py-6 shadow-[0_8px_22px_rgba(122,104,87,0.12)] sm:px-7">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="flex items-center gap-2 text-lg font-extrabold text-ink">
+          <span aria-hidden>📚</span> えほん
+        </h2>
+        <span className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-[#3f6b1f]">
+          {snapshot.books.read} / {snapshot.books.total} さつ
+        </span>
+      </div>
+      <ul className="mt-4 space-y-2">
+        {books.map((book) => {
+          const done = read[book.id] !== undefined;
+          return (
+            <li
+              key={book.id}
+              className="flex items-center gap-3 rounded-2xl bg-white/80 px-3 py-2"
+            >
+              <span aria-hidden className="text-2xl">
+                {book.emoji}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-sm font-extrabold text-ink">{book.title}</span>
+                <span className="block text-[0.68rem] font-bold text-[#8f7a5e]">
+                  {book.pages.length} ページ
+                </span>
+              </span>
+              <span
+                className={`shrink-0 rounded-full px-2.5 py-1 text-[0.68rem] font-extrabold ${
+                  done ? "bg-[#dff0cc] text-[#3f6b1f]" : "bg-[#f1ecff] text-[#6b5aa5]"
+                }`}
+              >
+                {done ? "✅ よんだ" : "これから"}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="mt-4 text-center">
+        <Link
+          href="/books"
+          className="inline-flex min-h-11 items-center rounded-full bg-[#3f6b1f] px-5 py-2 text-sm font-extrabold text-white shadow-[0_3px_0_rgba(61,50,41,0.22)] transition hover:-translate-y-0.5"
+        >
+          えほんを よむ
+        </Link>
+      </div>
+    </section>
   );
 }
 

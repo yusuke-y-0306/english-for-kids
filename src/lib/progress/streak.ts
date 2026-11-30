@@ -25,6 +25,7 @@ export type StreakDayLike = {
   quiz?: { rounds?: number; total?: number } | undefined;
   pronunciation?: { attempts?: number } | undefined;
   cards?: { views?: number } | undefined;
+  books?: { read?: number } | undefined;
 };
 
 export type StreakDays = Record<string, StreakDayLike | null | undefined>;
@@ -59,7 +60,7 @@ function shiftDay(day: string, delta: number): string {
  * その日に「学習した」と数えるか。
  *
  * クイズを 1 問でも解いた (または 1 ラウンド完走した)、カードを 1 枚でも
- * めくった、または発音を 1 回でも試したら学習した日。
+ * めくった、発音を 1 回でも試した、または絵本を 1 冊読み終えたら学習した日。
  * 画面を開いただけ (`visits`) では数えない。
  */
 export function isStudiedDay(entry: StreakDayLike | null | undefined): boolean {
@@ -68,11 +69,13 @@ export function isStudiedDay(entry: StreakDayLike | null | undefined): boolean {
   const questions = Number(entry.quiz?.total ?? 0);
   const attempts = Number(entry.pronunciation?.attempts ?? 0);
   const cardViews = Number(entry.cards?.views ?? 0);
+  const booksRead = Number(entry.books?.read ?? 0);
   return (
     (Number.isFinite(rounds) && rounds > 0) ||
     (Number.isFinite(questions) && questions > 0) ||
     (Number.isFinite(attempts) && attempts > 0) ||
-    (Number.isFinite(cardViews) && cardViews > 0)
+    (Number.isFinite(cardViews) && cardViews > 0) ||
+    (Number.isFinite(booksRead) && booksRead > 0)
   );
 }
 

@@ -29,6 +29,10 @@ export type ProgressDay = {
     /** その日にカードで意味を見た回数 */
     views: number;
   };
+  books: {
+    /** その日に読み終えた絵本の数 — issue #91 */
+    read: number;
+  };
 };
 
 /** 単語ごとの手応え (クイズの正誤だけを数える。発音は発音ストアが正) */
@@ -53,6 +57,17 @@ export type ProgressCardState = {
   lastAt: string;
 };
 
+/**
+ * 読み終えた絵本の記録 — issue #91
+ *
+ * 冪等キーは **絵本 ID** そのもの。「同じ本を何回読んでも 1 冊」として数える
+ * (バッジは冊数なので、再読で水増ししない)。読み終えた日時だけを持つ。
+ */
+export type ProgressBookState = {
+  /** 最初に読み終えた日時 (ISO 8601) */
+  readAt: string;
+};
+
 export type ProgressState = {
   version: 1;
   /** `YYYY-MM-DD` (JST) → その日の学習量 */
@@ -61,6 +76,8 @@ export type ProgressState = {
   words: Record<string, ProgressWordState>;
   /** 単語 ID → カードで見た回数 (クイズの正誤とは別勘定) */
   cards: Record<string, ProgressCardState>;
+  /** 絵本 ID → 読み終えた記録 (issue #91) */
+  books: Record<string, ProgressBookState>;
   /**
    * 直近に **完走した** クイズの `roundId` (新しい順)。
    *
@@ -115,6 +132,7 @@ function emptyDay(): ProgressDay {
     quiz: { rounds: 0, correct: 0, total: 0 },
     pronunciation: { attempts: 0, ok: 0 },
     cards: { views: 0 },
+    books: { read: 0 },
   };
 }
 
@@ -124,6 +142,7 @@ export function emptyProgressState(): ProgressState {
     days: {},
     words: {},
     cards: {},
+    books: {},
     quizRoundIds: [],
     quizAnswerIds: [],
     cardEventIds: [],
@@ -174,6 +193,7 @@ export function normalizeProgressState(raw: unknown): ProgressState {
           ok: Math.min(count(entry.pronunciation?.ok), count(entry.pronunciation?.attempts)),
         },
         cards: { views: count(entry.cards?.views) },
+        books: { read: count(entry.books?.read) },
       };
     }
   }
@@ -199,6 +219,20 @@ export function normalizeProgressState(raw: unknown): ProgressState {
       cards[wordId] = {
         views: count(entry.views),
         lastAt: typeof entry.lastAt === "string" ? entry.lastAt : new Date(0).toISOString(),
+      };
+    }
+  }
+
+  const books: Record<string, ProgressBookState> = {};
+  if (source.books && typeof source.books === "object") {
+    for (const [bookId, value] of Object.entries(source.books)) {
+      if (bookId === "" || !value || typeof value !== "object") continue;
+      const entry = value as Partial<ProgressBookState>;
+      books[bookId] = {
+        readAt:
+          typeof entry.readAt === "string" && entry.readAt !== ""
+            ? entry.readAt
+            : new Date(0).toISOString(),
       };
     }
   }
@@ -237,6 +271,7 @@ export function normalizeProgressState(raw: unknown): ProgressState {
     days,
     words,
     cards,
+    books,
     quizRoundIds,
     quizAnswerIds,
     cardEventIds,
@@ -271,9 +306,9 @@ const DAY_MS = 86_400_000;
 /**
  * その日に「学習した」と数えるか。
  *
- * `streak.ts` の `isStudiedDay()` と同じ判定 (クイズ 1 問・カード 1 枚・発音 1 回。
- * 画面を開いただけでは数えない)。ここは **保存用の最長記録** を数えるためだけに
- * 持っている。このファイルは import を持たないので、判定だけ 5 行を写している
+ * `streak.ts` の `isStudiedDay()` と同じ判定 (クイズ 1 問・カード 1 枚・発音 1 回・
+ * 絵本 1 冊。画面を開いただけでは数えない)。ここは **保存用の最長記録** を数える
+ * ためだけに持っている。このファイルは import を持たないので、判定だけ写している
  * (`shiftDay()` と同じ流儀。判定の正は `streak.ts`)。
  */
 function isStudiedDay(entry: ProgressDay | undefined): boolean {
@@ -282,7 +317,8 @@ function isStudiedDay(entry: ProgressDay | undefined): boolean {
     entry.quiz.rounds > 0 ||
     entry.quiz.total > 0 ||
     entry.pronunciation.attempts > 0 ||
-    entry.cards.views > 0
+    entry.cards.views > 0 ||
+    (entry.books?.read ?? 0) > 0
   );
 }
 
@@ -435,6 +471,7 @@ export function applyQuizRound(state: ProgressState, input: QuizRoundInput): Pro
       },
       pronunciation: { ...today.pronunciation },
       cards: { ...today.cards },
+      books: { ...today.books },
     },
   };
   const pruned = pruneDays(days);
@@ -502,6 +539,7 @@ export function applyPronunciationAttempt(
         ok: today.pronunciation.ok + (input.ok ? 1 : 0),
       },
       cards: { ...today.cards },
+      books: { ...today.books },
     },
   };
   const pruned = pruneDays(days);
@@ -551,6 +589,7 @@ export function applyCardView(state: ProgressState, input: CardViewInput): Progr
       quiz: { ...today.quiz },
       pronunciation: { ...today.pronunciation },
       cards: { views: today.cards.views + 1 },
+      books: { ...today.books },
     },
   });
 
@@ -569,6 +608,48 @@ export function applyCardView(state: ProgressState, input: CardViewInput): Progr
       eventId === ""
         ? state.cardEventIds
         : [eventId, ...state.cardEventIds].slice(0, CARD_EVENT_MEMORY),
+    longestStreak: Math.max(state.longestStreak, longestStreakOf(pruned)),
+    lastStudyAt: input.now,
+    updatedAt: input.now,
+  };
+}
+
+export type BookReadInput = {
+  /** JST の日付 (`dayKeyOf()` の値) */
+  day: string;
+  /** 絵本 ID (コンテンツ側で検証済み) */
+  bookId: string;
+  /** 読み終えた日時 (ISO 8601) */
+  now: string;
+};
+
+/**
+ * 絵本を 1 冊読み終えたことを記録する — issue #91
+ *
+ * **絵本 ID が冪等キー**。同じ本を 2 回読んでも、通信の再送でも、冊数は増えない
+ * (バッジは「何冊読んだか」なので、再読で水増ししない)。
+ * 読書も学習なので、日次の `books.read` とストリークに反映する。
+ * 既読の本は **何も書き換えない** (更新日時だけ動く空振り書き込みを避ける)。
+ */
+export function applyBookRead(state: ProgressState, input: BookReadInput): ProgressState {
+  if (state.books[input.bookId]) return state;
+
+  const today = state.days[input.day] ?? emptyDay();
+  const pruned = pruneDays({
+    ...state.days,
+    [input.day]: {
+      quiz: { ...today.quiz },
+      pronunciation: { ...today.pronunciation },
+      cards: { ...today.cards },
+      books: { read: today.books.read + 1 },
+    },
+  });
+
+  return {
+    ...state,
+    version: 1,
+    days: pruned,
+    books: { ...state.books, [input.bookId]: { readAt: input.now } },
     longestStreak: Math.max(state.longestStreak, longestStreakOf(pruned)),
     lastStudyAt: input.now,
     updatedAt: input.now,
