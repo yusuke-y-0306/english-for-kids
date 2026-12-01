@@ -19,15 +19,22 @@ import {
   MAX_TOTAL_BOOK_AUDIO_BYTES,
   bookAudioFile,
 } from "../src/lib/audio/book-assets.ts";
+import { endingCountOf } from "../src/lib/books/interactive.ts";
+import { interactiveBookSources, interactiveBooks } from "../src/lib/books/interactive-books.ts";
 import { buildBooks } from "../src/lib/books/load.ts";
 import { unknownRateOf } from "../src/lib/books/words.ts";
 
 const BOOK_DIRECTORY = path.join("content", "books");
 const VOCABULARY_DIRECTORY = path.join("content", "vocabulary");
 const REGISTRY = path.join("src", "lib", "books", "index.ts");
+const INTERACTIVE_REGISTRY = path.join("src", "lib", "books", "interactive-books.ts");
+const PUBLIC_DIRECTORY = path.join("public");
 
 /** 未知語率の上限 (issue #91 の完了条件) */
 const MAX_UNKNOWN_RATE = 0.05;
+
+/** 挿絵・音声がまだ無くても落とさない。`--strict-assets` で厳格にする */
+const STRICT_ASSETS = process.argv.includes("--strict-assets");
 
 async function readJsonDirectory(directory, { skipPrefix = "_" } = {}) {
   const names = (await readdir(directory))
@@ -42,6 +49,61 @@ async function readJsonDirectory(directory, { skipPrefix = "_" } = {}) {
   return sources;
 }
 
+async function exists(file) {
+  try {
+    await stat(file);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * 分岐絵本 (`content/books/<id>.ts`) の検査
+ *
+ * スキーマ・分岐グラフは `interactive.ts` が検証済み（import 時に例外）。
+ * ここではディレクトリとの一致と、挿絵・音声の有無を見る。
+ * 挿絵と音声は制作フローの後半で足されるので、既定では**警告**に留める。
+ */
+async function checkInteractiveBooks(linearBooks) {
+  const files = (await readdir(BOOK_DIRECTORY)).filter((name) => name.endsWith(".ts")).sort();
+  const registered = interactiveBookSources.map((source) => path.basename(source.path)).sort();
+  if (JSON.stringify(files) !== JSON.stringify(registered)) {
+    throw new Error(
+      `${INTERACTIVE_REGISTRY} と content/books の .ts が一致しません ` +
+        `(registry: ${registered.join(", ") || "なし"} / 実ファイル: ${files.join(", ") || "なし"})`,
+    );
+  }
+
+  const linearIds = new Set(linearBooks.map((book) => book.id));
+  for (const book of interactiveBooks) {
+    if (linearIds.has(book.id)) {
+      throw new Error(`content/books: 直線絵本と分岐絵本で id が重複しています (${book.id})`);
+    }
+  }
+
+  let missingImages = 0;
+  let missingAudio = 0;
+  for (const book of interactiveBooks) {
+    for (const page of Object.values(book.pages)) {
+      if (!(await exists(path.join(PUBLIC_DIRECTORY, page.imageUrl)))) missingImages += 1;
+      if (!(await exists(path.join(PUBLIC_DIRECTORY, page.audioUrl)))) missingAudio += 1;
+    }
+    console.log(
+      `  ${book.id}: ${Object.keys(book.pages).length} nodes / ` +
+        `${endingCountOf(book)} endings / ${book.level}`,
+    );
+  }
+
+  if (missingImages + missingAudio > 0) {
+    const detail = `挿絵 ${missingImages} 枚 / 音声 ${missingAudio} 本が未生成`;
+    if (STRICT_ASSETS) throw new Error(detail);
+    console.log(`  (未生成: ${detail} — 画像 AI と TTS で追加してください)`);
+  }
+
+  return interactiveBooks;
+}
+
 async function main() {
   const sources = await readJsonDirectory(BOOK_DIRECTORY);
   if (sources.length === 0) {
@@ -49,6 +111,7 @@ async function main() {
   }
   const manifest = JSON.parse(await readFile(path.join(BOOK_DIRECTORY, "_audio.json"), "utf8"));
   const books = buildBooks(sources, manifest);
+  const interactive = await checkInteractiveBooks(books);
 
   /* --- 語彙（未知語判定の基準）。アプリが教えている語はすべて「既知」 --- */
   const vocabulary = await readJsonDirectory(VOCABULARY_DIRECTORY);
@@ -129,7 +192,8 @@ async function main() {
 
   const pages = books.reduce((sum, book) => sum + book.pages.length, 0);
   console.log(
-    `books OK: ${books.length} books / ${pages} pages / ${files} audio files / ${(total / 1024).toFixed(0)}KB`,
+    `books OK: ${books.length} linear / ${interactive.length} interactive / ` +
+      `${pages} pages / ${files} audio files / ${(total / 1024).toFixed(0)}KB`,
   );
 }
 

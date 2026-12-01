@@ -7,11 +7,15 @@
 
 ```
 content/books/<id>.json          # 本文（人が書く）
+content/books/<id>.ts            # 分岐絵本の本文（人が書く）
 content/books/_audio.json        # ページ音声（npm run books:generate が書く）
 public/audio/books/<id>/<n>.mp3  # 1 ページ = 1 mp3
+public/books/<id>/<page>.webp    # 分岐絵本の挿絵（画像 AI で生成）
 src/lib/books/load.ts            # スキーマと検証（唯一の正）
+src/lib/books/interactive.ts     # 分岐絵本のスキーマと検証
 src/lib/books/words.ts           # 未知語率の数え方（純粋関数）
 src/lib/books/index.ts           # ファイル一覧（静的 import）
+src/lib/books/interactive-books.ts # 分岐絵本のファイル一覧
 src/lib/audio/book-assets.ts     # 音声パスと予算
 ```
 
@@ -99,3 +103,55 @@ src/lib/audio/book-assets.ts     # 音声パスと予算
 3. `npm run books:generate`
 4. `npm run books:check`
 5. 生成された mp3 と `_audio.json` を **コミットする**（CI はネットワークに出ない）
+
+## 分岐する絵本（インタラクティブ絵本）
+
+読み手が選んだ選択肢で話が変わる形式。既存の直線絵本とは別スキーマだが、
+置き場所と検査の入口は同じにしてある。
+
+```
+content/books/<id>.ts                 # 本文（分岐・語彙・画像プロンプト）
+public/books/<id>/<page>.webp         # 挿絵（ImageFX / Midjourney で生成）
+public/audio/books/<id>/<page>.mp3    # ページ音声（TTS）
+src/lib/books/interactive.ts          # スキーマと検証（唯一の正）
+src/lib/books/interactive-books.ts    # ファイル一覧（静的 import）
+```
+
+**JSON ではなく TS** なのは、選択肢で分岐するぶん構造が深く、型と検証で守りたいため。
+Node 24 の type stripping でそのまま import できるので、`books:check` も同じデータを読む。
+
+### 制約
+
+| 項目 | 規則 |
+| --- | --- |
+| `id` | lower-kebab-case。**ファイル名と一致** |
+| `level` | `CEFR A1` / `CEFR A2` / `CEFR B1` |
+| `startPageId` | 存在するページを指す |
+| 深さ | 1 プレイ **5 ページまで**（分岐は合流してよい） |
+| `choices` | 各ページ **ちょうど 2 つ**。最終ページだけ省略 |
+| `vocabulary` | 1 ページ **2〜3 語**（`word` / `meaning` の組） |
+| `imagePrompt` | 40 文字以上。**キャラクターの見た目を全ページで同一文にする** |
+| `imageUrl` | `/books/<id>/<pageId>.webp` 固定 |
+| `audioUrl` | `/audio/books/<id>/<pageId>.mp3` 固定 |
+
+次の 4 つはエラーにする（読者が詰まるため）。
+
+- **行き止まり** — 最終ページ以外で `choices` が無い
+- **一周** — 同じページに戻る選択肢
+- **到達不能** — `startPageId` から辿れないページ
+- **5 ページ目に選択肢** — 深さが 6 ページになってしまう
+
+### 挿絵と音声は後から
+
+制作フローは「台本 → 挿絵 → 音声」の順なので、**データだけ先にコミットできる**。
+`books:check` は未生成の枚数を警告として出すだけで通る。
+音声が揃うまでは、リーダー側で `speechSynthesis` をフォールバックにする（未実装）。
+リリース前は `npm run books:check -- --strict-assets` で欠けを落とす。
+
+### 追加するとき
+
+1. `content/books/<id>.ts` を書く（5 ページ以内・2 択・語彙 2〜3 語）
+2. `src/lib/books/interactive-books.ts` に import と 1 行を足す
+3. `imagePrompt` を画像 AI に渡し、`public/books/<id>/<pageId>.webp` に保存
+4. `englishText` を TTS に渡し、`public/audio/books/<id>/<pageId>.mp3` に保存
+5. `npm run books:check`（`--strict-assets` で欠けを検査）
