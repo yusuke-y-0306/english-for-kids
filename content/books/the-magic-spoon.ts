@@ -18,7 +18,7 @@ export const bookData = {
       imageUrl: "/books/the-magic-spoon/page-1.webp",
       audioUrl: "/audio/books/the-magic-spoon/page-1.mp3",
       imagePrompt:
-        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: Mia and Puff stand in front of a tiny restaurant at dusk; the building has a glowing golden sign (blank sign, no text) and a round wooden door. A friendly owl in a white apron holds the door open and bows. Warm light spills onto the street. No text, no letters, no words in the image. --ar 4:3",
+        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: Mia and Puff stand in front of a tiny restaurant at dusk; the building has a glowing golden sign (blank sign, no text) and a round wooden door. A friendly owl in a white apron holds the door open and bows. Warm light spills onto the street. No text, no letters, no words in the image. --ar 16:9",
       englishText:
         "Mia finds a small restaurant with a golden sign. It says, \"The Magic Spoon.\" A friendly owl opens the door and says, \"Welcome! You may choose any table you like.\"",
       japaneseText:
@@ -39,7 +39,7 @@ export const bookData = {
       imageUrl: "/books/the-magic-spoon/page-2a.webp",
       audioUrl: "/audio/books/the-magic-spoon/page-2a.mp3",
       imagePrompt:
-        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: Mia sits at a small round table by a tall window; outside the window the moon is rising. A menu floats in the air in front of her and turns its pages by itself, glowing faintly. The owl waiter stands beside the table with a little notebook. No text, no letters, no words in the image. --ar 4:3",
+        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: Mia sits at a small round table by a tall window; outside the window the moon is rising. A menu floats in the air in front of her and turns its pages by itself, glowing faintly. The owl waiter stands beside the table with a little notebook. No text, no letters, no words in the image. --ar 16:9",
       englishText:
         "Mia sits by the window. The menu floats in the air and turns its pages by itself. \"What would you like to order?\" asks the owl.",
       japaneseText:
@@ -60,7 +60,7 @@ export const bookData = {
       imageUrl: "/books/the-magic-spoon/page-2b.webp",
       audioUrl: "/audio/books/the-magic-spoon/page-2b.mp3",
       imagePrompt:
-        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: Mia sits at a wooden table close to an open kitchen. A big friendly bear chef in a tall white hat sings with his eyes closed while three wooden spoons stir three pots by themselves; steam rises in curly shapes. Copper pans hang on the wall. No text, no letters, no words in the image. --ar 4:3",
+        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: Mia sits at a wooden table close to an open kitchen. A big friendly bear chef in a tall white hat sings with his eyes closed while three wooden spoons stir three pots by themselves; steam rises in curly shapes. Copper pans hang on the wall. No text, no letters, no words in the image. --ar 16:9",
       englishText:
         "Mia sits near the kitchen. A big bear chef is singing, and the spoons are stirring the pots by themselves. \"Would you like to help me?\" he asks.",
       japaneseText:
@@ -81,7 +81,7 @@ export const bookData = {
       imageUrl: "/books/the-magic-spoon/page-3a.webp",
       audioUrl: "/audio/books/the-magic-spoon/page-3a.mp3",
       imagePrompt:
-        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: a silver bowl of golden soup sits on the table, tiny glowing stars swimming and dancing inside it, warm steam curling upward. Puff sneezes and a single little spark floats in the air. Mia leans forward with wide, curious eyes. No text, no letters, no words in the image. --ar 4:3",
+        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: a silver bowl of golden soup sits on the table, tiny glowing stars swimming and dancing inside it, warm steam curling upward. Puff sneezes and a single little spark floats in the air. Mia leans forward with wide, curious eyes. No text, no letters, no words in the image. --ar 16:9",
       englishText:
         "The star soup arrives in a silver bowl. Tiny stars are dancing in the soup, and they smell like warm honey. Puff sneezes, and a little spark flies into the air.",
       japaneseText:
@@ -102,7 +102,7 @@ export const bookData = {
       imageUrl: "/books/the-magic-spoon/page-3b.webp",
       audioUrl: "/audio/books/the-magic-spoon/page-3b.mp3",
       imagePrompt:
-        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: a silver plate lands softly on the table, holding a small round cake shaped like a crescent moon, glowing pale yellow. The bear chef in a tall white hat sets it down with a proud smile. Faint musical notes drift up from the cake as soft golden light. No text, no letters, no words in the image. --ar 4:3",
+        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: a silver plate lands softly on the table, holding a small round cake shaped like a crescent moon, glowing pale yellow. The bear chef in a tall white hat sets it down with a proud smile. Faint musical notes drift up from the cake as soft golden light. No text, no letters, no words in the image. --ar 16:9",
       englishText:
         "A silver plate lands softly on the table. On it is a small cake shaped like the moon. It is still warm, and it hums a quiet song.",
       japaneseText:
@@ -123,7 +123,7 @@ export const bookData = {
       imageUrl: "/books/the-magic-spoon/page-4a.webp",
       audioUrl: "/audio/books/the-magic-spoon/page-4a.mp3",
       imagePrompt:
-        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: the whole restaurant turns golden; soft light fills the room and musical notes float in the air. Mia's chair lifts a few centimeters off the floor, and Mia holds her spoon with delighted surprise. Puff laughs with his mouth wide open. The owl and the bear chef watch with happy faces. No text, no letters, no words in the image. --ar 4:3",
+        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: the whole restaurant turns golden; soft light fills the room and musical notes float in the air. Mia's chair lifts a few centimeters off the floor, and Mia holds her spoon with delighted surprise. Puff laughs with his mouth wide open. The owl and the bear chef watch with happy faces. No text, no letters, no words in the image. --ar 16:9",
       englishText:
         "Mia takes one small bite. Suddenly the lights turn gold, and soft music fills the room. Her chair lifts off the floor, and Puff laughs out loud.",
       japaneseText:
@@ -144,7 +144,7 @@ export const bookData = {
       imageUrl: "/books/the-magic-spoon/page-4b.webp",
       audioUrl: "/audio/books/the-magic-spoon/page-4b.mp3",
       imagePrompt:
-        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: Mia closes her eyes with her hands together, making a wish. A little glowing spark circles around her three times, leaving a thin trail of light. The owl waiter stands nearby with folded wings and a warm smile. The room is dim and calm, lit only by the spark. No text, no letters, no words in the image. --ar 4:3",
+        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: Mia closes her eyes with her hands together, making a wish. A little glowing spark circles around her three times, leaving a thin trail of light. The owl waiter stands nearby with folded wings and a warm smile. The room is dim and calm, lit only by the spark. No text, no letters, no words in the image. --ar 16:9",
       englishText:
         "Mia closes her eyes and makes a wish. The little spark circles her three times, then writes a word in the air: \"Thank you.\" The owl smiles and claps its wings.",
       japaneseText:
@@ -165,7 +165,7 @@ export const bookData = {
       imageUrl: "/books/the-magic-spoon/page-5a.webp",
       audioUrl: "/audio/books/the-magic-spoon/page-5a.mp3",
       imagePrompt:
-        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: Mia and Puff float gently back down to the floor, holding hands. The owl waiter presents a tiny golden spoon on a small cushion. The bear chef waves from the kitchen door. The restaurant is warm and bright, filled with soft sparkles. No text, no letters, no words in the image. --ar 4:3",
+        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: Mia and Puff float gently back down to the floor, holding hands. The owl waiter presents a tiny golden spoon on a small cushion. The bear chef waves from the kitchen door. The restaurant is warm and bright, filled with soft sparkles. No text, no letters, no words in the image. --ar 16:9",
       englishText:
         "Mia holds Puff's hand, and they float gently back down. The owl brings a tiny golden spoon. \"You found the magic,\" it says. \"It was in your kind words.\"",
       japaneseText:
@@ -182,7 +182,7 @@ export const bookData = {
       imageUrl: "/books/the-magic-spoon/page-5b.webp",
       audioUrl: "/audio/books/the-magic-spoon/page-5b.mp3",
       imagePrompt:
-        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: Mia laughs and bows to the owl waiter at the restaurant door, holding a tiny golden spoon that glows softly. Puff sits on her shoulder, and musical notes trail from the spoon as they step out into the moonlit street. The bear chef waves goodbye from the window. No text, no letters, no words in the image. --ar 4:3",
+        "Children's picture book illustration, soft watercolor with gentle paper texture, warm pastel colors, cozy magical atmosphere. Mia: a cheerful 7-year-old girl with shoulder-length wavy brown hair, round glasses, a yellow dress with a white collar, and red shoes. Puff: a small round green dragon with tiny wings and big friendly eyes, sitting on Mia's shoulder. Scene: Mia laughs and bows to the owl waiter at the restaurant door, holding a tiny golden spoon that glows softly. Puff sits on her shoulder, and musical notes trail from the spoon as they step out into the moonlit street. The bear chef waves goodbye from the window. No text, no letters, no words in the image. --ar 16:9",
       englishText:
         "Mia says thank you and laughs. The restaurant gives her one last gift: the little spoon hums a song all the way home. \"Come back soon,\" says the owl.",
       japaneseText:
