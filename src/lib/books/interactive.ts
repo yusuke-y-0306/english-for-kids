@@ -49,6 +49,10 @@ export type InteractivePage = {
 export type InteractiveBook = {
   id: string;
   title: string;
+  /** 一覧に出す絵文字（1 文字） */
+  emoji: string;
+  /** 一言の紹介（一覧に出す日本語の説明） */
+  summary: string;
   level: InteractiveLevel;
   startPageId: string;
   pages: Record<string, InteractivePage>;
@@ -99,7 +103,7 @@ function rejectUnknownKeys(
   if (unknown.length > 0) fail(path, where, `未知のフィールド: ${unknown.join(", ")}`);
 }
 
-const BOOK_KEYS = ["id", "title", "level", "startPageId", "pages"] as const;
+const BOOK_KEYS = ["id", "title", "emoji", "summary", "level", "startPageId", "pages"] as const;
 const PAGE_KEYS = [
   "id",
   "imageUrl",
@@ -249,6 +253,9 @@ export function buildInteractiveBook(source: InteractiveBookSource): Interactive
   return {
     id,
     title: asString(root.title, path, "title", { max: 80 }),
+    /* 一覧の見た目用。省略しても読める（追加を強制しない） */
+    emoji: root.emoji === undefined ? "📖" : asString(root.emoji, path, "emoji", { max: 4 }),
+    summary: root.summary === undefined ? "" : asString(root.summary, path, "summary", { max: 120 }),
     level,
     startPageId,
     pages,
