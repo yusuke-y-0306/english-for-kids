@@ -16,6 +16,7 @@ import path from "node:path";
 
 import {
   MAX_BOOK_PAGE_AUDIO_BYTES,
+  MAX_INTERACTIVE_PAGE_AUDIO_BYTES,
   MAX_TOTAL_BOOK_AUDIO_BYTES,
   bookAudioFile,
 } from "../src/lib/audio/book-assets.ts";
@@ -25,6 +26,8 @@ import { buildBooks } from "../src/lib/books/load.ts";
 import { unknownRateOf } from "../src/lib/books/words.ts";
 
 const BOOK_DIRECTORY = path.join("content", "books");
+/** 分岐絵本の「読み上げた文」の記録。本文を直したのに音声を作り直し忘れたら落とす */
+const INTERACTIVE_MANIFEST = path.join(BOOK_DIRECTORY, "_interactive-audio.json");
 const VOCABULARY_DIRECTORY = path.join("content", "vocabulary");
 const REGISTRY = path.join("src", "lib", "books", "index.ts");
 const INTERACTIVE_REGISTRY = path.join("src", "lib", "books", "interactive-books.ts");
@@ -87,12 +90,41 @@ async function checkInteractiveBooks(linearBooks) {
   for (const book of interactiveBooks) {
     for (const page of Object.values(book.pages)) {
       if (!(await exists(path.join(PUBLIC_DIRECTORY, page.imageUrl)))) missingImages += 1;
-      if (!(await exists(path.join(PUBLIC_DIRECTORY, page.audioUrl)))) missingAudio += 1;
+      const audioFile = path.join(PUBLIC_DIRECTORY, page.audioUrl);
+      if (!(await exists(audioFile))) {
+        missingAudio += 1;
+        continue;
+      }
+      const info = await stat(audioFile);
+      if (info.size === 0) throw new Error(`${audioFile} が空です`);
+      if (info.size > MAX_INTERACTIVE_PAGE_AUDIO_BYTES) {
+        throw new Error(
+          `${audioFile}: ${Math.round(info.size / 1024)}KB — 上限 ` +
+            `${Math.round(MAX_INTERACTIVE_PAGE_AUDIO_BYTES / 1024)}KB を超えています`,
+        );
+      }
     }
     console.log(
       `  ${book.id}: ${Object.keys(book.pages).length} nodes / ` +
         `${endingCountOf(book)} endings / ${book.level}`,
     );
+  }
+
+  /* 音声の読み上げ文と本文のずれ（作り直し忘れ）を検出する */
+  if (await exists(INTERACTIVE_MANIFEST)) {
+    const manifest = JSON.parse(await readFile(INTERACTIVE_MANIFEST, "utf8"));
+    for (const book of interactiveBooks) {
+      for (const page of Object.values(book.pages)) {
+        const entry = manifest.books?.[book.id]?.pages?.[page.id];
+        const text = String(page.englishText).trim();
+        if (entry && entry.text !== text) {
+          throw new Error(
+            `${book.id} ${page.id}: 音声の読み上げ文が本文と一致しません — ` +
+              "`npm run books:generate:interactive` で作り直してください",
+          );
+        }
+      }
+    }
   }
 
   if (missingImages + missingAudio > 0) {

@@ -10,6 +10,8 @@
 export const bookData = {
   id: "the-magic-spoon",
   title: "The Magic Spoon",
+  emoji: "🥄",
+  summary: "まほうのレストランで、ミアとパフが ごちそうを えらぶ おはなし。",
   level: "CEFR A2",
   startPageId: "page-1",
   pages: {
