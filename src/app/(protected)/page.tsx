@@ -5,7 +5,7 @@ import FeatureIcon, { type FeatureIconName } from "@/components/FeatureIcon";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getUserContent } from "@/lib/auth/content";
 import { pickDailyWord, todayInTokyo } from "@/lib/daily";
-import { books } from "@/lib/books";
+import { catalogBookIds } from "@/lib/books/catalog";
 import { todayKey } from "@/lib/progress/day";
 import { normalizeProgressState } from "@/lib/progress/state";
 import { summarizeBooks } from "@/lib/progress/summary";
@@ -129,10 +129,9 @@ export default async function Home() {
   /* ホームの小さなバッジ (#69)。今日まだでも続いていれば「きょうも やろう」 */
   const progressState = normalizeProgressState(content.data.progress);
   const streak = streakOf(progressState.days, todayKey());
-  const bookProgress = summarizeBooks(
-    progressState.books,
-    books.map((book) => book.id),
-  );
+  /* 読了数は「カタログ全部」で数える。直線 (json) と分岐 (ts) の両方 (issue #91)。
+     ここを直線だけにすると、分岐絵本を読了しても「よんだ さつ」が増えない */
+  const bookProgress = summarizeBooks(progressState.books, catalogBookIds);
   const streakBadge = streak.studiedToday
     ? { icon: "🔥", text: `${streak.current} 日 れんぞく` }
     : streak.current > 0

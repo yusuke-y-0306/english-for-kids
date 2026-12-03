@@ -17,6 +17,13 @@ export const BOOK_AUDIO_DIRECTORY = "/audio/books";
  */
 export const MAX_BOOK_PAGE_AUDIO_BYTES = 60 * 1024;
 
+/**
+ * 分岐絵本 1 ページの上限。
+ * 分岐絵本は 1 ページに 2〜3 文（セリフを含む）入るため、直線絵本の 60KB では
+ * 足りない。実測の最長ページが約 85KB なので、余裕をみて 120KB。
+ */
+export const MAX_INTERACTIVE_PAGE_AUDIO_BYTES = 120 * 1024;
+
 /** 全冊ぶんの合計上限 (3 冊 × 10 ページ × ~20KB = 約 0.6MB を見込む) */
 export const MAX_TOTAL_BOOK_AUDIO_BYTES = 2 * 1024 * 1024;
 

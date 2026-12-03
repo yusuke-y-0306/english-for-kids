@@ -1,6 +1,6 @@
 import { jsonError, jsonOk, readJsonLimited } from "@/lib/auth/http";
 import { getCurrentUser } from "@/lib/auth/session";
-import { findBook } from "@/lib/books";
+import { findCatalogBook } from "@/lib/books/catalog";
 import { dayKeyOf } from "@/lib/progress/day";
 import { recordBookRead } from "@/lib/progress/store";
 
@@ -10,7 +10,7 @@ import { recordBookRead } from "@/lib/progress/store";
  * カード (#76) と同じ流儀:
  *  - **`getCurrentUser()` を最初に呼ぶ** (Route Handler は layout の保護対象外)
  *  - **`userId` はセッションからのみ**取る。ボディの `userId` は読まない (IDOR 対策)
- *  - 値はホワイトリスト (`findBook`) で検証する
+ *  - 値はホワイトリスト (`findCatalogBook`) で検証する
  *  - **絵本 ID が冪等キー**。再読・再送で冊数が水増しされない
  *  - 失敗しても内部パスやスタックトレースは返さない
  */
@@ -38,7 +38,7 @@ export async function POST(request: Request) {
 
   // 3. ホワイトリスト検証
   const { bookId } = parsed.body;
-  if (typeof bookId !== "string" || !findBook(bookId)) {
+  if (typeof bookId !== "string" || !findCatalogBook(bookId)) {
     return jsonError("絵本 ID が不正です", 400);
   }
 

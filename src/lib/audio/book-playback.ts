@@ -9,6 +9,8 @@
 let player: HTMLAudioElement | null = null;
 
 export type BookPageCallbacks = {
+  /** 鳴り始めた（自動再生がブロックされた場合は呼ばれない） */
+  onStart?: () => void;
   /** 最後まで鳴った */
   onEnd?: () => void;
   /** ブラウザに再生を止められた (自動再生ブロック等) */
@@ -40,5 +42,8 @@ export function playBookPage(src: string, callbacks: BookPageCallbacks = {}): vo
   player.onerror = () => callbacks.onBlocked?.();
   player.src = src;
   player.currentTime = 0;
-  void player.play().catch(() => callbacks.onBlocked?.());
+  void player
+    .play()
+    .then(() => callbacks.onStart?.())
+    .catch(() => callbacks.onBlocked?.());
 }
