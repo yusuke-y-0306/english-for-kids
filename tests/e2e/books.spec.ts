@@ -6,13 +6,16 @@ import { expect, test } from "@playwright/test";
  * 押さえたいのは「最後まで読むと、よみおわりが記録される」こと。
  * 記録は `POST /api/progress/books` で、絵本 ID が冪等キー。
  * ホームのバッジと進捗ページの冊数に出る。
+ *
+ * 一覧は直線絵本 (json) と分岐絵本 (ts) が同じ並びに乗る (#91)。
+ * 直線=3 冊 + 分岐=1 冊で 4 冊。
  */
 
 test.describe("えほん", () => {
-  test("3 冊が並び、最後まで読むと読了がバッジに出る", async ({ page }) => {
+  test("4 冊が並び、直線絵本を最後まで読むと読了がバッジに出る", async ({ page }) => {
     await page.goto("/books");
     await expect(page.getByRole("heading", { name: "えほんを よもう" })).toBeVisible();
-    await expect(page.locator("main ul > li")).toHaveCount(3);
+    await expect(page.locator("main ul > li")).toHaveCount(4);
 
     /* 1 冊目「ねこは どこ？」(8 ページ) を開く */
     await page.locator("main ul > li a").first().click();
@@ -38,5 +41,46 @@ test.describe("えほん", () => {
     /* 一覧にも読了の印がつく */
     await page.goto("/books");
     await expect(page.getByText("✅ よんだ").first()).toBeVisible();
+  });
+
+  test("分岐絵本は選んだ道でおしまいまで進み、読了が記録される", async ({ page }) => {
+    await page.goto("/books");
+
+    /* 一覧に分岐絵本が並んでいる（表紙つき） */
+    const card = page.locator("main ul > li").filter({ hasText: "The Magic Spoon" });
+    await expect(card).toBeVisible();
+    await card.locator("a").click();
+
+    await expect(page.getByRole("heading", { name: "The Magic Spoon" })).toBeVisible();
+
+    /* 2 択を 4 回えらぶと 5 ページ目 = おしまい */
+    await page.getByRole("button", { name: "Sit by the window." }).click();
+    await expect(page.getByText(/the menu floats in the air/i)).toBeVisible();
+
+    await page.getByRole("button", { name: /star soup/i }).click();
+    await page.getByRole("button", { name: /Taste the soup carefully/i }).click();
+    await page.getByRole("button", { name: /Hold Puff's hand/i }).click();
+
+    await expect(page.getByText("🎉 おしまい！")).toBeVisible();
+
+    /* 記録は非同期。カードに読了の印がつくまで待つ
+       (冊数は直前のテストに依存するので数えない) */
+    await expect
+      .poll(
+        async () => {
+          await page.goto("/books");
+          return page
+            .locator("main ul > li")
+            .filter({ hasText: "The Magic Spoon" })
+            .getByText("✅ よんだ")
+            .count();
+        },
+        { timeout: 10_000 },
+      )
+      .toBeGreaterThan(0);
+
+    /* ホームのバッジにも冊数が出ている */
+    await page.goto("/");
+    await expect(page.getByText(/\d+ さつ よんだ/)).toBeVisible();
   });
 });
