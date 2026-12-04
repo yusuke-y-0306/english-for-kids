@@ -86,12 +86,28 @@ describe("公開経路は最小限", () => {
     assert.equal(isPublicPath("/audio-evil/x"), false, "接頭辞はセグメント境界で切る");
   });
 
+  test("絵本の挿絵は公開、絵本のページは非公開 (#91)", () => {
+    // 挿絵は public/books/<id>/<page>.webp に置くので、URL の接頭辞が
+    // 画面のルート /books/<id> とぶつかる。接頭辞だけで公開すると
+    // ログイン必須のページまで公開扱いになるため、静的ファイルに限定する。
+    assert.equal(isPublicPath("/books/the-magic-spoon/page-1.webp"), true);
+    assert.equal(isPublicPath("/books/the-magic-spoon/page-2a.webp"), true);
+
+    assert.equal(isPublicPath("/books"), false, "一覧は要ログイン");
+    assert.equal(isPublicPath("/books/the-magic-spoon"), false, "ページは要ログイン");
+    assert.equal(isPublicPath("/books/the-magic-spoon/"), false);
+    assert.equal(isPublicPath("/books/the-magic-spoon/secret"), false, "拡張子が無ければ公開しない");
+    assert.equal(isPublicPath("/books/the-magic-spoon/page-1.txt"), false, "対象外の拡張子は公開しない");
+    assert.equal(isPublicPath("/books-evil/page-1.webp"), false, "接頭辞はセグメント境界で切る");
+  });
+
   test("公開経路の数が増えていたら気づけるようにしておく", () => {
     // 「増やすときは理由を書いてレビューする」ためのスナップショット。
     // 意図して増やすならこの数字とテストを更新する。
     // #84 で /sw.js (完全一致) と /audio/ (接頭辞) を足した
+    // #91 で /books/ (接頭辞 + 静的ファイル限定) を足した
     assert.equal(PUBLIC_EXACT.length, 5);
-    assert.equal(PUBLIC_PREFIX.length, 7);
+    assert.equal(PUBLIC_PREFIX.length, 8);
     for (const route of publicRouteList()) {
       assert.ok(route.reason.length > 5, `${route.path} に理由が書かれていない`);
     }

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import { getCurrentUser } from "@/lib/auth/session";
-import { books } from "@/lib/books";
+import { catalogBooks } from "@/lib/books/catalog";
 import { loadProgressSnapshot } from "@/lib/progress/snapshot";
 
 /**
@@ -51,7 +52,7 @@ export default async function BooksPage() {
         </header>
 
         <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {books.map((book, index) => {
+          {catalogBooks.map((book, index) => {
             const read = snapshot.books.items[book.id] !== undefined;
             const tints = [
               "bg-[#fff3d6] border-[#f0d59a]",
@@ -65,15 +66,32 @@ export default async function BooksPage() {
                   href={`/books/${book.id}`}
                   className={`group flex h-full flex-col rounded-[26px] border-4 border-white p-5 shadow-[0_8px_20px_rgba(122,104,87,0.14)] transition hover:-translate-y-1 ${tint}`}
                 >
-                  <span className="flex items-start justify-between gap-2">
-                    <span
-                      aria-hidden
-                      className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-4xl shadow-[0_3px_0_rgba(61,50,41,0.10)]"
-                    >
-                      {book.emoji}
-                    </span>
+                  <span className="relative block">
+                    {book.coverImageUrl ? (
+                      <span className="relative block aspect-video w-full overflow-hidden rounded-2xl bg-white shadow-[0_3px_0_rgba(61,50,41,0.10)]">
+                        <Image
+                          src={book.coverImageUrl}
+                          alt=""
+                          fill
+                          sizes="(max-width: 640px) 100vw, 320px"
+                          className="object-cover transition group-hover:scale-[1.03]"
+                        />
+                      </span>
+                    ) : (
+                      <span
+                        aria-hidden
+                        className="flex aspect-video w-full items-center justify-center rounded-2xl bg-white text-6xl shadow-[0_3px_0_rgba(61,50,41,0.10)]"
+                      >
+                        {book.emoji}
+                      </span>
+                    )}
+                    {book.kind === "interactive" && (
+                      <span className="absolute bottom-2 left-2 rounded-full bg-white/92 px-2.5 py-1 text-[0.68rem] font-extrabold text-secondary shadow-[0_2px_6px_rgba(61,50,41,0.18)]">
+                        えらべる おはなし
+                      </span>
+                    )}
                     {read && (
-                      <span className="rounded-full bg-[#eef7e2] px-2.5 py-1 text-[0.68rem] font-extrabold text-[#3f6b1f]">
+                      <span className="absolute top-2 right-2 rounded-full bg-[#eef7e2] px-2.5 py-1 text-[0.68rem] font-extrabold text-[#3f6b1f] shadow-[0_2px_6px_rgba(61,50,41,0.18)]">
                         ✅ よんだ
                       </span>
                     )}
@@ -86,7 +104,7 @@ export default async function BooksPage() {
                     {book.ja}
                   </span>
                   <span className="mt-auto flex items-center justify-between pt-4 text-xs font-extrabold text-[#8f7a5e]">
-                    <span>{book.pages.length} ページ</span>
+                    <span>{book.pages} ページ</span>
                     <span className="inline-flex items-center rounded-full bg-badge px-4 py-2 text-xs font-extrabold text-white shadow-[0_3px_0_rgba(61,50,41,0.28)] transition group-hover:bg-[#75492e]">
                       よむ →
                     </span>

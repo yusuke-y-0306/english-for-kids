@@ -22,7 +22,36 @@ export type PublicRoute = {
   readonly path: string;
   /** なぜ公開してよいのか。ここが書けないものは公開しない */
   readonly reason: string;
+  /**
+   * 前方一致の絞り込み。
+   * `"static-file"` を指定すると、**パスの末尾が画像ファイル名のときだけ** 公開する。
+   *
+   * 画面のルートと同じ接頭辞に静的ファイルを置く場合に必要
+   * (`/books/<id>` は要ログインのページ、`/books/<id>/<page>.webp` は誰のものでもない挿絵)。
+   * 接頭辞だけで公開すると、ページまで公開扱いになってしまう。
+   */
+  readonly only?: "static-file";
 };
+
+/** 静的アセットとみなす拡張子。ここに無いものは (接頭辞が一致しても) 公開しない */
+const STATIC_FILE_EXTENSIONS = [
+  ".webp",
+  ".png",
+  ".jpg",
+  ".jpeg",
+  ".avif",
+  ".gif",
+  ".svg",
+  ".ico",
+  ".mp3",
+  ".m4a",
+  ".json",
+] as const;
+
+function isStaticFile(pathname: string): boolean {
+  const name = pathname.slice(pathname.lastIndexOf("/") + 1);
+  return STATIC_FILE_EXTENSIONS.some((ext) => name.endsWith(ext));
+}
 
 /** 完全一致で公開する経路 */
 export const PUBLIC_EXACT: readonly PublicRoute[] = [
@@ -83,6 +112,12 @@ export const PUBLIC_PREFIX: readonly PublicRoute[] = [
     reason:
       "事前生成した単語の読み上げ音声 (静的ファイル)。誰のものでもない共通コンテンツ (issue #84)",
   },
+  {
+    path: "/books/",
+    reason:
+      "事前生成した絵本の挿絵 (静的ファイル)。誰のものでもない共通コンテンツ (issue #91)",
+    only: "static-file",
+  },
 ] as const;
 
 /** 個人の情報を返しうる API かどうか (拒否時の返し方を変える) */
@@ -99,7 +134,10 @@ export function isPublicPath(pathname: string): boolean {
   if (PUBLIC_EXACT.some((route) => route.path === pathname)) return true;
   return PUBLIC_PREFIX.some((route) => {
     const prefix = route.path.endsWith("/") ? route.path : `${route.path}/`;
-    return pathname === route.path || pathname.startsWith(prefix);
+    const matches = pathname === route.path || pathname.startsWith(prefix);
+    if (!matches) return false;
+    if (route.only === "static-file") return isStaticFile(pathname);
+    return true;
   });
 }
 

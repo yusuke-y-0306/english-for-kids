@@ -35,7 +35,8 @@
     "test": "npm run test:unit && npm run test:api",
     "verify": "node scripts/verify.mjs",
     "verify:fast": "node scripts/verify.mjs --fast",
-    "test:e2e": "node scripts/e2e/prepare.mjs && playwright test"
+    "test:e2e": "node scripts/e2e/prepare.mjs && playwright test",
+    "books:generate:interactive": "node scripts/generate-interactive-books.mjs"
   },
   "dependencies": {
     "@moonshine-ai/moonshine-wasm": "^0.1.6",
