@@ -2,7 +2,25 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { judgeAnswer, tasks, type Judgment, type Task } from "@/lib/sentences";
+import { generateTasks } from "@/lib/conversation";
+import { judgeAnswer, type Judgment, type Task } from "@/lib/sentences";
+import { playCategories } from "@/lib/words";
+
+/**
+ * 語彙からタスクを生成する（決定的。SSR とクライアントで同じ結果になる）。
+ * シャッフルはこの後段の `seededShuffle` がクライアントで行う。
+ */
+const TASKS: Task[] = generateTasks(
+  playCategories
+    .flatMap((category) => category.words)
+    .map((word) => ({
+      id: word.id,
+      en: word.en,
+      ja: word.ja,
+      emoji: word.emoji,
+      pos: word.pos,
+    })),
+);
 
 /* SSR とハイドレーションで同じ並び順になるよう、シャッフルの種は
    「クライアントでのマウント後にだけ」決める。サーバー側は 0 を返し、
@@ -253,7 +271,7 @@ export default function WordOrderingPage() {
   const seed = useClientSeed();
   const [round, setRound] = useState(0);
   const deck = useMemo<Task[]>(
-    () => (seed === 0 ? tasks : seededShuffle(tasks, seed + round * 7919)),
+    () => (seed === 0 ? TASKS : seededShuffle(TASKS, seed + round * 7919)),
     [seed, round],
   );
   const [index, setIndex] = useState(0);
