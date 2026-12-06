@@ -105,6 +105,21 @@ describe("絵本のスキーマ", () => {
     source.data.pagess = source.data.pages;
     assert.throws(() => buildBooks([source], manifest), /未知のフィールド: pagess/);
   });
+
+  test("image は任意で、あれば / 始まりの public パス", () => {
+    const { source, manifest } = fixture();
+
+    /* 無くても通る */
+    assert.equal(buildBooks([source], manifest)[0].pages[0].image, undefined);
+
+    /* / 始まりなら通る */
+    source.data.pages[0].image = "/books/cat-book/1.webp";
+    assert.equal(buildBooks([source], manifest)[0].pages[0].image, "/books/cat-book/1.webp");
+
+    /* / 始まりでなければ落ちる */
+    source.data.pages[0].image = "books/1.webp";
+    assert.throws(() => buildBooks([source], manifest), /public パス/);
+  });
 });
 
 describe("未知語の数え方", () => {

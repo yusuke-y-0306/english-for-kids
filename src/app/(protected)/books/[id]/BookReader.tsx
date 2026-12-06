@@ -128,9 +128,18 @@ export default function BookReader({ book, alreadyRead }: Props) {
         <p className="text-xs font-extrabold tracking-[0.2em] text-[#8f7a5e]">
           {pageIndex + 1} / {book.pages.length}
         </p>
-        <span aria-hidden className="mt-4 block text-[5.5rem] leading-none sm:text-[7rem]">
-          {page.emoji}
-        </span>
+        {page.image ? (
+          <img
+            src={page.image}
+            alt=""
+            aria-hidden
+            className="mx-auto mt-4 block aspect-video w-full max-w-lg rounded-2xl border-4 border-white object-cover shadow-[0_8px_22px_rgba(122,104,87,0.14)]"
+          />
+        ) : (
+          <span aria-hidden className="mt-4 block text-[5.5rem] leading-none sm:text-[7rem]">
+            {page.emoji}
+          </span>
+        )}
         <p className="mt-5 text-[1.6rem] leading-snug font-extrabold text-ink sm:text-4xl">
           {page.en}
         </p>

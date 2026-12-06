@@ -21,6 +21,9 @@ test.describe("えほん", () => {
     await page.locator("main ul > li a").first().click();
     await expect(page.getByRole("heading", { name: "ねこは どこ？" })).toBeVisible();
 
+    /* 挿絵 (webp) が表示される (#139) */
+    await expect(page.locator('img[src*="where-is-my-cat/1.webp"]')).toBeVisible();
+
     /* 最後のページまで送る */
     for (let i = 0; i < 7; i += 1) {
       await page.getByRole("button", { name: "つぎ →" }).click();
