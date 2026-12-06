@@ -7,13 +7,13 @@
   "tags": ["prepositions", "animals"],
   "level": "pre-a1",
   "pages": [
-    { "emoji": "🐱", "en": "Where is my cat?", "ja": "ねこは どこ？" },
-    { "emoji": "📦", "en": "Is it in the box?", "ja": "はこの なか？" },
-    { "emoji": "🛏️", "en": "Is it on the bed?", "ja": "ベッドの うえ？" },
-    { "emoji": "🪑", "en": "Is it under the table?", "ja": "テーブルの した？" },
-    { "emoji": "🚪", "en": "Is it behind the door?", "ja": "ドアの うしろ？" },
-    { "emoji": "🪟", "en": "Is it by the window?", "ja": "まどの そば？" },
-    { "emoji": "👀", "en": "Look! It is my cat!", "ja": "みて！ わたしの ねこだ！" },
-    { "emoji": "😴", "en": "My cat is on my bed.", "ja": "ねこは ベッドの うえで ねているよ。" }
+    { "emoji": "🐱", "en": "Where is my cat?", "ja": "ねこは どこ？", "image": "/books/where-is-my-cat/1.webp" },
+    { "emoji": "📦", "en": "Is it in the box?", "ja": "はこの なか？", "image": "/books/where-is-my-cat/2.webp" },
+    { "emoji": "🛏️", "en": "Is it on the bed?", "ja": "ベッドの うえ？", "image": "/books/where-is-my-cat/3.webp" },
+    { "emoji": "🪑", "en": "Is it under the table?", "ja": "テーブルの した？", "image": "/books/where-is-my-cat/4.webp" },
+    { "emoji": "🚪", "en": "Is it behind the door?", "ja": "ドアの うしろ？", "image": "/books/where-is-my-cat/5.webp" },
+    { "emoji": "🪟", "en": "Is it by the window?", "ja": "まどの そば？", "image": "/books/where-is-my-cat/6.webp" },
+    { "emoji": "👀", "en": "Look! It is my cat!", "ja": "みて！ わたしの ねこだ！", "image": "/books/where-is-my-cat/7.webp" },
+    { "emoji": "😴", "en": "My cat is on my bed.", "ja": "ねこは ベッドの うえで ねているよ。", "image": "/books/where-is-my-cat/8.webp" }
   ]
 }

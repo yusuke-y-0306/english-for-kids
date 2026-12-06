@@ -38,6 +38,8 @@ export type BookPageAudio = {
 export type BookPage = {
   /** ページの絵 (絵文字 1 つ) */
   emoji: string;
+  /** 挿絵の public パス (任意)。無ければ emoji を表示する */
+  image?: string;
   /** 表示・読み上げする英文 (1 文) */
   en: string;
   /** 日本語の意味 */
@@ -108,6 +110,21 @@ function asCount(value: unknown, path: string, where: string): number {
   return value;
 }
 
+/** 任意の public パス (`/` 始まり)。無ければ undefined */
+function optionalPublicPath(
+  value: Record<string, unknown>,
+  key: string,
+  path: string,
+  where: string,
+): string | undefined {
+  if (!(key in value)) return undefined;
+  const found = value[key];
+  if (typeof found !== "string" || found.trim() === "" || !found.startsWith("/")) {
+    fail(path, where, `"${key}" は / で始まる public パスにしてください`);
+  }
+  return found;
+}
+
 function rejectUnknownKeys(
   record: Record<string, unknown>,
   allowed: readonly string[],
@@ -121,7 +138,7 @@ function rejectUnknownKeys(
 }
 
 const BOOK_KEYS = ["id", "en", "title", "emoji", "ja", "tags", "level", "pages"] as const;
-const PAGE_KEYS = ["emoji", "en", "ja"] as const;
+const PAGE_KEYS = ["emoji", "en", "ja", "image"] as const;
 const AUDIO_PAGE_KEYS = ["src", "durationMs", "text"] as const;
 
 /**
@@ -243,6 +260,7 @@ export function buildBooks(sources: readonly BookSource[], manifest: BookAudioMa
 
       return {
         emoji: asString(page.emoji, path, `${where}.emoji`, { max: 8 }),
+        image: optionalPublicPath(page, "image", path, where),
         en,
         ja: asString(page.ja, path, `${where}.ja`, { max: 120 }),
         tokens,
