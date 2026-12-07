@@ -3,7 +3,7 @@ import UserChip from "@/components/UserChip";
 import { LinkButton } from "@/components/ui";
 
 /**
- * SiteHeader — ロゴ(s)・サイト名・「Buddy & Friends」バッジ・ナビゲーション。
+ * SiteHeader — ロゴ(s)・サイト名・ナビゲーション。
  */
 export default function SiteHeader() {
   return (
@@ -21,10 +21,6 @@ export default function SiteHeader() {
               </span>
             </span>
           </Link>
-
-          <span className="ml-2 hidden rounded-full bg-badge px-3 py-1.5 font-display text-xs font-semibold tracking-wide text-cream shadow-[0_2px_0_rgba(61,50,41,0.25)] md:inline-block">
-            Buddy &amp; Friends
-          </span>
 
           <UserChip />
 

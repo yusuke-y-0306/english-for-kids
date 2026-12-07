@@ -211,11 +211,7 @@ export default async function Home() {
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10">
           {/* ことば */}
           <div className="anim-pop">
-            <span className="inline-flex items-center gap-2 rounded-full bg-badge px-4 py-1.5 font-display text-[0.72rem] font-semibold tracking-[0.18em] text-cream shadow-[0_3px_0_rgba(61,50,41,0.25)]">
-              BUDDY &amp; FRIENDS
-            </span>
-
-            <h1 className="mt-5 text-[2.2rem] leading-[1.22] font-extrabold tracking-tight text-ink sm:text-[2.9rem]">
+            <h1 className="text-[2.2rem] leading-[1.22] font-extrabold tracking-tight text-ink sm:text-[2.9rem]">
               <span className="block">さあ、</span>
               <span className="block">
                 <span className="relative inline-block">
@@ -229,31 +225,7 @@ export default async function Home() {
               </span>
             </h1>
 
-            <p className="mt-5 max-w-md text-[1.02rem] leading-[1.9] font-bold text-[#5b4a3c] sm:text-lg">
-              クマの Buddy と いっしょに、
-              <br />
-              あそびながら 英語を まなぼう。
-              <br />
-              カード・ならべかえ・はつおん——
-              ぜんぶ この ひろばで。
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="/flashcards"
-                className="inline-flex min-h-12 items-center rounded-full bg-[#f4801f] px-7 py-3.5 text-base font-extrabold text-white shadow-[0_5px_0_#c25f0d] transition hover:-translate-y-0.5 hover:shadow-[0_7px_0_#c25f0d] active:translate-y-1 active:shadow-[0_2px_0_#c25f0d]"
-              >
-                さっそく あそぶ
-              </Link>
-              <Link
-                href="#menu"
-                className="inline-flex min-h-12 items-center rounded-full border-[3px] border-badge/25 bg-white px-7 py-3.5 text-base font-extrabold text-badge shadow-[0_5px_0_rgba(138,90,59,0.22)] transition hover:-translate-y-0.5 hover:border-badge/40 active:translate-y-1 active:shadow-[0_2px_0_rgba(138,90,59,0.22)]"
-              >
-                メニューを みる
-              </Link>
-            </div>
-
-            <p className="mt-7 flex items-center gap-2 font-display text-[0.7rem] font-semibold tracking-[0.18em] text-[#5b4a3c]">
+            <p className="mt-6 flex items-center gap-2 font-display text-[0.7rem] font-semibold tracking-[0.18em] text-[#5b4a3c]">
               <Sprout className="h-4 w-4 shrink-0" />
               KODOMO EIGO HIROBA — FOR AGES 4–9
             </p>
@@ -376,12 +348,7 @@ export default async function Home() {
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-8 text-center sm:flex-row sm:justify-between sm:px-6 sm:text-left">
           <div className="flex items-center gap-2.5">
             <Sprout className="h-5 w-5 shrink-0" />
-            <p className="text-sm font-extrabold text-ink">
-              こども英語ひろば
-              <span className="ml-2 font-display text-[0.6rem] font-semibold tracking-[0.2em] text-[#7a6857]">
-                BUDDY &amp; FRIENDS
-              </span>
-            </p>
+            <p className="text-sm font-extrabold text-ink">こども英語ひろば</p>
           </div>
           <p className="text-[0.82rem] font-bold text-[#5b4a3c]">
             開発中 — あたらしい あそびを どんどん ふやしていきます
