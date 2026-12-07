@@ -24,7 +24,7 @@ export type CatalogBook = {
   emoji: string;
   /** 一言の紹介 */
   ja: string;
-  /** 一覧に出す表紙（分岐絵本だけ。直線絵本は絵文字で表す） */
+  /** 一覧に出す表紙（無ければ絵文字で表す） */
   coverImageUrl?: string;
   /** 一覧に出すページ数 */
   pages: number;
@@ -41,6 +41,8 @@ export const catalogBooks: CatalogBook[] = [
       ja: book.ja,
       pages: book.pages.length,
       kind: "linear",
+      /* 1 ページ目の挿絵を表紙にする (無ければ絵文字) */
+      coverImageUrl: book.pages[0]?.image,
     }),
   ),
   ...interactiveBooks.map(

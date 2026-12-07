@@ -17,6 +17,11 @@ test.describe("えほん", () => {
     await expect(page.getByRole("heading", { name: "えほんを よもう" })).toBeVisible();
     await expect(page.locator("main ul > li")).toHaveCount(4);
 
+    /* 表紙 (1 ページ目の挿絵) が一覧に出る (#139) */
+    const cover = page.locator("main ul > li").first().locator("img");
+    await expect(cover).toBeVisible();
+    expect(await cover.getAttribute("src")).toContain("where-is-my-cat");
+
     /* 1 冊目「ねこは どこ？」(8 ページ) を開く */
     await page.locator("main ul > li a").first().click();
     await expect(page.getByRole("heading", { name: "ねこは どこ？" })).toBeVisible();
