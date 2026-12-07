@@ -7,14 +7,14 @@
   "tags": ["colors", "clothes"],
   "level": "pre-a1",
   "pages": [
-    { "emoji": "🔴", "en": "I see red.", "ja": "あかが みえる。" },
-    { "emoji": "🔵", "en": "I see blue.", "ja": "あおが みえる。" },
-    { "emoji": "🟡", "en": "I see yellow.", "ja": "きいろが みえる。" },
-    { "emoji": "🟢", "en": "I see green.", "ja": "みどりが みえる。" },
-    { "emoji": "🎩", "en": "I see a red hat.", "ja": "あかい ぼうしが みえる。" },
-    { "emoji": "🎒", "en": "I see a blue bag.", "ja": "あおい かばんが みえる。" },
-    { "emoji": "⚽", "en": "I see a yellow ball.", "ja": "きいろい ボールが みえる。" },
-    { "emoji": "🚗", "en": "I see a green car.", "ja": "みどりの くるまが みえる。" },
-    { "emoji": "🐱", "en": "I see my cat!", "ja": "わたしの ねこが みえる！" }
+    { "emoji": "🔴", "en": "I see red.", "ja": "あかが みえる。", "image": "/books/i-see-colors/1.webp" },
+    { "emoji": "🔵", "en": "I see blue.", "ja": "あおが みえる。", "image": "/books/i-see-colors/2.webp" },
+    { "emoji": "🟡", "en": "I see yellow.", "ja": "きいろが みえる。", "image": "/books/i-see-colors/3.webp" },
+    { "emoji": "🟢", "en": "I see green.", "ja": "みどりが みえる。", "image": "/books/i-see-colors/4.webp" },
+    { "emoji": "🎩", "en": "I see a red hat.", "ja": "あかい ぼうしが みえる。", "image": "/books/i-see-colors/5.webp" },
+    { "emoji": "🎒", "en": "I see a blue bag.", "ja": "あおい かばんが みえる。", "image": "/books/i-see-colors/6.webp" },
+    { "emoji": "⚽", "en": "I see a yellow ball.", "ja": "きいろい ボールが みえる。", "image": "/books/i-see-colors/7.webp" },
+    { "emoji": "🚗", "en": "I see a green car.", "ja": "みどりの くるまが みえる。", "image": "/books/i-see-colors/8.webp" },
+    { "emoji": "🐱", "en": "I see my cat!", "ja": "わたしの ねこが みえる！", "image": "/books/i-see-colors/9.webp" }
   ]
 }

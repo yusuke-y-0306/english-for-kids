@@ -51,6 +51,19 @@ test.describe("えほん", () => {
     await expect(page.getByText("✅ よんだ").first()).toBeVisible();
   });
 
+  test("「いろが みえる」に挿絵が表示される", async ({ page }) => {
+    await page.goto("/books");
+
+    const card = page.locator("main ul > li").filter({ hasText: "いろが みえる" });
+    await expect(card).toBeVisible();
+    await card.locator("a").click();
+
+    await expect(page.getByRole("heading", { name: "いろが みえる" })).toBeVisible();
+
+    /* 挿絵 (webp) が表示される (#140) */
+    await expect(page.locator('img[src*="i-see-colors/1.webp"]')).toBeVisible();
+  });
+
   test("分岐絵本は選んだ道でおしまいまで進み、読了が記録される", async ({ page }) => {
     await page.goto("/books");
 
