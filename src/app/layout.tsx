@@ -26,7 +26,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "こども英語ひろば | Buddy & Friends",
+  title: "こども英語ひろば",
   description:
     "こども英語ひろば — 英語の冒険にでかけよう。フラッシュカード、単語ならべかえ、発音練習で、遊びながら学べる子供向け英語アプリ。",
 };
