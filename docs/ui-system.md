@@ -185,5 +185,9 @@ npm run art:check     # 欠落・孤児・規格（240角 / filter / text / 20KB
 npm run dev           # http://localhost:3000/dev/art で 160px と 96px を並べて見る
 ```
 
-`scripts/art-check.mjs` の `REQUIRED_CATEGORIES` に **描き終わったカテゴリ** を足していく。
+`src/lib/art/coverage.ts` の **`ART_READY_CATEGORIES`** に、描き終わったカテゴリを足していく。
 16 カテゴリ揃ったら全部を並べる（それまでは「描いていないカテゴリ」で CI を赤くしない）。
+
+この定数は **画面と CI の両方が見る唯一の正**。`/zukan` はここに載っている棚だけを出し、
+`art:check` はここに載っているカテゴリの絵が全部あるかを検査する。つまり
+**この配列に足す = その棚を公開する** ということ。

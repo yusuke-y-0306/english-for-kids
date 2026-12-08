@@ -189,6 +189,25 @@
 /* ------------------------------------------------------------------
    クイズ — せいかいの おいわい / まちがいの ゆれ
 ------------------------------------------------------------------ */
+/* ずかん — カテゴリ制覇のスタンプ (#92) */
+@keyframes zukan-stamp-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-30px) rotate(-16deg) scale(1.55);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0) rotate(-6deg) scale(1.06);
+  }
+  75% {
+    transform: translateY(0) rotate(-3deg) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(-4deg) scale(1);
+  }
+}
+
 @keyframes quiz-confetti-fall {
   0% {
     opacity: 0;
@@ -284,6 +303,9 @@
 .anim-star-pop {
   animation: quiz-star-pop 0.6s cubic-bezier(0.22, 1.4, 0.36, 1) both;
 }
+.anim-seal {
+  animation: zukan-stamp-drop 0.85s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
 
 /* キャラクターの歩くリズム */
 .anim-step {
@@ -301,7 +323,8 @@
   .anim-confetti,
   .anim-shake,
   .anim-correct-pop,
-  .anim-star-pop {
+  .anim-star-pop,
+  .anim-seal {
     animation: none !important;
   }
 
