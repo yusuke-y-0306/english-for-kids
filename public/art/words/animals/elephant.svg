@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <title>elephant</title>
+  <g transform="rotate(-2 120 120)">
+    <g fill="#6b5a49" opacity="0.18">
+      <ellipse cx="64" cy="132" rx="44" ry="52"/>
+      <ellipse cx="176" cy="132" rx="44" ry="52"/>
+      <ellipse cx="120" cy="128" rx="58" ry="54"/>
+    </g>
+    <path d="M106 150 C106 178 116 198 136 208 C146 212 156 208 156 199 C156 192 148 189 144 195 C141 200 136 197 134 188 C131 174 133 162 136 150 Z" fill="#c3ced9" stroke="#8492a0" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="64" cy="130" rx="44" ry="52" fill="#aab6c2" stroke="#8492a0" stroke-width="3"/>
+    <ellipse cx="176" cy="130" rx="44" ry="52" fill="#aab6c2" stroke="#8492a0" stroke-width="3"/>
+    <ellipse cx="120" cy="122" rx="58" ry="54" fill="#c3ced9" stroke="#8492a0" stroke-width="3"/>
+    <path d="M100 152 l-10 26 l16 -6 z" fill="#fffdf8" stroke="#d8c9b4" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M140 152 l10 26 l-16 -6 z" fill="#fffdf8" stroke="#d8c9b4" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="100" cy="110" r="10.5" fill="#3d3229"/>
+    <circle cx="140" cy="110" r="10.5" fill="#3d3229"/>
+    <circle cx="103.5" cy="106" r="3.2" fill="#fff"/>
+    <circle cx="143.5" cy="106" r="3.2" fill="#fff"/>
+    <circle cx="84" cy="132" r="8" fill="#ffb3c7" opacity="0.8"/>
+    <circle cx="156" cy="132" r="8" fill="#ffb3c7" opacity="0.8"/>
+  </g>
+</svg>

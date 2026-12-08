@@ -10,7 +10,8 @@ export type FeatureIconName =
   | "game"
   | "chart"
   | "music"
-  | "story";
+  | "story"
+  | "collection";
 
 export default function FeatureIcon({
   name,
@@ -150,6 +151,23 @@ export default function FeatureIcon({
           <path d="M24 10v28" stroke="#c9a227" />
           <path d="M12 18h7M12 24h7M12 30h5M29 18h7M29 24h7M29 30h5" stroke="#e0761f" />
           <path d="M34 6l2.2 4.3 4.3 2.2-4.3 2.2L34 19l-2.2-4.3L27.5 12.5l4.3-2.2Z" fill="#ffd93d" stroke="#e0b21c" strokeWidth="1.4" />
+        </svg>
+      );
+    case "collection":
+      return (
+        <svg {...common}>
+          {/* 本棚（ずかん）。絵文字を使わず、図鑑の背表紙で「集まる」を見せる */}
+          <rect x="9" y="13" width="9" height="18" rx="2.5" fill="#a8e07a" stroke="#2f8f4e" />
+          <rect x="20" y="9" width="9" height="22" rx="2.5" fill="#ff9f43" stroke="#e0761f" />
+          <rect x="31" y="16" width="8" height="15" rx="2.5" fill="#4dc9f6" stroke="#1a6f95" />
+          <path d="M6 33h36" stroke="#8a5a3b" strokeWidth="3.4" strokeLinecap="round" />
+          <path
+            d="M24.5 13.2l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4Z"
+            fill="#ffd93d"
+            stroke="#e0b21c"
+            strokeWidth="1.4"
+            strokeLinejoin="round"
+          />
         </svg>
       );
   }
