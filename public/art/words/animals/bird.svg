@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <title>bird</title>
+  <g transform="rotate(-2 120 120)">
+    <g fill="#6b5a49" opacity="0.18">
+      <path d="M62 140 C44 126 22 112 16 118 C10 124 18 146 32 158 C38 163 54 152 62 140 Z"/>
+      <ellipse cx="114" cy="138" rx="64" ry="56"/>
+    </g>
+    <path d="M62 140 C44 126 22 112 16 118 C10 124 18 146 32 158 C38 163 54 152 62 140 Z" fill="#7fd4f5" stroke="#3aa8cc" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M58 156 C44 158 32 152 26 146 C22 152 28 166 40 172 C48 176 56 168 58 156 Z" fill="#a8e4f9" stroke="#3aa8cc" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="114" cy="138" rx="64" ry="56" fill="#7fd4f5" stroke="#3aa8cc" stroke-width="3"/>
+    <ellipse cx="110" cy="146" rx="34" ry="26" fill="#4dc9f6" stroke="#3aa8cc" stroke-width="2.5"/>
+    <circle cx="144" cy="112" r="11" fill="#3d3229"/>
+    <circle cx="147.5" cy="108" r="3.4" fill="#fff"/>
+    <path d="M170 122 l26 8 l-26 9 z" fill="#ff9f43" stroke="#e0761f" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M96 190 v12" fill="none" stroke="#e0761f" stroke-width="10" stroke-linecap="round"/>
+    <path d="M96 202 l-9 6 M96 202 l9 6" fill="none" stroke="#e0761f" stroke-width="7" stroke-linecap="round"/>
+    <path d="M136 190 v12" fill="none" stroke="#e0761f" stroke-width="10" stroke-linecap="round"/>
+    <path d="M136 202 l-9 6 M136 202 l9 6" fill="none" stroke="#e0761f" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="82" cy="136" r="8" fill="#ffb3c7" opacity="0.85"/>
+  </g>
+</svg>

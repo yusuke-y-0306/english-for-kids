@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <title>bear</title>
+  <g transform="rotate(-2 120 120)">
+    <g fill="#6b5a49" opacity="0.18">
+      <circle cx="66" cy="76" r="26"/>
+      <circle cx="174" cy="76" r="26"/>
+      <ellipse cx="120" cy="138" rx="76" ry="66"/>
+    </g>
+    <circle cx="66" cy="74" r="26" fill="#a9744f" stroke="#86593a" stroke-width="3"/>
+    <circle cx="174" cy="74" r="26" fill="#a9744f" stroke="#86593a" stroke-width="3"/>
+    <circle cx="66" cy="74" r="14" fill="#d79a6a"/>
+    <circle cx="174" cy="74" r="14" fill="#d79a6a"/>
+    <ellipse cx="120" cy="132" rx="76" ry="66" fill="#a9744f" stroke="#86593a" stroke-width="3"/>
+    <ellipse cx="120" cy="154" rx="42" ry="32" fill="#f7e3cd" stroke="#e0c3a4" stroke-width="2.5"/>
+    <circle cx="96" cy="116" r="10.5" fill="#3d3229"/>
+    <circle cx="144" cy="116" r="10.5" fill="#3d3229"/>
+    <circle cx="99.5" cy="112" r="3.2" fill="#fff"/>
+    <circle cx="147.5" cy="112" r="3.2" fill="#fff"/>
+    <ellipse cx="120" cy="142" rx="15" ry="11" fill="#3d3229"/>
+    <ellipse cx="116.5" cy="139" rx="4" ry="2.6" fill="#fff" opacity="0.85"/>
+    <path d="M120 152v8M120 160c-5 6-13 6-17 1M120 160c5 6 13 6 17 1" fill="none" stroke="#3d3229" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="80" cy="146" r="9" fill="#ffb3c7" opacity="0.85"/>
+    <circle cx="160" cy="146" r="9" fill="#ffb3c7" opacity="0.85"/>
+  </g>
+</svg>

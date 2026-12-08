@@ -26,6 +26,7 @@
     "chants:check": "node scripts/chants-check.mjs",
     "books:generate": "node scripts/generate-books.mjs",
     "books:check": "node scripts/books-check.mjs",
+    "art:check": "node scripts/art-check.mjs",
     "bench:asr:words": "node scripts/asr-bench/words.mjs",
     "bench:asr:moonshine": "node scripts/asr-bench/moonshine.mjs",
     "bench:asr:report": "node scripts/asr-bench/report.mjs",
