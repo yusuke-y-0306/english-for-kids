@@ -239,8 +239,8 @@ describe("ログイン済み: 形と数字", () => {
     /* クイズ 3 回正解 → 覚えた */
     assert.equal(body.words["animals/dog"].level, "mastered");
     assert.equal(body.words["animals/dog"].correct, 3);
-    /* 発音 ok だけ → 練習中 (クイズの正解が無い) */
-    assert.equal(body.words["food/apple"].level, "learning");
+    /* 発音を 2 回以上やって ok → おぼえた (#92。クイズ 0 回でも可) */
+    assert.equal(body.words["food/apple"].level, "mastered");
     assert.deepEqual(body.words["food/apple"].pronunciation, { attempts: 2, ok: true });
     assert.equal(body.words["food/rice"].level, "learning");
     /* 記録の無い単語は返さない (payload を膨らませない) */
