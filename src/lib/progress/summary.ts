@@ -162,6 +162,15 @@ export const MASTERY_THRESHOLDS = {
   correctForMastered: 3,
   /** クイズ 1 回正解 + 発音 ok でも「覚えた」 (読めて言える) */
   correctWithPronunciationOk: 1,
+  /**
+   * 発音だけで「覚えた」に届く試行回数 (#92)
+   *
+   * 保存しているのは **直近のスコアと試行回数だけ** で、「ok が何回あったか」は
+   * 持っていない (`recordPronunciationAttempt()` は毎回 `score` を上書きする)。
+   * そのため「これだけ試して、いま ok」を条件にする。ok の回数を正確に数えたく
+   * なったら `byWord` に `okCount` を足す (= 保存項目が増える) こと。
+   */
+  pronunciationAttemptsForMastered: 2,
 } as const;
 
 /** 未 / 練習中 / 覚えた */
@@ -191,7 +200,8 @@ export type WordMastery = {
 /**
  * 1 語ぶんの習得度。
  *
- * - 「覚えた」= クイズで `correctForMastered` 回正解、またはクイズ 1 回正解 + 発音 ok
+ * - 「覚えた」= クイズで `correctForMastered` 回正解、またはクイズ 1 回正解 +
+ *   発音 ok、または発音を `pronunciationAttemptsForMastered` 回以上やって ok (#92)
  * - 「練習中」= 何かしら手を付けた (クイズの正誤・発音のどれか)
  * - 「まだ」= 記録が無い
  */
@@ -208,10 +218,18 @@ export function masteryOf(
   const attempts = num(spoken?.attempts);
   const spokenOk = attempts > 0 && spoken?.score === "ok";
 
+  /*
+   * 発音だけで「覚えた」に届く道 (#92)。クイズを嫌がる子も図鑑を埋められる。
+   * ok の回数は保存していないので「規定回数以上トライして、いま ok」で判定する。
+   */
+  const spokenOnlyOk =
+    attempts >= MASTERY_THRESHOLDS.pronunciationAttemptsForMastered && spokenOk;
+
   /* カードは「見た」だけなので、おぼえた には数えない (れんしゅうちゅう まで) */
   const level: MasteryLevel =
     correct >= MASTERY_THRESHOLDS.correctForMastered ||
-    (correct >= MASTERY_THRESHOLDS.correctWithPronunciationOk && spokenOk)
+    (correct >= MASTERY_THRESHOLDS.correctWithPronunciationOk && spokenOk) ||
+    spokenOnlyOk
       ? "mastered"
       : correct > 0 || wrong > 0 || cardViews > 0 || attempts > 0
         ? "learning"
@@ -305,6 +323,90 @@ export function summarizeCategories(
       mastered,
       learning,
       unseen: Math.max(0, total - mastered - learning),
+    };
+  });
+}
+
+/* ------------------------------------------------------------------ */
+/* ずかん (#92)                                                        */
+/* ------------------------------------------------------------------ */
+
+/** ずかんの 1 語ぶん。画面が「あと何回で ⭐か」を出せる形にしておく */
+export type ZukanWord = {
+  id: string;
+  level: MasteryLevel;
+  /** クイズの正解回数 (progress 側が正) */
+  correct: number;
+  /** 「おぼえた」まであと何回クイズで正解すればよいか (おぼえた なら 0) */
+  remainingCorrect: number;
+  /** 発音 (pronunciation 側が正) */
+  pronunciation: { attempts: number; ok: boolean };
+};
+
+/** ずかんの 1 棚 (= 1 カテゴリ) */
+export type ZukanCategory = {
+  id: string;
+  label: string;
+  emoji: string;
+  total: number;
+  mastered: number;
+  learning: number;
+  unseen: number;
+  /** カテゴリ制覇 (全語おぼえた)。1 語も無いカテゴリは制覇にしない */
+  seal: boolean;
+  /** `categories` の並び順 (語彙 JSON の順) */
+  words: ZukanWord[];
+};
+
+/**
+ * カテゴリ制覇か。**保存しない** (毎回この関数で導出する)。
+ * 1 語も無いカテゴリを「制覇」にしないのは、空の棚にシールが貼られるのを防ぐため。
+ */
+export function sealOf(counts: { total: number; mastered: number }): boolean {
+  return counts.total > 0 && counts.mastered >= counts.total;
+}
+
+/**
+ * ずかんの棚を組み立てる (#92)。
+ *
+ * 新しい保存領域は作らない。`masteryOf()` だけを材料にするので、進捗ページの
+ * 「おぼえた」と図鑑の⭐が食い違わない (条件は `MASTERY_THRESHOLDS` の 1 か所)。
+ * `categories` を引数で受け取るのは、この層を import 無しに保つため
+ * (`summarizeCategories()` と同じ流儀)。
+ */
+export function zukanOf(
+  input: ProgressInput,
+  categories: readonly CategoryLike[],
+): ZukanCategory[] {
+  return categories.map((category) => {
+    const words: ZukanWord[] = category.words.map((word) => {
+      const mastery = masteryOf(word.id, input);
+      return {
+        id: word.id,
+        level: mastery.level,
+        correct: mastery.correct,
+        remainingCorrect:
+          mastery.level === "mastered"
+            ? 0
+            : Math.max(0, MASTERY_THRESHOLDS.correctForMastered - mastery.correct),
+        pronunciation: mastery.pronunciation,
+      };
+    });
+
+    const total = words.length;
+    const mastered = words.filter((word) => word.level === "mastered").length;
+    const learning = words.filter((word) => word.level === "learning").length;
+
+    return {
+      id: category.id,
+      label: category.label,
+      emoji: category.emoji,
+      total,
+      mastered,
+      learning,
+      unseen: Math.max(0, total - mastered - learning),
+      seal: sealOf({ total, mastered }),
+      words,
     };
   });
 }

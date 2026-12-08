@@ -207,9 +207,14 @@ Route Handler は組み立てるだけ。
 
 | レベル | 条件 |
 |---|---|
-| `mastered`（おぼえた） | クイズで 3 回正解、またはクイズ 1 回正解 + 発音 `ok` |
+| `mastered`（おぼえた） | クイズで 3 回正解、または クイズ 1 回正解 + 発音 `ok`、または **発音を 2 回以上やって `ok`**（#92） |
 | `learning`（れんしゅうちゅう） | クイズの正誤がある、または発音を試した |
 | `unseen`（まだ） | 記録が無い |
+
+「発音だけで おぼえた」の **2 回** は近似だ。`data.pronunciation.byWord` が持つのは
+**直近のスコアと試行回数だけ** で、「`ok` が何回あったか」は保存していない
+（`recordPronunciationAttempt()` は毎回 `score` を上書きする）。正確に数えたくなったら
+`byWord` に `okCount` を足す＝保存項目が増えるので、まずは近似で始める。
 
 ### 連続日数（ストリーク）の仕様
 
@@ -287,3 +292,23 @@ Route Handler が `words.ts`（語彙 JSON）から渡す。日付キーの加�
 - クイズの `rounds / correct / total` には入らない (`/api/progress/quiz` の `level`
   はホワイトリスト制)。ラウンドとして数えたくなったら、レベルを増やすのではなく
   「練習セッション」という別の集計軸を作る方が筋が通る
+
+## ずかん (#92)
+
+「覚えた単語で図鑑が埋まる」ための集計は `summary.ts` の `zukanOf()` と
+`sealOf()` に置く。**新しい保存領域は作らない** — 材料は `masteryOf()` だけで、
+進捗ページの「おぼえた」と図鑑の⭐が食い違わない（条件は `MASTERY_THRESHOLDS` の 1 か所）。
+
+- `zukanOf(input, categories)` は棚（＝カテゴリ）ごとに `total / mastered / learning /
+  unseen / seal` と、語ごとの `level / correct / remainingCorrect / pronunciation` を返す
+- `remainingCorrect` は「あと何回クイズで正解すれば ⭐か」。`mastered` なら 0。
+  画面が「あと n かい」を出せるように、引き算はここで済ませる
+- `seal` は **全語 `mastered`** のときだけ true。語が 0 このカテゴリは制覇にしない
+  （空の棚にシールが貼られるのを防ぐ）
+- フォニックス（`phonics` / `word-family-*`）は図鑑に **出さない**。記録は残るが、
+  図鑑の棚は `playCategories`（16 カテゴリ・200 語）で組む
+- 並び順は渡したカテゴリ・語の順（語彙 JSON の順）。画面の並びが毎回変わらない
+
+`zukanOf()` が `categories` を引数で受け取るのは、この層を import 無しに保つため
+（`summarizeCategories()` と同じ流儀）。単語一覧は Route Handler / Server Component が
+`words.ts` から渡す。

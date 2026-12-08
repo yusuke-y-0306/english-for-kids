@@ -446,7 +446,7 @@ function CategoryCard({ snapshot }: { snapshot: ProgressSnapshot }) {
     <section className="rounded-[28px] border-4 border-white bg-white/80 px-5 py-6 shadow-[0_8px_22px_rgba(122,104,87,0.12)] sm:px-7">
       <h2 className="text-lg font-extrabold text-ink">カテゴリ別 できた かず</h2>
       <p className="mt-1 text-[0.75rem] font-bold text-[#8f7a5e]">
-        クイズで 3 かい せいかい、または 1 かい せいかい＋はつおん ok で「おぼえた」。
+        クイズで 3 かい せいかい、または クイズ 1 かい＋はつおん ok、または はつおんを 2 かい やって ok で「おぼえた」。
         カードで 見た ことばは「れんしゅうちゅう」になるよ。
       </p>
 
