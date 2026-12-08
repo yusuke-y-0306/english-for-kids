@@ -240,6 +240,20 @@ describe("masteryOf / summarizeWords", () => {
     assert.equal(masteryOf("food/rice", input).level, "learning");
   });
 
+  test(`発音だけでも ${MASTERY_THRESHOLDS.pronunciationAttemptsForMastered} 回以上やって ok なら「覚えた」 (#92)`, () => {
+    const input = inputOf({
+      pronunciation: { "animals/dog": { score: "ok", attempts: MASTERY_THRESHOLDS.pronunciationAttemptsForMastered } },
+    });
+    const mastery = masteryOf("animals/dog", input);
+    assert.equal(mastery.level, "mastered");
+    assert.equal(mastery.correct, 0, "クイズは 0 回のまま");
+  });
+
+  test("発音が ok でも 1 回だけなら「練習中」(連打 1 回で ⭐ にしない)", () => {
+    const input = inputOf({ pronunciation: { "animals/dog": { score: "ok", attempts: 1 } } });
+    assert.equal(masteryOf("animals/dog", input).level, "learning");
+  });
+
   test("lastAt はクイズと発音の新しい方", () => {
     const input = inputOf({
       words: { "animals/bird": { correct: 1, wrong: 0, lastAt: "2026-11-01T00:00:00.000Z" } },
