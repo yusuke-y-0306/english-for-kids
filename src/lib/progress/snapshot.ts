@@ -1,8 +1,8 @@
 import { getUserContent } from "@/lib/auth/content";
-import { normalizePronunciationState } from "@/lib/speech/pronunciation-store";
+import { normalizePronunciationState, type PronunciationState } from "@/lib/speech/pronunciation-store";
 import { allWordIds, categories } from "@/lib/words";
 import { dayKeyOf } from "./day";
-import { normalizeProgressState } from "./state";
+import { normalizeProgressState, type ProgressState } from "./state";
 import { streakOf } from "./streak";
 import { catalogBookIds } from "@/lib/books/catalog";
 import {
@@ -13,6 +13,7 @@ import {
   type BookProgress,
   type CategoryProgress,
   type DailySlice,
+  type ProgressInput,
   type WordMastery,
 } from "./summary";
 
@@ -56,23 +57,51 @@ export type SnapshotOptions = {
   today?: string;
 };
 
-/** 1 ユーザーぶんの進捗を集計する (ファイルは 1 回だけ読む) */
-export async function loadProgressSnapshot(
-  userId: string,
-  options: SnapshotOptions = {},
-): Promise<ProgressSnapshot> {
+/** 1 ユーザーぶんの生データ (正規化済み) と集計の入力 */
+type ProgressSources = {
+  state: ProgressState;
+  pronunciation: PronunciationState;
+  input: ProgressInput;
+};
+
+/** ファイルを 1 回だけ読んで、進捗と発音の正規化済みの状態を作る */
+async function readProgressSources(userId: string): Promise<ProgressSources> {
   const content = await getUserContent(userId);
   const state = normalizeProgressState(content.data.progress);
   const pronunciation = normalizePronunciationState(content.data.pronunciation);
-  const today = options.today ?? dayKeyOf();
 
   /* 入力は「どこに何が正か」を 1 か所にまとめて渡す (summary.ts は import を持たない) */
-  const input = {
+  const input: ProgressInput = {
     days: state.days,
     words: state.words,
     cards: state.cards,
     pronunciation: pronunciation.byWord,
   };
+
+  return { state, pronunciation, input };
+}
+
+/**
+ * 集計の入力だけを読む (画面が `summary.ts` の純粋関数を直接使うとき用)。
+ *
+ * ずかん (#92) のように「スナップショットの形にはめない」画面が、
+ * `loadProgressSnapshot()` と **同じ経路** で数字を作るために公開している。
+ * ここを別実装にすると、進捗ページと図鑑で「おぼえた」が食い違う。
+ */
+export async function loadProgressInput(
+  userId: string,
+): Promise<ProgressInput> {
+  const { input } = await readProgressSources(userId);
+  return input;
+}
+
+/** 1 ユーザーぶんの進捗を集計する (ファイルは 1 回だけ読む) */
+export async function loadProgressSnapshot(
+  userId: string,
+  options: SnapshotOptions = {},
+): Promise<ProgressSnapshot> {
+  const { state, pronunciation, input } = await readProgressSources(userId);
+  const today = options.today ?? dayKeyOf();
 
   const streak = streakOf(state.days, today);
 

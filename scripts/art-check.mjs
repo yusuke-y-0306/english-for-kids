@@ -25,13 +25,14 @@ import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 
 import { ART_MAX_BYTES, ART_VIEWBOX, artPathForId } from "../src/lib/art/paths.ts";
+import { ART_READY_CATEGORIES } from "../src/lib/art/coverage.ts";
 import { playCategories } from "../src/lib/words.ts";
 
 /**
  * 絵が揃っていなければ CI を落とすカテゴリ。
- * 描き終わったものから足す (パイロット: どうぶつ)。
+ * **画面 (/zukan) が出す棚と同じ定数** を見る (ここで 2 つ目の一覧を持たない)。
  */
-const REQUIRED_CATEGORIES = ["animals"];
+const REQUIRED_CATEGORIES = ART_READY_CATEGORIES;
 
 const ART_ROOT = path.join("public", "art", "words");
 

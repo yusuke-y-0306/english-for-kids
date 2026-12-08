@@ -106,6 +106,17 @@ const features: Feature[] = [
     ring: "#8fd06a",
   },
   {
+    icon: "collection",
+    title: "ずかん",
+    en: "Collection",
+    desc: "おぼえた ことばが、ずかんに たまっていくよ。",
+    href: "/zukan",
+    cta: "ひらく",
+    bg: "bg-[#eaf6ee]",
+    ink: "text-[#2f6b45]",
+    ring: "#8fd0a8",
+  },
+  {
     icon: "chart",
     title: "進捗管理",
     en: "Progress",
