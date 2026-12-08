@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <title>fish</title>
+  <g transform="rotate(-2 120 120)">
+    <g fill="#6b5a49" opacity="0.18">
+      <path d="M170 124 C186 106 206 98 214 106 C219 116 218 136 210 144 C200 152 184 142 170 124 Z"/>
+      <ellipse cx="114" cy="128" rx="68" ry="50"/>
+    </g>
+    <path d="M170 124 C186 106 206 98 214 106 C219 116 218 136 210 144 C200 152 184 142 170 124 Z" fill="#ffcf8a" stroke="#e0a35a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M98 86 C110 68 134 68 146 86 C134 82 110 82 98 86 Z" fill="#ffcf8a" stroke="#e0a35a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M98 170 C110 188 134 188 146 170 C134 174 110 174 98 170 Z" fill="#ffcf8a" stroke="#e0a35a" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="114" cy="128" rx="68" ry="50" fill="#ffa94d" stroke="#e0761f" stroke-width="3"/>
+    <ellipse cx="118" cy="146" rx="44" ry="24" fill="#ffd0a3"/>
+    <path d="M140 96 q16 32 0 64" fill="none" stroke="#e0761f" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="94" cy="114" r="11" fill="#3d3229"/>
+    <circle cx="97.5" cy="110" r="3.4" fill="#fff"/>
+    <path d="M58 132 q10 8 20 4" fill="none" stroke="#e0761f" stroke-width="3.4" stroke-linecap="round"/>
+    <circle cx="176" cy="72" r="7" fill="#a8e4f9" stroke="#7fd4f5" stroke-width="2"/>
+    <circle cx="196" cy="56" r="5" fill="#a8e4f9" stroke="#7fd4f5" stroke-width="2"/>
+  </g>
+</svg>
