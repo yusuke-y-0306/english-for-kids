@@ -5,7 +5,7 @@
 
 | 種類 | スキーマと手順 |
 | --- | --- |
-| 語彙（単語） | この文書の [語彙](#語彙単語の作り方) / `src/lib/vocabulary/load.ts` |
+| 語彙（単語） | この文書の [語彙](#7-語彙単語の作り方) / `src/lib/vocabulary/load.ts` |
 | サイトワード・フォニックス | `docs/phonics.md` |
 | チャンツ | `docs/chants.md` |
 | えほん | `docs/books.md` |

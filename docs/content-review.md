@@ -159,6 +159,6 @@ UI の設計ルールは [`docs/ui-system.md`](./ui-system.md) にある。こ�
 
 - 制作ルール: [`docs/content-guidelines.md`](./content-guidelines.md)
 - UI の設計: [`docs/ui-system.md`](./ui-system.md)
-- 語彙スキーマ: [`docs/content-guidelines.md#語彙単語の作り方`](./content-guidelines.md#語彙単語の作り方)
+- 語彙スキーマ: [`docs/content-guidelines.md#7-語彙単語の作り方`](./content-guidelines.md#7-語彙単語の作り方)
 - 絵本: [`docs/books.md`](./books.md)
 - 音声: [`docs/audio-assets.md`](./audio-assets.md)
