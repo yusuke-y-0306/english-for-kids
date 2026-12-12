@@ -1,57 +1,58 @@
 {
   "voice": "en-US-JennyNeural",
-  "rate": "-10%",
+  "rate": "-25%",
+  "pitch": "+15Hz",
   "books": {
     "big-and-small": {
       "pages": [
         {
           "src": "/audio/books/big-and-small/1.mp3",
-          "durationMs": 1589,
+          "durationMs": 1817,
           "text": "The bear is big."
         },
         {
           "src": "/audio/books/big-and-small/2.mp3",
-          "durationMs": 1658,
+          "durationMs": 1900,
           "text": "The bird is small."
         },
         {
           "src": "/audio/books/big-and-small/3.mp3",
-          "durationMs": 1839,
+          "durationMs": 2117,
           "text": "The dog is fast."
         },
         {
           "src": "/audio/books/big-and-small/4.mp3",
-          "durationMs": 1742,
+          "durationMs": 2000,
           "text": "The fish is slow."
         },
         {
           "src": "/audio/books/big-and-small/5.mp3",
-          "durationMs": 1881,
+          "durationMs": 2167,
           "text": "The elephant is tall."
         },
         {
           "src": "/audio/books/big-and-small/6.mp3",
-          "durationMs": 1728,
+          "durationMs": 1983,
           "text": "The rabbit is short."
         },
         {
           "src": "/audio/books/big-and-small/7.mp3",
-          "durationMs": 1686,
+          "durationMs": 1933,
           "text": "The cat is happy."
         },
         {
           "src": "/audio/books/big-and-small/8.mp3",
-          "durationMs": 1756,
+          "durationMs": 2017,
           "text": "The lion is sad."
         },
         {
           "src": "/audio/books/big-and-small/9.mp3",
-          "durationMs": 2894,
+          "durationMs": 3383,
           "text": "Big and small, fast and slow."
         },
         {
           "src": "/audio/books/big-and-small/10.mp3",
-          "durationMs": 1992,
+          "durationMs": 2300,
           "text": "Look at the bear and the bird!"
         }
       ]
@@ -60,47 +61,47 @@
       "pages": [
         {
           "src": "/audio/books/i-see-colors/1.mp3",
-          "durationMs": 1450,
+          "durationMs": 1650,
           "text": "I see red."
         },
         {
           "src": "/audio/books/i-see-colors/2.mp3",
-          "durationMs": 1464,
+          "durationMs": 1667,
           "text": "I see blue."
         },
         {
           "src": "/audio/books/i-see-colors/3.mp3",
-          "durationMs": 1506,
+          "durationMs": 1717,
           "text": "I see yellow."
         },
         {
           "src": "/audio/books/i-see-colors/4.mp3",
-          "durationMs": 1492,
+          "durationMs": 1700,
           "text": "I see green."
         },
         {
           "src": "/audio/books/i-see-colors/5.mp3",
-          "durationMs": 1797,
+          "durationMs": 2067,
           "text": "I see a red hat."
         },
         {
           "src": "/audio/books/i-see-colors/6.mp3",
-          "durationMs": 1742,
+          "durationMs": 2000,
           "text": "I see a blue bag."
         },
         {
           "src": "/audio/books/i-see-colors/7.mp3",
-          "durationMs": 1867,
+          "durationMs": 2150,
           "text": "I see a yellow ball."
         },
         {
           "src": "/audio/books/i-see-colors/8.mp3",
-          "durationMs": 1881,
+          "durationMs": 2167,
           "text": "I see a green car."
         },
         {
           "src": "/audio/books/i-see-colors/9.mp3",
-          "durationMs": 1700,
+          "durationMs": 1950,
           "text": "I see my cat!"
         }
       ]
@@ -109,42 +110,42 @@
       "pages": [
         {
           "src": "/audio/books/where-is-my-cat/1.mp3",
-          "durationMs": 1672,
+          "durationMs": 1917,
           "text": "Where is my cat?"
         },
         {
           "src": "/audio/books/where-is-my-cat/2.mp3",
-          "durationMs": 1686,
+          "durationMs": 1933,
           "text": "Is it in the box?"
         },
         {
           "src": "/audio/books/where-is-my-cat/3.mp3",
-          "durationMs": 1492,
+          "durationMs": 1700,
           "text": "Is it on the bed?"
         },
         {
           "src": "/audio/books/where-is-my-cat/4.mp3",
-          "durationMs": 1700,
+          "durationMs": 1950,
           "text": "Is it under the table?"
         },
         {
           "src": "/audio/books/where-is-my-cat/5.mp3",
-          "durationMs": 1756,
+          "durationMs": 2017,
           "text": "Is it behind the door?"
         },
         {
           "src": "/audio/books/where-is-my-cat/6.mp3",
-          "durationMs": 1672,
+          "durationMs": 1917,
           "text": "Is it by the window?"
         },
         {
           "src": "/audio/books/where-is-my-cat/7.mp3",
-          "durationMs": 3164,
+          "durationMs": 3717,
           "text": "Look! It is my cat!"
         },
         {
           "src": "/audio/books/where-is-my-cat/8.mp3",
-          "durationMs": 1950,
+          "durationMs": 2250,
           "text": "My cat is on my bed."
         }
       ]

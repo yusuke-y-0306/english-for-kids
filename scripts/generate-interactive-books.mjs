@@ -34,15 +34,18 @@ import { interactiveBooks } from "../src/lib/books/interactive-books.ts";
 /** 読み上げた文の記録。`_` 始まりなので本文としては読み込まれない */
 const MANIFEST = path.join("content", "books", "_interactive-audio.json");
 const DEFAULT_VOICE = "en-US-JennyNeural";
-/** 単語音声・直線絵本と同じ速さ */
-const RATE = "-10%";
+/** 声の高さ (Hz)。少し上げて、単調な読み上げに抑揚をつける */
+const DEFAULT_PITCH = "+15Hz";
+/** 読み聞かせ用の速さ (単語音声 -10% よりゆっくり) */
+const RATE = "-25%";
 
 function parseArgs(argv) {
-  const options = { force: false, dryRun: false, voice: DEFAULT_VOICE };
+  const options = { force: false, dryRun: false, voice: DEFAULT_VOICE, pitch: DEFAULT_PITCH };
   for (const arg of argv) {
     if (arg === "--force") options.force = true;
     else if (arg === "--dry-run") options.dryRun = true;
     else if (arg.startsWith("--voice=")) options.voice = arg.slice("--voice=".length);
+    else if (arg.startsWith("--pitch=")) options.pitch = arg.slice("--pitch=".length);
     else throw new Error(`unknown option: ${arg}`);
   }
   return options;
@@ -55,7 +58,7 @@ async function readManifest() {
   } catch {
     /* 無ければ作り直す */
   }
-  return { voice: DEFAULT_VOICE, rate: RATE, books: {} };
+  return { voice: DEFAULT_VOICE, rate: RATE, pitch: DEFAULT_PITCH, books: {} };
 }
 
 function exists(file) {
@@ -95,7 +98,7 @@ async function main() {
 
   /** @type {{ book: string, pageId: string, text: string, out: string, src: string }[]} */
   const jobs = [];
-  const next = { voice: options.voice, rate: RATE, books: {} };
+  const next = { voice: options.voice, rate: RATE, pitch: options.pitch, books: {} };
 
   for (const book of interactiveBooks) {
     const pages = {};
@@ -129,6 +132,7 @@ async function main() {
       text: job.text,
       voice: options.voice,
       rate: RATE,
+      pitch: options.pitch,
       out: job.out,
     }));
     await writeFile(jobsFile, JSON.stringify(payload), "utf8");

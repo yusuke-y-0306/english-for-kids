@@ -33,11 +33,17 @@ CONCURRENCY = 3
 
 
 async def synthesize(job: dict) -> dict:
+    # ピッチ (声の高さ) は必須ではない。絵本 (issue #154) が渡す。
+    # 指定があるときだけ渡し、チャンツ (ピッチ無し) には影響させない。
+    communicate_kwargs: dict = {}
+    if job.get("pitch"):
+        communicate_kwargs["pitch"] = job["pitch"]
     communicate = edge_tts.Communicate(
         job["text"],
         job["voice"],
         rate=job["rate"],
         boundary="WordBoundary",
+        **communicate_kwargs,
     )
     words: list[dict] = []
     chunks: list[bytes] = []
