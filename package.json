@@ -27,6 +27,7 @@
     "books:generate": "node scripts/generate-books.mjs",
     "books:check": "node scripts/books-check.mjs",
     "art:check": "node scripts/art-check.mjs",
+    "content:check": "npm run vocabulary:check && npm run audio:check && npm run chants:check && npm run books:check && npm run art:check",
     "bench:asr:words": "node scripts/asr-bench/words.mjs",
     "bench:asr:moonshine": "node scripts/asr-bench/moonshine.mjs",
     "bench:asr:report": "node scripts/asr-bench/report.mjs",
