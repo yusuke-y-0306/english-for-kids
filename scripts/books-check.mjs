@@ -17,20 +17,26 @@ import path from "node:path";
 import {
   MAX_BOOK_PAGE_AUDIO_BYTES,
   MAX_INTERACTIVE_PAGE_AUDIO_BYTES,
+  MAX_TOUCH_TALK_PAGE_AUDIO_BYTES,
   MAX_TOTAL_BOOK_AUDIO_BYTES,
   bookAudioFile,
 } from "../src/lib/audio/book-assets.ts";
 import { endingCountOf } from "../src/lib/books/interactive.ts";
 import { interactiveBookSources, interactiveBooks } from "../src/lib/books/interactive-books.ts";
 import { buildBooks } from "../src/lib/books/load.ts";
+import { touchTalkBookSources, touchTalkBooks } from "../src/lib/books/touch-talk-books.ts";
 import { unknownRateOf } from "../src/lib/books/words.ts";
 
 const BOOK_DIRECTORY = path.join("content", "books");
 /** 分岐絵本の「読み上げた文」の記録。本文を直したのに音声を作り直し忘れたら落とす */
 const INTERACTIVE_MANIFEST = path.join(BOOK_DIRECTORY, "_interactive-audio.json");
+/** タッチ＆トーク絵本の置き場所と、読み上げた文の記録 */
+const TOUCH_TALK_DIRECTORY = path.join("content", "touch-talk");
+const TOUCH_TALK_MANIFEST = path.join(TOUCH_TALK_DIRECTORY, "_audio.json");
 const VOCABULARY_DIRECTORY = path.join("content", "vocabulary");
 const REGISTRY = path.join("src", "lib", "books", "index.ts");
 const INTERACTIVE_REGISTRY = path.join("src", "lib", "books", "interactive-books.ts");
+const TOUCH_TALK_REGISTRY = path.join("src", "lib", "books", "touch-talk-books.ts");
 const PUBLIC_DIRECTORY = path.join("public");
 
 /** 未知語率の上限 (issue #91 の完了条件) */
@@ -136,6 +142,81 @@ async function checkInteractiveBooks(linearBooks) {
   return interactiveBooks;
 }
 
+/**
+ * タッチ＆トーク絵本 (`content/touch-talk/<id>.ts`) の検査
+ *
+ * スキーマは `touch-talk.ts` が検証済み（import 時に例外）。ここでは
+ * ディレクトリと registry の一致、他形式との id 重複、音声の有無・予算、
+ * 読み上げ文と本文の一致（作り直し忘れ）を見る。
+ * 音声は制作フローの後半で足されるので、既定では**警告**に留める。
+ */
+async function checkTouchTalkBooks(linearBooks, interactiveBooks) {
+  const files = (await readdir(TOUCH_TALK_DIRECTORY)).filter((name) => name.endsWith(".ts")).sort();
+  const registered = touchTalkBookSources.map((source) => path.basename(source.path)).sort();
+  if (JSON.stringify(files) !== JSON.stringify(registered)) {
+    throw new Error(
+      `${TOUCH_TALK_REGISTRY} と content/touch-talk の .ts が一致しません ` +
+        `(registry: ${registered.join(", ") || "なし"} / 実ファイル: ${files.join(", ") || "なし"})`,
+    );
+  }
+
+  const seen = new Set([
+    ...linearBooks.map((book) => book.id),
+    ...interactiveBooks.map((book) => book.id),
+  ]);
+  for (const book of touchTalkBooks) {
+    if (seen.has(book.id)) {
+      throw new Error(`content/touch-talk: 他の絵本と id が重複しています (${book.id})`);
+    }
+    seen.add(book.id);
+  }
+
+  let missingAudio = 0;
+  for (const book of touchTalkBooks) {
+    for (const page of book.pages) {
+      const audioFile = path.join(PUBLIC_DIRECTORY, page.audioUrl);
+      if (!(await exists(audioFile))) {
+        missingAudio += 1;
+        continue;
+      }
+      const info = await stat(audioFile);
+      if (info.size === 0) throw new Error(`${audioFile} が空です`);
+      if (info.size > MAX_TOUCH_TALK_PAGE_AUDIO_BYTES) {
+        throw new Error(
+          `${audioFile}: ${Math.round(info.size / 1024)}KB — 上限 ` +
+            `${Math.round(MAX_TOUCH_TALK_PAGE_AUDIO_BYTES / 1024)}KB を超えています`,
+        );
+      }
+    }
+    console.log(`  ${book.id}: ${book.pages.length} pages / ${book.level}`);
+  }
+
+  /* 音声の読み上げ文と本文のずれ（作り直し忘れ）を検出する */
+  if (await exists(TOUCH_TALK_MANIFEST)) {
+    const manifest = JSON.parse(await readFile(TOUCH_TALK_MANIFEST, "utf8"));
+    for (const book of touchTalkBooks) {
+      for (const page of book.pages) {
+        const entry = manifest.books?.[book.id]?.pages?.[page.id];
+        const text = String(page.englishText).trim();
+        if (entry && entry.text !== text) {
+          throw new Error(
+            `${book.id} ${page.id}: 音声の読み上げ文が本文と一致しません — ` +
+              "`npm run books:generate:touch-talk` で作り直してください",
+          );
+        }
+      }
+    }
+  }
+
+  if (missingAudio > 0) {
+    const detail = `音声 ${missingAudio} 本が未生成`;
+    if (STRICT_ASSETS) throw new Error(detail);
+    console.log(`  (未生成: ${detail} — npm run books:generate:touch-talk で追加してください)`);
+  }
+
+  return touchTalkBooks;
+}
+
 async function main() {
   const sources = await readJsonDirectory(BOOK_DIRECTORY);
   if (sources.length === 0) {
@@ -144,6 +225,7 @@ async function main() {
   const manifest = JSON.parse(await readFile(path.join(BOOK_DIRECTORY, "_audio.json"), "utf8"));
   const books = buildBooks(sources, manifest);
   const interactive = await checkInteractiveBooks(books);
+  const touchTalk = await checkTouchTalkBooks(books, interactive);
 
   /* --- 語彙（未知語判定の基準）。アプリが教えている語はすべて「既知」 --- */
   const vocabulary = await readJsonDirectory(VOCABULARY_DIRECTORY);
@@ -225,7 +307,7 @@ async function main() {
   const pages = books.reduce((sum, book) => sum + book.pages.length, 0);
   console.log(
     `books OK: ${books.length} linear / ${interactive.length} interactive / ` +
-      `${pages} pages / ${files} audio files / ${(total / 1024).toFixed(0)}KB`,
+      `${touchTalk.length} touch-talk / ${pages} pages / ${files} audio files / ${(total / 1024).toFixed(0)}KB`,
   );
 }
 
