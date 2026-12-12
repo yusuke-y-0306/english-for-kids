@@ -38,7 +38,8 @@
     "verify": "node scripts/verify.mjs",
     "verify:fast": "node scripts/verify.mjs --fast",
     "test:e2e": "node scripts/e2e/prepare.mjs && playwright test",
-    "books:generate:interactive": "node scripts/generate-interactive-books.mjs"
+    "books:generate:interactive": "node scripts/generate-interactive-books.mjs",
+    "books:generate:touch-talk": "node scripts/generate-touch-talk-books.mjs"
   },
   "dependencies": {
     "@moonshine-ai/moonshine-wasm": "^0.1.6",

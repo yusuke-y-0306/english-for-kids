@@ -7,15 +7,15 @@ import { expect, test } from "@playwright/test";
  * 記録は `POST /api/progress/books` で、絵本 ID が冪等キー。
  * ホームのバッジと進捗ページの冊数に出る。
  *
- * 一覧は直線絵本 (json) と分岐絵本 (ts) が同じ並びに乗る (#91)。
- * 直線=3 冊 + 分岐=1 冊で 4 冊。
+ * 一覧は直線絵本 (json)・分岐絵本 (ts)・タッチ＆トーク絵本 (ts) が同じ並びに乗る。
+ * 直線=3 冊 + 分岐=1 冊 + タッチ＆トーク=1 冊で 5 冊 (#155)。
  */
 
 test.describe("えほん", () => {
-  test("4 冊が並び、直線絵本を最後まで読むと読了がバッジに出る", async ({ page }) => {
+  test("5 冊が並び、直線絵本を最後まで読むと読了がバッジに出る", async ({ page }) => {
     await page.goto("/books");
     await expect(page.getByRole("heading", { name: "えほんを よもう" })).toBeVisible();
-    await expect(page.locator("main ul > li")).toHaveCount(4);
+    await expect(page.locator("main ul > li")).toHaveCount(5);
 
     /* 表紙 (1 ページ目の挿絵) が一覧に出る (#139) */
     const cover = page.locator("main ul > li").first().locator("img");
@@ -103,5 +103,20 @@ test.describe("えほん", () => {
     /* ホームのバッジにも冊数が出ている */
     await page.goto("/");
     await expect(page.getByText(/\d+ さつ よんだ/)).toBeVisible();
+  });
+
+  test("タッチ＆トーク絵本は正解をタッチすると先へ進む", async ({ page }) => {
+    await page.goto("/books");
+
+    const card = page.locator("main ul > li").filter({ hasText: "おつかい" });
+    await expect(card).toBeVisible();
+    await card.locator("a").click();
+
+    await expect(page.getByRole("heading", { name: "おつかい" })).toBeVisible();
+
+    /* 1 ページ目はドアが正解。タッチすると 2 ページ目へ */
+    await expect(page.getByText("ドアを さわって、でかけよう！")).toBeVisible();
+    await page.getByRole("button", { name: "ドア" }).click();
+    await expect(page.getByText("かんばんを さわって、おみせに はいろう！")).toBeVisible();
   });
 });

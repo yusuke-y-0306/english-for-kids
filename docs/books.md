@@ -155,3 +155,54 @@ Node 24 の type stripping でそのまま import できるので、`books:check
 3. `imagePrompt` を画像 AI に渡し、`public/books/<id>/<pageId>.webp` に保存
 4. `englishText` を TTS に渡し、`public/audio/books/<id>/<pageId>.mp3` に保存
 5. `npm run books:check`（`--strict-assets` で欠けを検査）
+
+## タッチ＆トーク絵本（さわって すすむ えほん）— issue #155
+
+読み手が **絵の中の正解オブジェクトをタッチ** すると物語が進む形式。分岐は無い
+（1 本道）。挿絵は画像ファイルではなく、**コードで描く SVG**（背景＋形の部品の
+組み合わせ）。
+
+```
+content/touch-talk/<id>.ts             # 本文（人が書く）
+content/touch-talk/_audio.json         # ページ音声（books:generate:touch-talk が書く）
+public/audio/books/<id>/<pageId>.mp3   # 1 ページ = 1 mp3（他形式と同じ置き場）
+src/lib/books/touch-talk-shapes.ts     # 形・背景の部品カタログ（かなラベル）
+src/lib/books/touch-talk.ts            # スキーマと検証（唯一の正）
+src/lib/books/touch-talk-books.ts      # ファイル一覧（静的 import）
+src/app/(protected)/books/[id]/TouchTalkReader.tsx  # リーダー
+src/app/(protected)/books/[id]/touch-talk-art.tsx   # SVG の描画
+```
+
+### 制約
+
+| 項目 | 規則 |
+| --- | --- |
+| `id` | lower-kebab-case。**ファイル名と一致** |
+| `level` | `pre-a1` / `a1` |
+| `pages` | **4〜10 ページ**。配列の順番がそのまま物語 |
+| ページ `id` | `page-1`〜`page-N` の**連番** |
+| `objects` | 1 ページ **2〜8 個**。`shape`（カタログの key）・中心座標 `x`/`y`・`scale`（既定 1） |
+| `targetId` | `objects` の中の 1 つ。**タッチしたら正解** |
+| タップ領域 | 中心を 100 単位の正方形とし、**中心同士が 130 単位以上離れる**こと（重なり禁止） |
+| `prompt` / `japaneseText` | **ひらがな・カタカナだけ**（漢字・英字は弾く） |
+| `audioUrl` | `/audio/books/<id>/<pageId>.mp3` 固定 |
+
+### 挿絵（SVG）
+
+画像は無い。`touch-talk-art.tsx` が「背景」（room / street / shop / park / kitchen）と
+「形」（buddy / milk / apple など 14 種）を描く。**新しい形を足すとき**は
+`touch-talk-shapes.ts` のカタログと `touch-talk-art.tsx` の描画の **両方** に足す
+（`Record<keyof typeof TOUCH_TALK_SHAPES, ...>` 型が片方だけの追加をビルドで止める）。
+
+### 音声
+
+`npm run books:generate:touch-talk`（`--force` / `--dry-run` / `--voice=` / `--pitch=`）。
+声・速さ・高さは直線・分岐絵本と同じ読み聞かせ設定（#154）。
+
+### 追加するとき
+
+1. `content/touch-talk/<id>.ts` を書く（4〜10 ページ、各ページに 2〜8 個のオブジェクトと正解 1 つ）
+2. `src/lib/books/touch-talk-books.ts` に import と 1 行を足す
+3. `npm run books:generate:touch-talk`
+4. `npm run books:check`
+5. 生成された mp3 と `_audio.json` を **コミットする**

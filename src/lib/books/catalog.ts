@@ -1,19 +1,21 @@
 import { books } from "./index.ts";
 import { INTERACTIVE_MAX_PAGES_PER_PLAY } from "./interactive.ts";
 import { interactiveBooks } from "./interactive-books.ts";
+import { touchTalkBooks } from "./touch-talk-books.ts";
 
 /**
  * 絵本のカタログ — issue #91
  *
- * 直線絵本 (`content/books/<id>.json`) と分岐絵本 (`content/books/<id>.ts`) は
- * データの形が違う。一覧・進捗・API のホワイトリストは「どの形式でも同じ 1 つの
+ * 直線絵本・分岐絵本 (`content/books/*`) とタッチ＆トーク絵本
+ * (`content/touch-talk/*.ts`) はデータの形が違う。一覧・進捗・API の
+ * ホワイトリストは「どの形式でも同じ 1 つの
  * 並び」を見たいので、ここで **表示に要る最小限** に揃える。
  *
  * ページ数の違いに注意: 直線は総ページ数、分岐は **1 回の読書で通るページ数**
  * （分岐先を全部数えると 9 になるが、子どもが 1 回で読むのは 5 ページ）。
  */
 
-export type CatalogKind = "linear" | "interactive";
+export type CatalogKind = "linear" | "interactive" | "touch-talk";
 
 export type CatalogBook = {
   id: string;
@@ -55,6 +57,17 @@ export const catalogBooks: CatalogBook[] = [
       coverImageUrl: book.pages[book.startPageId]?.imageUrl,
       pages: INTERACTIVE_MAX_PAGES_PER_PLAY,
       kind: "interactive",
+    }),
+  ),
+  ...touchTalkBooks.map(
+    (book): CatalogBook => ({
+      id: book.id,
+      title: book.title,
+      en: book.en,
+      emoji: book.emoji,
+      ja: book.summary,
+      pages: book.pages.length,
+      kind: "touch-talk",
     }),
   ),
 ];

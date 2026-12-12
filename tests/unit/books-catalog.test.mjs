@@ -7,6 +7,7 @@ import { MAX_INTERACTIVE_PAGE_AUDIO_BYTES } from "../../src/lib/audio/book-asset
 import { books } from "../../src/lib/books/index.ts";
 import { catalogBookIds, catalogBooks, findCatalogBook } from "../../src/lib/books/catalog.ts";
 import { interactiveBooks } from "../../src/lib/books/interactive-books.ts";
+import { touchTalkBooks } from "../../src/lib/books/touch-talk-books.ts";
 
 /**
  * 絵本のカタログ
@@ -21,10 +22,11 @@ import { interactiveBooks } from "../../src/lib/books/interactive-books.ts";
 const ROOT = path.resolve(import.meta.dirname, "../..");
 
 describe("catalog", () => {
-  test("直線絵本と分岐絵本の両方が並ぶ", () => {
-    assert.equal(catalogBooks.length, books.length + interactiveBooks.length);
+  test("直線・分岐・タッチ＆トークの 3 形式が並ぶ", () => {
+    assert.equal(catalogBooks.length, books.length + interactiveBooks.length + touchTalkBooks.length);
     assert.ok(catalogBooks.some((book) => book.kind === "linear"));
     assert.ok(catalogBooks.some((book) => book.kind === "interactive"));
+    assert.ok(catalogBooks.some((book) => book.kind === "touch-talk"));
   });
 
   test("ID は形式をまたいで重複しない", () => {
@@ -39,6 +41,15 @@ describe("catalog", () => {
     assert.ok(magicSpoon.ja.length > 0);
     /* 分岐先を全部数えず、1 回の読書で通るページ数を出す */
     assert.equal(magicSpoon.pages, 5);
+  });
+
+  test("タッチ＆トーク絵本は紹介文・ページ数を持ち、表紙画像は持たない", () => {
+    const otukai = findCatalogBook("otukai");
+    assert.ok(otukai);
+    assert.equal(otukai.kind, "touch-talk");
+    assert.ok(otukai.ja.length > 0);
+    assert.ok(otukai.pages >= 4 && otukai.pages <= 10);
+    assert.equal(otukai.coverImageUrl, undefined);
   });
 
   test("知らない ID は null", () => {

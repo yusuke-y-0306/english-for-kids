@@ -4,9 +4,11 @@ import { getCurrentUser } from "@/lib/auth/session";
 import { findInteractiveBook } from "@/lib/books/interactive-books";
 import { findBook } from "@/lib/books";
 import { catalogBookIds } from "@/lib/books/catalog";
+import { findTouchTalkBook } from "@/lib/books/touch-talk-books";
 import { getProgressState } from "@/lib/progress/store";
 import BookReader from "./BookReader";
 import InteractiveBookReader from "./InteractiveBookReader";
+import TouchTalkReader from "./TouchTalkReader";
 
 /**
  * 絵本リーダー — issue #91
@@ -38,14 +40,19 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (interactive) {
     return { title: `${interactive.title} | えほん`, description: interactive.summary };
   }
+  const touchTalk = findTouchTalkBook(id);
+  if (touchTalk) {
+    return { title: `${touchTalk.title} | えほん`, description: touchTalk.summary };
+  }
   return { title: "えほん | こども英語ひろば" };
 }
 
 export default async function BookPage({ params }: { params: Promise<Params> }) {
   const { id } = await params;
+  const linear = findBook(id);
   const interactive = findInteractiveBook(id);
-  const linear = interactive ? null : findBook(id);
-  if (!interactive && !linear) notFound();
+  const touchTalk = findTouchTalkBook(id);
+  if (!linear && !interactive && !touchTalk) notFound();
 
   const user = await getCurrentUser();
   if (!user) {
@@ -55,6 +62,9 @@ export default async function BookPage({ params }: { params: Promise<Params> }) 
   const progress = await getProgressState(user.id);
   const alreadyRead = progress.books[id] !== undefined;
 
+  if (touchTalk) {
+    return <TouchTalkReader book={touchTalk} alreadyRead={alreadyRead} />;
+  }
   if (interactive) {
     return <InteractiveBookReader book={interactive} alreadyRead={alreadyRead} />;
   }

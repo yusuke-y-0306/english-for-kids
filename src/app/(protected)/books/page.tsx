@@ -90,6 +90,11 @@ export default async function BooksPage() {
                         えらべる おはなし
                       </span>
                     )}
+                    {book.kind === "touch-talk" && (
+                      <span className="absolute bottom-2 left-2 rounded-full bg-white/92 px-2.5 py-1 text-[0.68rem] font-extrabold text-primary-ink shadow-[0_2px_6px_rgba(61,50,41,0.18)]">
+                        さわって すすむ えほん
+                      </span>
+                    )}
                     {read && (
                       <span className="absolute top-2 right-2 rounded-full bg-[#eef7e2] px-2.5 py-1 text-[0.68rem] font-extrabold text-[#3f6b1f] shadow-[0_2px_6px_rgba(61,50,41,0.18)]">
                         ✅ よんだ

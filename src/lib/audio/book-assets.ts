@@ -24,6 +24,12 @@ export const MAX_BOOK_PAGE_AUDIO_BYTES = 60 * 1024;
  */
 export const MAX_INTERACTIVE_PAGE_AUDIO_BYTES = 120 * 1024;
 
+/**
+ * タッチ＆トーク絵本 1 ページの上限。
+ * ナレーションの英文（1〜2 文）なので、分岐絵本と同じ 120KB を見込む。
+ */
+export const MAX_TOUCH_TALK_PAGE_AUDIO_BYTES = 120 * 1024;
+
 /** 全冊ぶんの合計上限 (3 冊 × 10 ページ × ~20KB = 約 0.6MB を見込む) */
 export const MAX_TOTAL_BOOK_AUDIO_BYTES = 2 * 1024 * 1024;
 
