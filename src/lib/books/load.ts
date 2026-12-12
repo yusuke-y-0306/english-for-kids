@@ -68,6 +68,8 @@ export type BookSource = { path: string; data: unknown };
 export type BookAudioManifest = {
   voice?: string;
   rate?: string;
+  /** edge-tts のピッチ (声の高さ)。絵本の読み聞かせ用 (issue #154) */
+  pitch?: string;
   books: Record<string, { pages: unknown[] }>;
 };
 

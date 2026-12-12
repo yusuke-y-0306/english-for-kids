@@ -67,7 +67,7 @@ src/lib/audio/book-assets.ts     # 音声パスと予算
   ページ表示と音がずれない）。
 - 生成: `npm run books:generate`（足りないページだけ）/ `-- --force` / `-- --dry-run`
 - 実装はチャンツと同じ `scripts/chant-tts.py`（edge-tts + WordBoundary）。
-  声は `en-US-JennyNeural`、速さは単語音声と同じ `-10%`。
+  声は `en-US-JennyNeural`、速さは読み聞かせ用に `-25%`、声の高さを `+15Hz` に上げて抑揚をつける。
 - manifest には **読み上げた文 (`text`)** も残す。本文を直して音声を作り直し忘れると
   `buildBooks()` が落ちる（古い音声で新しい文を読ませない）。
 - 予算: 1 ページ 60KB / 全冊 2MB（`book-assets.ts`）。

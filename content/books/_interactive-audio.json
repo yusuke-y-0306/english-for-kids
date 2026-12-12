@@ -1,52 +1,53 @@
 {
   "voice": "en-US-JennyNeural",
-  "rate": "-10%",
+  "rate": "-25%",
+  "pitch": "+15Hz",
   "books": {
     "the-magic-spoon": {
       "pages": {
         "page-1": {
           "src": "/audio/books/the-magic-spoon/page-1.mp3",
-          "durationMs": 13442,
+          "durationMs": 16050,
           "text": "Mia finds a small restaurant with a golden sign. It says, \"The Magic Spoon.\" A friendly owl opens the door and says, \"Welcome! You may choose any table you like.\""
         },
         "page-2a": {
           "src": "/audio/books/the-magic-spoon/page-2a.mp3",
-          "durationMs": 9900,
+          "durationMs": 11800,
           "text": "Mia sits by the window. The menu floats in the air and turns its pages by itself. \"What would you like to order?\" asks the owl."
         },
         "page-2b": {
           "src": "/audio/books/the-magic-spoon/page-2b.mp3",
-          "durationMs": 10928,
+          "durationMs": 13033,
           "text": "Mia sits near the kitchen. A big bear chef is singing, and the spoons are stirring the pots by themselves. \"Would you like to help me?\" he asks."
         },
         "page-3a": {
           "src": "/audio/books/the-magic-spoon/page-3a.mp3",
-          "durationMs": 11997,
+          "durationMs": 14317,
           "text": "The star soup arrives in a silver bowl. Tiny stars are dancing in the soup, and they smell like warm honey. Puff sneezes, and a little spark flies into the air."
         },
         "page-3b": {
           "src": "/audio/books/the-magic-spoon/page-3b.mp3",
-          "durationMs": 10164,
+          "durationMs": 12117,
           "text": "A silver plate lands softly on the table. On it is a small cake shaped like the moon. It is still warm, and it hums a quiet song."
         },
         "page-4a": {
           "src": "/audio/books/the-magic-spoon/page-4a.mp3",
-          "durationMs": 11539,
+          "durationMs": 13767,
           "text": "Mia takes one small bite. Suddenly the lights turn gold, and soft music fills the room. Her chair lifts off the floor, and Puff laughs out loud."
         },
         "page-4b": {
           "src": "/audio/books/the-magic-spoon/page-4b.mp3",
-          "durationMs": 12233,
+          "durationMs": 14600,
           "text": "Mia closes her eyes and makes a wish. The little spark circles her three times, then writes a word in the air: \"Thank you.\" The owl smiles and claps its wings."
         },
         "page-5a": {
           "src": "/audio/books/the-magic-spoon/page-5a.mp3",
-          "durationMs": 12636,
+          "durationMs": 15083,
           "text": "Mia holds Puff's hand, and they float gently back down. The owl brings a tiny golden spoon. \"You found the magic,\" it says. \"It was in your kind words.\""
         },
         "page-5b": {
           "src": "/audio/books/the-magic-spoon/page-5b.mp3",
-          "durationMs": 11428,
+          "durationMs": 13633,
           "text": "Mia says thank you and laughs. The restaurant gives her one last gift: the little spoon hums a song all the way home. \"Come back soon,\" says the owl."
         }
       }
