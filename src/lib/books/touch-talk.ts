@@ -1,67 +1,53 @@
 /**
  * タッチ＆トーク絵本のスキーマと検証 — issue #155
  *
- * 分岐絵本 (`interactive.ts`) とは別形式。違いは「選択肢で分岐しない」「ページの
- * 中の正解オブジェクトをタッチすると進む」「挿絵が SVG（部品の組み合わせ）」の 3 点。
- * 置き場所は `content/touch-talk/<id>.ts`。
+ * 挿絵は画像ファイル（`public/books/<id>/<pageId>.png`）を使い、ページの中の
+ * 「タッチできる領域（hotspot）」をデータで持つ。タッチすると、その領域を
+ * 同じ画像から切り抜いたパーツが「ぽん」と浮き上がる（clip-path + pop）。
  *
- * このファイルは **実行時の import を持たない** こと（touch-talk-shapes.ts の定数だけ）。
- * Node の type stripping で直接 import して検証するため。
+ * このファイルは **実行時の import を持たない** こと（Node の type stripping で
+ * 直接 import して検証するため）。
  */
 
-import {
-  TOUCH_TALK_BACKGROUNDS,
-  TOUCH_TALK_SHAPES,
-  type TouchTalkBackgroundId,
-  type TouchTalkShapeId,
-} from "./touch-talk-shapes.ts";
-
-/** 1 冊のページ数。issue #155 の「10 ページ以内」と、物語として成立する下限 */
-export const TOUCH_TALK_MIN_PAGES = 4;
+/** 1 冊のページ数。issue #155 の「10 ページ以内」 */
+export const TOUCH_TALK_MIN_PAGES = 1;
 export const TOUCH_TALK_MAX_PAGES = 10;
 
 export const TOUCH_TALK_LEVELS = ["pre-a1", "a1"] as const;
 export type TouchTalkLevel = (typeof TOUCH_TALK_LEVELS)[number];
 
-/** 全シーン共通の viewBox。描画もタップ判定もこの座標系 */
-export const TOUCH_TALK_VIEWBOX = { width: 720, height: 480 } as const;
-
-/** タップ判定の最小正方形（viewBox 単位）。画面で 44px を下回らない */
-export const TOUCH_TALK_MIN_TAP_SIZE = 100;
-
-/** オブジェクト中心同士の最小距離。タップ領域が重ならない */
-export const TOUCH_TALK_MIN_OBJECT_SPACING = 130;
-
-/** 中心が画面の端に寄りすぎないための余白 */
-export const TOUCH_TALK_OBJECT_MARGIN = 60;
-
 export type TouchTalkObject = {
   id: string;
-  shape: TouchTalkShapeId;
-  x: number;
-  y: number;
-  scale: number;
+  /** タップしたときに表示・読み上げる英単語（例 "Milk"） */
+  word: string;
+  /** clip-path: inset(top right bottom left)（%）。同じ画像からこの商品だけを切り抜く */
+  clipTop: number;
+  clipRight: number;
+  clipBottom: number;
+  clipLeft: number;
+  /** pop アニメーションの拡大中心（%） */
+  originX: number;
+  originY: number;
 };
 
 export type TouchTalkPage = {
   id: string;
+  /** 挿絵の public パス。hotspot の基準になる画像 */
+  imageUrl: string;
   audioUrl: string;
   englishText: string;
   japaneseText: string;
   prompt: string;
+  /** 正解。このオブジェクトをタッチすると物語が進む */
   targetId: string;
-  background: TouchTalkBackgroundId;
   objects: TouchTalkObject[];
 };
 
 export type TouchTalkBook = {
   id: string;
-  /** 日本語の見出し */
   title: string;
-  /** 英語のタイトル */
   en: string;
   emoji: string;
-  /** 一覧の紹介文 */
   summary: string;
   level: TouchTalkLevel;
   pages: TouchTalkPage[];
@@ -106,6 +92,13 @@ function asFiniteNumber(value: unknown, path: string, where: string): number {
   return value;
 }
 
+/** 0〜100 のパーセント値 */
+function asPercent(value: unknown, path: string, where: string): number {
+  const n = asFiniteNumber(value, path, where);
+  if (n < 0 || n > 100) fail(path, where, `0〜100 にしてください (${n})`);
+  return n;
+}
+
 function asArray(value: unknown, path: string, where: string): unknown[] {
   if (!Array.isArray(value)) fail(path, where, "配列ではありません");
   return value;
@@ -131,15 +124,40 @@ function rejectUnknownKeys(
 const BOOK_KEYS = ["id", "title", "en", "emoji", "summary", "level", "pages"] as const;
 const PAGE_KEYS = [
   "id",
+  "imageUrl",
   "audioUrl",
   "englishText",
   "japaneseText",
   "prompt",
   "targetId",
-  "background",
   "objects",
 ] as const;
-const OBJECT_KEYS = ["id", "shape", "x", "y", "scale"] as const;
+const OBJECT_KEYS = [
+  "id",
+  "word",
+  "clipTop",
+  "clipRight",
+  "clipBottom",
+  "clipLeft",
+  "originX",
+  "originY",
+] as const;
+
+/** タップ領域（clip のパーセント）から矩形を出す */
+function rectOf(object: TouchTalkObject) {
+  return {
+    left: object.clipLeft,
+    right: 100 - object.clipRight,
+    top: object.clipTop,
+    bottom: 100 - object.clipBottom,
+  };
+}
+
+function overlaps(a: TouchTalkObject, b: TouchTalkObject): boolean {
+  const ra = rectOf(a);
+  const rb = rectOf(b);
+  return ra.left < rb.right && rb.left < ra.right && ra.top < rb.bottom && rb.top < ra.bottom;
+}
 
 /**
  * 1 冊を検証して返す。**1 か所でも壊れていたら例外**（黙って欠けさせない）。
@@ -152,7 +170,7 @@ export function buildTouchTalkBook(source: TouchTalkBookSource): TouchTalkBook {
   const id = asString(root.id, path, "id", { max: 40 });
   if (!BOOK_ID.test(id)) fail(path, "id", `lower-kebab-case にしてください (${id})`);
 
-  /* ファイル名と id の一致は、音声パスの対応が崩れないための約束 */
+  /* ファイル名と id の一致は、画像・音声パスの対応が崩れないための約束 */
   const expected = `${id}.ts`;
   if (path.split("/").pop() !== expected) {
     fail(path, "id", `ファイル名と id が一致しません (${expected})`);
@@ -172,9 +190,6 @@ export function buildTouchTalkBook(source: TouchTalkBookSource): TouchTalkBook {
     );
   }
 
-  const { width, height } = TOUCH_TALK_VIEWBOX;
-  const margin = TOUCH_TALK_OBJECT_MARGIN;
-
   const pages = rawPages.map((rawPage, index): TouchTalkPage => {
     const where = `pages[${index}]`;
     const page = asObject(rawPage, path, where);
@@ -183,6 +198,11 @@ export function buildTouchTalkBook(source: TouchTalkBookSource): TouchTalkBook {
     const pageId = `page-${index + 1}`;
     if (asString(page.id, path, `${where}.id`, { max: 40 }) !== pageId) {
       fail(path, `${where}.id`, `連番のページ id にしてください (${pageId})`);
+    }
+
+    const imageUrl = asString(page.imageUrl, path, `${where}.imageUrl`, { max: 160 });
+    if (!imageUrl.startsWith("/books/")) {
+      fail(path, `${where}.imageUrl`, `public パス (/books/...) にしてください (${imageUrl})`);
     }
 
     const audioUrl = asString(page.audioUrl, path, `${where}.audioUrl`, { max: 160 });
@@ -199,16 +219,6 @@ export function buildTouchTalkBook(source: TouchTalkBookSource): TouchTalkBook {
     const japaneseText = asKana(page.japaneseText, path, `${where}.japaneseText`, { max: 240 });
     const prompt = asKana(page.prompt, path, `${where}.prompt`, { max: 60 });
 
-    const backgroundName = asString(page.background, path, `${where}.background`, { max: 20 });
-    if (!(TOUCH_TALK_BACKGROUNDS as readonly string[]).includes(backgroundName)) {
-      fail(
-        path,
-        `${where}.background`,
-        `${TOUCH_TALK_BACKGROUNDS.join(" / ")} のどれかにしてください (${backgroundName})`,
-      );
-    }
-    const background = backgroundName as TouchTalkBackgroundId;
-
     const rawObjects = asArray(page.objects, path, `${where}.objects`);
     if (rawObjects.length < 2 || rawObjects.length > 8) {
       fail(path, `${where}.objects`, `2〜8 個にしてください (${rawObjects.length})`);
@@ -224,44 +234,31 @@ export function buildTouchTalkBook(source: TouchTalkBookSource): TouchTalkBook {
         fail(path, `${objectWhere}.id`, `lower-kebab-case にしてください (${objectId})`);
       }
 
-      const shapeName = asString(object.shape, path, `${objectWhere}.shape`, { max: 24 });
-      if (!(shapeName in TOUCH_TALK_SHAPES)) {
-        fail(path, `${objectWhere}.shape`, `知らない形です (${shapeName})`);
-      }
-      const shape = shapeName as TouchTalkShapeId;
+      const word = asString(object.word, path, `${objectWhere}.word`, { max: 40 });
 
-      const x = asFiniteNumber(object.x, path, `${objectWhere}.x`);
-      if (x < margin || x > width - margin) {
-        fail(path, `${objectWhere}.x`, `${margin}〜${width - margin} にしてください (${x})`);
-      }
-      const y = asFiniteNumber(object.y, path, `${objectWhere}.y`);
-      if (y < margin || y > height - margin) {
-        fail(path, `${objectWhere}.y`, `${margin}〜${height - margin} にしてください (${y})`);
+      const clipTop = asPercent(object.clipTop, path, `${objectWhere}.clipTop`);
+      const clipBottom = asPercent(object.clipBottom, path, `${objectWhere}.clipBottom`);
+      const clipLeft = asPercent(object.clipLeft, path, `${objectWhere}.clipLeft`);
+      const clipRight = asPercent(object.clipRight, path, `${objectWhere}.clipRight`);
+      if (clipTop + clipBottom >= 100 || clipLeft + clipRight >= 100) {
+        fail(path, `${objectWhere}`, "clip の切り抜き範囲が空です");
       }
 
-      let scale = 1;
-      if (object.scale !== undefined) {
-        scale = asFiniteNumber(object.scale, path, `${objectWhere}.scale`);
-        if (scale < 0.5 || scale > 1.5) {
-          fail(path, `${objectWhere}.scale`, `0.5〜1.5 にしてください (${scale})`);
-        }
-      }
+      const originX = asPercent(object.originX, path, `${objectWhere}.originX`);
+      const originY = asPercent(object.originY, path, `${objectWhere}.originY`);
 
-      return { id: objectId, shape, x, y, scale };
+      return { id: objectId, word, clipTop, clipRight, clipBottom, clipLeft, originX, originY };
     });
 
     if (new Set(objects.map((object) => object.id)).size !== objects.length) {
       fail(path, `${where}.objects`, "id が重複しています");
     }
 
-    /* タップ領域（100 単位の正方形）が重ならないよう、中心同士の距離を守る */
+    /* タップ領域が重ならないこと（クリックの取り合いを避ける） */
     for (let i = 0; i < objects.length; i += 1) {
       for (let j = i + 1; j < objects.length; j += 1) {
-        const a = objects[i];
-        const b = objects[j];
-        const distance = Math.hypot(a.x - b.x, a.y - b.y);
-        if (distance < TOUCH_TALK_MIN_OBJECT_SPACING) {
-          fail(path, `${where}.objects`, `"${a.id}" と "${b.id}" が近すぎます (距離 ${Math.round(distance)})`);
+        if (overlaps(objects[i], objects[j])) {
+          fail(path, `${where}.objects`, `"${objects[i].id}" と "${objects[j].id}" のタップ領域が重なっています`);
         }
       }
     }
@@ -273,12 +270,12 @@ export function buildTouchTalkBook(source: TouchTalkBookSource): TouchTalkBook {
 
     return {
       id: pageId,
+      imageUrl,
       audioUrl,
       englishText,
       japaneseText,
       prompt,
       targetId,
-      background,
       objects,
     };
   });

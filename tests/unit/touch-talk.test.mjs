@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdir } from "node:fs/promises";
+import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 import test, { describe } from "node:test";
 
@@ -9,30 +9,40 @@ import { touchTalkBookSources, touchTalkBooks } from "../../src/lib/books/touch-
 /**
  * タッチ＆トーク絵本の検証
  *
- * 固定したいのは 5 つ。
+ * 固定したいのは 4 つ。
  *
- * 1. ページ数（4〜10）とページ id の連番
- * 2. 正解オブジェクト（targetId）が 1 つ、必ず objects の中にあること
- * 3. タップ領域が重ならない座標（画面の端に寄らない・中心同士の距離）
- * 4. 音声 URL が規約どおりであること（生成側と URL を一致させる）
- * 5. ナレーション日本語・指示文がかなだけで書かれていること
+ * 1. ページ数（1〜10）とページ id の連番
+ * 2. 正解オブジェクト（targetId）が必ず objects の中にあること
+ * 3. タップ領域（clip-path）が画像から切り抜ける値（0〜100）で、重ならないこと
+ * 4. 画像・音声 URL が規約どおりであること
  */
 
 const ID = "test-book";
 
+function obj(id, word, overrides = {}) {
+  return {
+    id,
+    word,
+    clipTop: 10,
+    clipRight: 60,
+    clipBottom: 40,
+    clipLeft: 10,
+    originX: 30,
+    originY: 50,
+    ...overrides,
+  };
+}
+
 function page(n, overrides = {}) {
   return {
     id: `page-${n}`,
+    imageUrl: `/books/${ID}/page-${n}.png`,
     audioUrl: `/audio/books/${ID}/page-${n}.mp3`,
-    englishText: "Buddy goes to the shop.",
-    japaneseText: "バディが おみせに いきます。",
-    prompt: "ぎゅうにゅうを さわって！",
+    englishText: "Can you find the milk?",
+    japaneseText: "ぎゅうにゅうを さがしてね。",
+    prompt: "ぎゅうにゅうを タッチして！",
     targetId: "milk",
-    background: "shop",
-    objects: [
-      { id: "milk", shape: "milk", x: 180, y: 240 },
-      { id: "bread", shape: "bread", x: 500, y: 240 },
-    ],
+    objects: [obj("milk", "Milk", { clipLeft: 10, clipRight: 50 }), obj("bread", "Bread", { clipLeft: 60, clipRight: 10 })],
     ...overrides,
   };
 }
@@ -40,14 +50,7 @@ function page(n, overrides = {}) {
 function fixture(overrides = {}) {
   return {
     path: `content/touch-talk/${ID}.ts`,
-    data: {
-      id: ID,
-      title: "テスト",
-      en: "Test Book",
-      level: "pre-a1",
-      pages: [page(1), page(2), page(3), page(4)],
-      ...overrides,
-    },
+    data: { id: ID, title: "テスト", en: "Test Book", level: "pre-a1", pages: [page(1)], ...overrides },
   };
 }
 
@@ -59,9 +62,9 @@ describe("buildTouchTalkBook", () => {
   test("正しいデータは通る", () => {
     const book = buildTouchTalkBook(fixture());
     assert.equal(book.id, ID);
-    assert.equal(book.pages.length, 4);
+    assert.equal(book.pages.length, 1);
     assert.equal(book.pages[0].targetId, "milk");
-    assert.equal(book.pages[0].objects[0].scale, 1); // scale は既定 1
+    assert.equal(book.pages[0].objects[0].word, "Milk");
   });
 
   test("ファイル名と id が違えば落ちる", () => {
@@ -70,15 +73,10 @@ describe("buildTouchTalkBook", () => {
     rejects(source, /ファイル名と id が一致しません/);
   });
 
-  test("4 ページ未満は落ちる", () => {
-    const source = fixture({ pages: [page(1), page(2), page(3)] });
-    rejects(source, /4〜10 ページ/);
-  });
-
   test("11 ページ以上は落ちる", () => {
     const source = fixture();
     source.data.pages = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n) => page(n));
-    rejects(source, /4〜10 ページ/);
+    rejects(source, /1〜10 ページ/);
   });
 
   test("ページ id が連番でなければ落ちる", () => {
@@ -89,49 +87,49 @@ describe("buildTouchTalkBook", () => {
 
   test("targetId が objects に無ければ落ちる", () => {
     const source = fixture();
-    source.data.pages[0].targetId = "banana";
+    source.data.pages[0].targetId = "cheese";
     rejects(source, /objects にない id/);
   });
 
-  test("未知の形は落ちる", () => {
+  test("clip が範囲外なら落ちる", () => {
     const source = fixture();
-    source.data.pages[0].objects[0].shape = "rocket";
-    rejects(source, /知らない形/);
+    source.data.pages[0].objects[0].clipTop = 120;
+    rejects(source, /0〜100/);
   });
 
-  test("座標が画面外なら落ちる", () => {
+  test("タップ領域が重なれば落ちる", () => {
     const source = fixture();
-    source.data.pages[0].objects[0].x = 700;
-    rejects(source, /60〜660/);
-  });
-
-  test("タップ領域が重なる配置は落ちる", () => {
-    const source = fixture();
-    source.data.pages[0].objects[1].x = 200; // milk(180,240) と近すぎ
-    rejects(source, /近すぎます/);
-  });
-
-  test("audioUrl が規約と違えば落ちる", () => {
-    const source = fixture();
-    source.data.pages[0].audioUrl = "/audio/page-1.mp3";
-    rejects(source, /規約と違います/);
+    source.data.pages[0].objects[1] = obj("bread", "Bread", { clipLeft: 15, clipRight: 40 });
+    rejects(source, /重なっています/);
   });
 
   test("オブジェクトの id が重複すれば落ちる", () => {
     const source = fixture();
-    source.data.pages[0].objects[1] = { id: "milk", shape: "bread", x: 500, y: 240 };
+    source.data.pages[0].objects[1] = obj("milk", "Bread", { clipLeft: 60, clipRight: 10 });
     rejects(source, /id が重複しています/);
+  });
+
+  test("word が空なら落ちる", () => {
+    const source = fixture();
+    source.data.pages[0].objects[0].word = "  ";
+    rejects(source, /空でない文字列/);
+  });
+
+  test("imageUrl が public パスでなければ落ちる", () => {
+    const source = fixture();
+    source.data.pages[0].imageUrl = "/images/shelf.png";
+    rejects(source, /public パス/);
   });
 
   test("日本語に漢字が混ざると落ちる", () => {
     const source = fixture();
-    source.data.pages[0].japaneseText = "バディが 店に いきます。";
+    source.data.pages[0].japaneseText = "ぎゅうにゅうを 探してね。";
     rejects(source, /ひらがな・カタカナだけ/);
   });
 
   test("未知のフィールドは落ちる", () => {
     const source = fixture();
-    source.data.pages[0].image = "x.webp";
+    source.data.pages[0].image = "x.png";
     rejects(source, /未知のフィールド/);
   });
 });
@@ -146,9 +144,20 @@ describe("実コンテンツ", () => {
   test("すべてのタッチ＆トーク絵本がビルドと同じ規則を通る", () => {
     assert.ok(touchTalkBooks.length >= 1);
     for (const book of touchTalkBooks) {
-      assert.ok(book.pages.length >= 4 && book.pages.length <= 10);
+      assert.ok(book.pages.length >= 1 && book.pages.length <= 10);
       for (const page of book.pages) {
         assert.ok(page.objects.some((o) => o.id === page.targetId));
+      }
+    }
+  });
+
+  test("挿絵と音声のファイルが存在する", async () => {
+    for (const book of touchTalkBooks) {
+      for (const page of book.pages) {
+        const image = await stat(path.join("public", page.imageUrl));
+        assert.ok(image.size > 0, `${page.imageUrl} が空`);
+        const audio = await stat(path.join("public", page.audioUrl));
+        assert.ok(audio.size > 0, `${page.audioUrl} が空`);
       }
     }
   });

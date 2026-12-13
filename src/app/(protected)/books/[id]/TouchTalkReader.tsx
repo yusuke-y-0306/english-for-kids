@@ -7,28 +7,18 @@ import { Button, LinkButton } from "@/components/ui";
 import { playBookPage, stopBookPlayback } from "@/lib/audio/book-playback";
 import { isMuted, subscribeMuted } from "@/lib/audio/settings";
 import { useAudioMuted } from "@/lib/audio/use-audio-muted";
-import {
-  TOUCH_TALK_MIN_TAP_SIZE,
-  TOUCH_TALK_VIEWBOX,
-  type TouchTalkBook,
-} from "@/lib/books/touch-talk";
-import { TOUCH_TALK_SHAPES } from "@/lib/books/touch-talk-shapes";
-import {
-  TOUCH_TALK_BACKGROUND_ART,
-  TOUCH_TALK_SHAPE_ART,
-  TouchTalkDefs,
-} from "./touch-talk-art";
+import type { TouchTalkBook, TouchTalkObject } from "@/lib/books/touch-talk";
 
 /**
  * タッチ＆トーク絵本のリーダー — issue #155
  *
- * 分岐絵本 (`InteractiveBookReader`) との違いは **ページ送りが「絵の中の正解を
- * タッチ」で決まる** こと。まちがったものを触っても先へ進まず、正解だけが物語を進める。
+ * 挿絵の商品をタッチすると、その商品だけを画像から切り抜いたパーツが
+ * 「ぽん」と浮き上がり、英単語を表示・読み上げる。正解（targetId）を
+ * タッチすると物語が進む（最終ページなら読了）。
  *
- * - ナレーション音声はページを開くと自動で鳴る（初回だけブラウザに止められたら
- *   ボタンで鳴らす）。
- * - まちがいは「ちがうよ」とやさしく伝えるだけで、ペナルティは無い。
- * - 読了は最後のページの正解をタッチしたとき **1 回だけ** 記録する（絵本 ID が冪等キー）。
+ * - 音声ナレーションはページを開くと自動で鳴る（既存の絵本と同じ）
+ * - 商品の単語は端末の speechSynthesis で読む（サンプル実装。後で生成音声に差し替え可）
+ * - 読了は最後のページの正解をタッチしたとき 1 回だけ記録する
  */
 
 type Props = {
@@ -42,14 +32,14 @@ export default function TouchTalkReader({ book, alreadyRead }: Props) {
   const [done, setDone] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [blocked, setBlocked] = useState(false);
-  const [wrongObjectId, setWrongObjectId] = useState<string | null>(null);
+  /** いま「ぽん」と浮いている商品 */
+  const [activeObjectId, setActiveObjectId] = useState<string | null>(null);
+  /** いま表示している英単語 */
+  const [spokenWord, setSpokenWord] = useState<string | null>(null);
   const recorded = useRef(false);
 
   const page = book.pages[pageIndex];
   const lastPage = pageIndex === book.pages.length - 1;
-  const targetObject = page.objects.find((object) => object.id === page.targetId) ?? page.objects[0];
-  const targetLabel = TOUCH_TALK_SHAPES[targetObject.shape].label;
-  const wrongObject = page.objects.find((object) => object.id === wrongObjectId);
 
   /* 読了を 1 回だけ記録する（失敗しても読書は止めない） */
   useEffect(() => {
@@ -104,19 +94,36 @@ export default function TouchTalkReader({ book, alreadyRead }: Props) {
     play(page.audioUrl);
   }
 
-  function tap(objectId: string) {
+  function speakWord(word: string) {
+    if (muted) return;
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(word);
+    utterance.lang = "en-US";
+    utterance.rate = 0.9;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function tap(object: TouchTalkObject) {
     if (done) return;
-    if (objectId === page.targetId) {
+
+    /* ぽん、と浮き上がる */
+    setActiveObjectId(object.id);
+    window.setTimeout(() => setActiveObjectId(null), 500);
+
+    /* 単語を表示して読み上げる */
+    setSpokenWord(object.word);
+    speakWord(object.word);
+
+    /* 正解なら物語を進める */
+    if (object.id === page.targetId) {
       stopBookPlayback();
       setPlaying(false);
-      setWrongObjectId(null);
       if (lastPage) {
         setDone(true);
       } else {
         setPageIndex((index) => index + 1);
       }
-    } else {
-      setWrongObjectId(objectId);
     }
   }
 
@@ -125,7 +132,8 @@ export default function TouchTalkReader({ book, alreadyRead }: Props) {
     setPlaying(false);
     recorded.current = false;
     setBlocked(false);
-    setWrongObjectId(null);
+    setActiveObjectId(null);
+    setSpokenWord(null);
     setPageIndex(0);
     setDone(false);
   }
@@ -153,81 +161,56 @@ export default function TouchTalkReader({ book, alreadyRead }: Props) {
           {page.prompt}
         </p>
 
-        <div className="relative mt-2">
-          <svg
-            viewBox={`0 0 ${TOUCH_TALK_VIEWBOX.width} ${TOUCH_TALK_VIEWBOX.height}`}
-            className="h-auto w-full"
-            role="group"
-            aria-label={page.prompt}
-          >
-            <TouchTalkDefs />
-            {TOUCH_TALK_BACKGROUND_ART[page.background]()}
-            {page.objects.map((object) => {
-              const Shape = TOUCH_TALK_SHAPE_ART[object.shape];
-              const size = TOUCH_TALK_MIN_TAP_SIZE * object.scale;
-              const isWrong = wrongObjectId === object.id;
-              return (
-                <g
-                  key={object.id}
-                  transform={`translate(${object.x} ${object.y}) scale(${object.scale})`}
-                >
-                  {/* 揺れは位置・拡大の外側ではなく内側に掛ける（transform を上書きしない） */}
-                  <g className={isWrong ? "anim-shake" : undefined}>
-                    <Shape />
-                    <rect
-                      x={-size / 2}
-                      y={-size / 2}
-                      width={size}
-                      height={size}
-                      fill="transparent"
-                      pointerEvents="all"
-                      role="button"
-                      tabIndex={0}
-                      aria-label={TOUCH_TALK_SHAPES[object.shape].label}
-                      onClick={() => tap(object.id)}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter" || event.key === " ") {
-                          event.preventDefault();
-                          tap(object.id);
-                        }
-                      }}
-                    />
-                  </g>
-                  <text
-                    y={size / 2 + 26}
-                    textAnchor="middle"
-                    fontSize="20"
-                    fontFamily="var(--font-rounded)"
-                    fontWeight="700"
-                    fill="var(--color-ink)"
-                    stroke="var(--color-bunny)"
-                    strokeWidth="5"
-                    strokeLinejoin="round"
-                    paintOrder="stroke"
-                  >
-                    {TOUCH_TALK_SHAPES[object.shape].label}
-                  </text>
-                </g>
-              );
-            })}
-          </svg>
-
-          <span className="absolute top-2 right-2 rounded-chip bg-white/90 px-3 py-1 text-kid-caption font-extrabold text-ink-muted shadow-button">
-            {pageIndex + 1} / {book.pages.length} ページめ
-          </span>
+        {/* 挿絵＋タップ領域 */}
+        <div
+          className="relative mx-4 mt-3 select-none overflow-hidden rounded-2xl border-4 border-white shadow-card"
+          style={{ aspectRatio: "8 / 5" }}
+        >
+          {/* ベースの挿絵 */}
+          <img
+            src={page.imageUrl}
+            alt=""
+            draggable={false}
+            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          />
+          {/* 商品ごとの切り抜きレイヤー（タップで浮き上がる） */}
+          {page.objects.map((object) => {
+            const active = activeObjectId === object.id;
+            return (
+              <button
+                key={object.id}
+                type="button"
+                aria-label={object.word}
+                onClick={() => tap(object)}
+                className="absolute inset-0 cursor-pointer appearance-none border-0 p-0"
+                style={{
+                  backgroundImage: `url(${page.imageUrl})`,
+                  backgroundSize: "100% 100%",
+                  clipPath: `inset(${object.clipTop}% ${object.clipRight}% ${object.clipBottom}% ${object.clipLeft}% round 12px)`,
+                  transformOrigin: `${object.originX}% ${object.originY}%`,
+                  transform: active ? "scale(1.08) translateY(-6px)" : "none",
+                  filter: active ? "drop-shadow(0 8px 12px rgba(0,0,0,0.25))" : "none",
+                  transition: "transform 0.35s cubic-bezier(0.34,1.56,0.64,1), filter 0.2s",
+                  zIndex: active ? 5 : 1,
+                }}
+              />
+            );
+          })}
         </div>
 
-        <div aria-live="polite" className="px-4 pt-4 pb-5 sm:px-6">
+        {/* タップした単語 */}
+        <div
+          aria-live="polite"
+          className="mt-3 min-h-10 px-4 text-center text-2xl font-extrabold text-focus"
+        >
+          {spokenWord ?? ""}
+        </div>
+
+        <div className="px-4 pt-1 pb-5 sm:px-6">
           <p className="text-center text-kid-body font-extrabold text-ink">{page.englishText}</p>
           <p className="mt-1 text-center text-kid-label font-bold text-ink-muted">
             {page.japaneseText}
           </p>
-
-          {wrongObject && (
-            <p className="mt-3 text-center text-kid-caption font-extrabold text-danger">
-              それは {TOUCH_TALK_SHAPES[wrongObject.shape].label}。{targetLabel} を さがしてね。
-            </p>
-          )}
 
           <div className="mt-4 flex flex-col items-center gap-2">
             <Button
@@ -273,7 +256,7 @@ export default function TouchTalkReader({ book, alreadyRead }: Props) {
       )}
 
       <p className="text-center text-kid-caption font-bold text-ink-muted">
-        ただしい ものを さわると、おはなしが すすむよ。
+        えの なかの ものを タッチすると、なまえを おしえてくれるよ。
       </p>
     </main>
   );

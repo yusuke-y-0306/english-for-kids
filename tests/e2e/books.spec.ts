@@ -105,7 +105,7 @@ test.describe("えほん", () => {
     await expect(page.getByText(/\d+ さつ よんだ/)).toBeVisible();
   });
 
-  test("タッチ＆トーク絵本は正解をタッチすると先へ進む", async ({ page }) => {
+  test("タッチ＆トーク絵本は正解をタッチすると読了になる", async ({ page }) => {
     await page.goto("/books");
 
     const card = page.locator("main ul > li").filter({ hasText: "おつかい" });
@@ -114,9 +114,12 @@ test.describe("えほん", () => {
 
     await expect(page.getByRole("heading", { name: "おつかい" })).toBeVisible();
 
-    /* 1 ページ目はドアが正解。タッチすると 2 ページ目へ */
-    await expect(page.getByText("ドアを さわって、でかけよう！")).toBeVisible();
-    await page.getByRole("button", { name: "ドア" }).click();
-    await expect(page.getByText("かんばんを さわって、おみせに はいろう！")).toBeVisible();
+    /* 正解（Milk）は挿絵の左上 40%/37% あたり。切り抜きの中心をタッチする */
+    await expect(page.getByText("ぎゅうにゅうを タッチして！")).toBeVisible();
+    const milk = page.getByRole("button", { name: "Milk" });
+    const box = await milk.boundingBox();
+    if (!box) throw new Error("Milk のタップ領域が見つかりません");
+    await milk.click({ position: { x: box.width * 0.4, y: box.height * 0.37 } });
+    await expect(page.getByText("🎉 おしまい！")).toBeVisible();
   });
 });

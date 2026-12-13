@@ -171,6 +171,14 @@ async function checkTouchTalkBooks(linearBooks, interactiveBooks) {
     seen.add(book.id);
   }
 
+  /* 挿絵はこの形式の本体（SVG フォールバックが無い）ので、欠けたら落とす */
+  for (const book of touchTalkBooks) {
+    for (const page of book.pages) {
+      const imageFile = path.join(PUBLIC_DIRECTORY, page.imageUrl);
+      if (!(await exists(imageFile))) throw new Error(`${imageFile} がありません`);
+    }
+  }
+
   let missingAudio = 0;
   for (const book of touchTalkBooks) {
     for (const page of book.pages) {

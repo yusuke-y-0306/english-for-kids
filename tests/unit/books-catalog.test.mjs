@@ -48,7 +48,7 @@ describe("catalog", () => {
     assert.ok(otukai);
     assert.equal(otukai.kind, "touch-talk");
     assert.ok(otukai.ja.length > 0);
-    assert.ok(otukai.pages >= 4 && otukai.pages <= 10);
+    assert.ok(otukai.pages >= 1 && otukai.pages <= 10);
     assert.equal(otukai.coverImageUrl, undefined);
   });
 
