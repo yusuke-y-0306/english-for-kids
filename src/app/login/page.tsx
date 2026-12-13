@@ -36,9 +36,9 @@ export default async function LoginPage({
   const firstTimeDevice = pool.users.length > 0 && users.length === 0;
 
   return (
-    <main className="relative mx-auto flex w-full max-w-3xl flex-1 flex-col px-4 py-8 sm:px-6 sm:py-12">
+    <main className="relative app-shell app-shell--narrow flex flex-1 flex-col py-8 ipad:justify-center ipad:py-12">
       <div className="text-center">
-        <h1 className="text-[1.8rem] leading-tight font-extrabold tracking-tight text-ink sm:text-[2.2rem]">
+        <h1 className="text-kid-title leading-tight font-extrabold tracking-tight text-ink">
           こども英語<span className="text-forest">ひろば</span>
         </h1>
         <p className="mt-3 text-sm leading-relaxed font-bold text-[#5b4a3c]">

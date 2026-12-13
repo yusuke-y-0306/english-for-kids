@@ -32,6 +32,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  /* iPhone / iPad の実寸をそのまま使う。`viewportFit: cover` で
+     セーフエリア (ノッチ・ホームバー) の env() が使えるようになる (#163) */
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
   themeColor: "#cdeeff",
 };
 

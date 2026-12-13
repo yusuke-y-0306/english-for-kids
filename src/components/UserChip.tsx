@@ -48,7 +48,7 @@ export default function UserChip() {
   }
 
   return (
-    <span className="ml-2 flex items-center gap-1.5">
+    <span className="ml-1 flex shrink-0 items-center gap-1">
       <span
         className="flex items-center gap-1.5 rounded-full border-2 border-white bg-white/80 py-1 pr-3 pl-1 shadow-[0_2px_0_rgba(138,90,59,0.18)]"
         title={`${me.displayName} で ログインちゅう`}
@@ -60,7 +60,9 @@ export default function UserChip() {
         >
           {me.avatar}
         </span>
-        <span className="hidden text-xs font-extrabold text-[#5b4a3c] sm:inline">
+        {/* 名前は幅に余裕のあるときだけ。iPad 横 (1024px) でも 6 つのナビと
+            同居するので、ここで折り返すとヘッダーが崩れる (#163) */}
+        <span className="hidden text-xs font-extrabold whitespace-nowrap text-[#5b4a3c] min-[75rem]:inline">
           {me.displayName}
         </span>
       </span>

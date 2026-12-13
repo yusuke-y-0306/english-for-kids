@@ -74,7 +74,7 @@ export default async function ZukanCategoryPage({
     <>
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-2xl px-4 pt-5 pb-16 sm:px-6">
+      <main className="app-shell app-shell--practice pt-5 pb-16">
         <Link
           href="/zukan"
           className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-[3px] border-badge/20 bg-white px-4 py-2 text-sm font-extrabold text-badge shadow-[0_3px_0_rgba(138,90,59,0.16)] transition hover:-translate-y-0.5"
@@ -84,7 +84,7 @@ export default async function ZukanCategoryPage({
         </Link>
 
         <header className="mt-4 text-center">
-          <h1 className="text-[1.6rem] leading-tight font-extrabold tracking-tight text-ink sm:text-3xl">
+          <h1 className="text-kid-title leading-tight font-extrabold tracking-tight text-ink">
             {category.label}
           </h1>
           <p className="mt-2 text-sm font-extrabold text-ink-muted">

@@ -88,16 +88,16 @@ export default function FlashcardsPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col px-4 py-6 sm:px-6 sm:py-8">
+    <main className="app-shell app-shell--practice app-main flex flex-col">
       {/* ヘッダー */}
       <header className="flex items-center justify-between gap-3 rounded-full border-2 border-white bg-white/85 px-3 py-2.5 shadow-[0_5px_16px_rgba(122,104,87,0.12)] sm:px-4">
         <Link
           href="/"
           className="rounded-full px-3 py-1.5 text-kid-label font-extrabold text-ink-muted transition hover:bg-surface-muted hover:text-ink"
         >
-          ← ホーム
+          ←<span className="max-ipad:hidden"> ホーム</span>
         </Link>
-        <h1 className="text-base font-extrabold text-ink sm:text-lg">
+        <h1 className="text-lg font-extrabold text-ink">
           フラッシュカード
         </h1>
         <div className="flex items-center gap-1.5">
@@ -144,7 +144,7 @@ export default function FlashcardsPage() {
         )}
 
         {showAllCats && (
-          <div className="mt-3 grid grid-cols-2 gap-2 rounded-card border-4 border-white bg-surface-raised/85 p-3 shadow-card sm:grid-cols-3">
+          <div className="mt-3 grid grid-cols-3 gap-2 rounded-card border-4 border-white bg-surface-raised/85 p-3 shadow-card max-ipad:grid-cols-2">
             {categories.map((c) => (
               <Chip
                 key={c.id}
@@ -165,21 +165,25 @@ export default function FlashcardsPage() {
         )}
       </div>
 
-      {/* カード */}
-      <div className="mt-7 [perspective:1200px]">
+      {/*
+        iPad 横 (#163): カードを左、そうさを右に置く。片手で持ったまま
+        カードを大きく見せられる。iPhone / iPad 縦は縦に積む。
+      */}
+      <div className="mt-7 grid items-start gap-6 ipad:grid-cols-[minmax(0,1.6fr)_minmax(0,0.4fr)] max-ipad-l:grid-cols-1 max-ipad:gap-4">
+        <div className="[perspective:1200px]">
         <button
           type="button"
           onClick={flip}
           aria-label="カードをめくる"
           data-testid="flashcard"
-          className="relative block h-72 w-full [transform-style:preserve-3d] transition-transform duration-500 ease-out active:scale-[0.995] sm:h-80"
+          className="relative block h-96 w-full [transform-style:preserve-3d] transition-transform duration-500 ease-out active:scale-[0.995] max-ipad:h-72"
           style={{ transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
         >
           {/* おもてがわ（えいご） */}
           <div
             className={`absolute inset-0 flex flex-col items-center justify-center rounded-card border-4 border-white bg-gradient-to-br ${cat.color} p-6 text-white shadow-float [backface-visibility:hidden]`}
           >
-            <div className="text-7xl drop-shadow-sm">{word.emoji}</div>
+            <div className="text-8xl drop-shadow-sm max-ipad:text-7xl">{word.emoji}</div>
             <div className="mt-4 text-4xl font-extrabold tracking-tight drop-shadow-sm">
               {word.en}
             </div>
@@ -190,7 +194,7 @@ export default function FlashcardsPage() {
 
           {/* うらがわ（にほんご） */}
           <div className="absolute inset-0 flex flex-col items-center justify-center rounded-card border-4 border-white bg-cream p-6 shadow-float [backface-visibility:hidden] [transform:rotateY(180deg)]">
-            <div className="text-7xl">{word.emoji}</div>
+            <div className="text-8xl max-ipad:text-7xl">{word.emoji}</div>
             <div className="mt-4 text-4xl font-extrabold tracking-tight text-ink">
               {word.ja}
             </div>
@@ -201,13 +205,15 @@ export default function FlashcardsPage() {
         </button>
       </div>
 
-      {/* よみあげ (#84)。カードの外に置く (カード自体が button のため) */}
-      <div className="mt-4 flex justify-center">
-        <SpeakButton word={word} label="えいごで きく" />
-      </div>
+        {/* 右の列 (iPad 横ではカードの横、縦では下) */}
+        <div className="flex flex-col gap-4 ipad:sticky ipad:top-24">
+          {/* よみあげ (#84)。カードの外に置く (カード自体が button のため) */}
+          <div className="flex justify-center">
+            <SpeakButton word={word} label="えいごで きく" />
+          </div>
 
-      {/* そうさ */}
-      <div className="mt-6 flex items-center justify-center gap-3">
+          {/* そうさ */}
+          <div className="flex items-center justify-center gap-3">
         <button
           onClick={() => go(-1)}
           className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-white bg-white text-lg font-extrabold text-[#5b4a3c] shadow-[0_4px_0_rgba(122,104,87,0.18)] transition hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none"
@@ -228,13 +234,15 @@ export default function FlashcardsPage() {
         </button>
       </div>
 
-      <div className="mt-4 flex justify-center">
-        <button
-          onClick={doShuffle}
-          className="rounded-full px-4 py-2 text-sm font-extrabold text-[#5b4a3c] underline decoration-[#c9b9a6] decoration-2 underline-offset-4 transition hover:bg-white hover:text-ink"
-        >
-          シャッフル
-        </button>
+          <div className="flex justify-center">
+            <button
+              onClick={doShuffle}
+              className="rounded-full px-4 py-2 text-sm font-extrabold text-[#5b4a3c] underline decoration-[#c9b9a6] decoration-2 underline-offset-4 transition hover:bg-white hover:text-ink"
+            >
+              シャッフル
+            </button>
+          </div>
+        </div>
       </div>
     </main>
   );

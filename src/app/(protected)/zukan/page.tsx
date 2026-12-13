@@ -68,17 +68,17 @@ export default async function ZukanPage() {
     <>
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-3xl px-4 pt-6 pb-16 sm:px-6">
+      <main className="app-shell pt-6 pb-16">
         <header className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-badge px-4 py-1.5 font-display text-[0.68rem] font-semibold tracking-[0.2em] text-cream shadow-[0_3px_0_rgba(61,50,41,0.25)]">
             ZUKAN
           </span>
-          <h1 className="mt-4 text-[1.7rem] leading-tight font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h1 className="mt-4 text-kid-title leading-tight font-extrabold tracking-tight text-ink">
             ずかん
           </h1>
-          <p className="mt-3 text-[0.9rem] leading-relaxed font-bold text-[#5b4a3c] sm:text-base">
+          <p className="mt-3 text-kid-body leading-relaxed font-bold text-[#5b4a3c]">
             おぼえた ことばが、ずかんに ふえていくよ。
-            <br className="sm:hidden" />
+            <br className="ipad:hidden" />
             <span className="text-[#8f7a5e]">
               （クイズで {MASTERY_THRESHOLDS.correctForMastered} かい せいかい、または はつおんで ok で
               1 こ ふえるよ）
@@ -157,11 +157,11 @@ function SealBook({
         </span>
       </div>
 
-      <ul className="mt-3 grid grid-cols-8 justify-items-center gap-1.5 sm:gap-2">
+      <ul className="mt-3 grid grid-cols-8 justify-items-center gap-2 max-ipad:grid-cols-4 max-ipad:gap-1.5">
         {slots.map((slot) => (
           <li key={slot.id}>
             <span
-              className={`flex h-8 w-8 items-center justify-center rounded-full border-2 sm:h-9 sm:w-9 ${
+              className={`flex h-9 w-9 items-center justify-center rounded-full border-2 max-ipad:h-8 max-ipad:w-8 ${
                 slot.seal
                   ? "border-[#e0b21c] bg-white shadow-[0_2px_0_rgba(224,178,28,0.4)]"
                   : "border-[#e2d3bd] bg-[#fffdf8]"
@@ -175,7 +175,7 @@ function SealBook({
                   alt=""
                   width={28}
                   height={28}
-                  className={slot.seal ? "h-6 w-6 sm:h-7 sm:w-7" : "h-6 w-6 opacity-25 sm:h-7 sm:w-7"}
+                  className={slot.seal ? "h-7 w-7" : "h-7 w-7 opacity-25"}
                 />
               ) : (
                 <span aria-hidden className="text-sm font-extrabold text-[#c9b9a3]">
@@ -285,7 +285,7 @@ function SoonShelves() {
 function FirstStep() {
   return (
     <section className="mt-5 rounded-[28px] border-4 border-white bg-[#f1ecff] px-5 py-6 text-center shadow-[0_10px_26px_rgba(122,104,87,0.14)] sm:px-8">
-      <h2 className="text-lg font-extrabold text-ink sm:text-xl">まだ 0 こ だよ</h2>
+      <h2 className="text-xl font-extrabold text-ink">まだ 0 こ だよ</h2>
       <p className="mx-auto mt-2 max-w-sm text-[0.86rem] leading-relaxed font-bold text-[#5b4a3c]">
         クイズで 3 かい せいかい すると、ずかんに 1 こ ふえるよ。
         <br />

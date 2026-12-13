@@ -32,15 +32,15 @@ export default async function BooksPage() {
     <>
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-3xl px-4 pt-6 pb-16 sm:px-6">
+      <main className="app-shell pt-6 pb-16">
         <header className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-badge px-4 py-1.5 font-display text-[0.68rem] font-semibold tracking-[0.2em] text-cream shadow-[0_3px_0_rgba(61,50,41,0.25)]">
             BOOKS
           </span>
-          <h1 className="mt-4 text-[1.7rem] leading-tight font-extrabold tracking-tight text-ink sm:text-4xl">
+          <h1 className="mt-4 text-kid-title leading-tight font-extrabold tracking-tight text-ink">
             えほんを よもう
           </h1>
-          <p className="mt-3 text-sm leading-relaxed font-bold text-[#5b4a3c] sm:text-base">
+          <p className="mt-3 text-kid-body leading-relaxed font-bold text-[#5b4a3c]">
             みじかい おはなしを、1 ページずつ。
             <br />
             おとを ききながら、いっしょに よんでみよう。
@@ -51,7 +51,7 @@ export default async function BooksPage() {
           </p>
         </header>
 
-        <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <ul className="mt-8 grid grid-cols-3 gap-4 max-ipad-l:grid-cols-2 max-ipad:grid-cols-1">
           {catalogBooks.map((book, index) => {
             const read = snapshot.books.items[book.id] !== undefined;
             const tints = [

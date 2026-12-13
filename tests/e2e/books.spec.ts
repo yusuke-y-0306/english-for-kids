@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 /**
  * 絵本リーダー — issue #91
@@ -9,10 +9,24 @@ import { expect, test } from "@playwright/test";
  *
  * 一覧は直線絵本 (json)・分岐絵本 (ts)・タッチ＆トーク絵本 (ts) が同じ並びに乗る。
  * 直線=3 冊 + 分岐=1 冊 + タッチ＆トーク=1 冊で 5 冊 (#155)。
+ *
+ * 読了の「N さつ」は **差分** で見る。project (iPad / iPhone) は同じ子のデータを
+ * 共有するので、固定値で書くと 2 周目に落ちる (#163)。
  */
+
+/** ホームの「N さつ よんだ」を読む。まだ無ければ 0 */
+async function readBooksBadge(page: Page): Promise<number> {
+  await page.goto("/");
+  const badge = page.getByText(/\d+ さつ よんだ/);
+  if ((await badge.count()) === 0) return 0;
+  const matched = (await badge.first().innerText()).match(/\d+/);
+  return matched ? Number(matched[0]) : 0;
+}
 
 test.describe("えほん", () => {
   test("5 冊が並び、直線絵本を最後まで読むと読了がバッジに出る", async ({ page }) => {
+    const before = await readBooksBadge(page);
+
     await page.goto("/books");
     await expect(page.getByRole("heading", { name: "えほんを よもう" })).toBeVisible();
     await expect(page.locator("main ul > li")).toHaveCount(5);
@@ -35,12 +49,12 @@ test.describe("えほん", () => {
     }
     await expect(page.getByText("🎉 よみおわり！")).toBeVisible();
 
-    /* 記録は非同期。ホームのバッジに出るまで待つ */
+    /* 記録は非同期。ホームのバッジが 1 冊ぶん増えるまで待つ */
     await expect
       .poll(
         async () => {
           await page.goto("/");
-          return page.getByText("1 さつ よんだ").count();
+          return page.getByText(`${before + 1} さつ よんだ`).count();
         },
         { timeout: 10_000 },
       )

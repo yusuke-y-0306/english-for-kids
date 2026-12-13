@@ -383,7 +383,7 @@ export default function QuizPage() {
   const stars = starsFor(correctCount, total);
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col px-4 py-6 sm:px-6 sm:py-8">
+    <main className="app-shell app-shell--practice app-main flex flex-col">
       {burst > 0 && <Confetti burstKey={burst} />}
 
       {/* ヘッダー */}
@@ -403,11 +403,11 @@ export default function QuizPage() {
             href="/"
             className="rounded-full px-3 py-1.5 text-sm font-extrabold text-[#5b4a3c] transition hover:bg-[#fff6e3] hover:text-ink"
           >
-            ← ホーム
+            ←<span className="max-ipad:hidden"> ホーム</span>
           </Link>
         )}
 
-        <h1 className="text-base font-extrabold text-ink sm:text-lg">
+        <h1 className="text-lg font-extrabold text-ink">
           {screen === "title" ? "クイズ・ゲーム" : `${level.emoji} ${level.label}`}
         </h1>
 
@@ -428,14 +428,14 @@ export default function QuizPage() {
         <div className="mt-6">
           <div className="anim-pop rounded-[32px] border-4 border-white bg-white/85 px-5 py-8 text-center shadow-[0_12px_30px_rgba(122,104,87,0.14)]">
             <div className="anim-bob text-6xl leading-none">🎮</div>
-            <h2 className="mt-4 text-[1.7rem] leading-tight font-extrabold text-ink sm:text-3xl">
+            <h2 className="mt-4 text-kid-title leading-tight font-extrabold text-ink">
               4たくクイズに
-              <br className="sm:hidden" />
+              <br className="ipad:hidden" />
               ちょうせん！
             </h2>
-            <p className="mt-3 text-sm leading-relaxed font-bold text-[#5b4a3c] sm:text-base">
+            <p className="mt-3 text-kid-body leading-relaxed font-bold text-[#5b4a3c]">
               1ラウンド 8もん。せいかいで 10てん、
-              <br className="sm:hidden" />
+              <br className="ipad:hidden" />
               3もん れんぞくで ボーナス +5てん！
             </p>
             <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#fff3d6] px-4 py-2 text-xs font-extrabold text-[#a85f08]">
@@ -605,7 +605,7 @@ export default function QuizPage() {
           <div
             key={`choices-${question.id}-${shake}`}
             className={`mt-4 grid gap-2.5 ${
-              isListening || level.id === "beginner" ? "grid-cols-2" : "grid-cols-1"
+              isListening || level.id === "beginner" ? "grid-cols-2" : "grid-cols-2 max-ipad:grid-cols-1"
             } ${shake > 0 && !isCorrect ? "anim-shake" : ""}`}
           >
             {question.choices.map((choice, i) => {

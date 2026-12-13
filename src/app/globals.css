@@ -5,6 +5,20 @@
    絵本のようにあたたかく、パステル＋ビビッドの差し色で。
 ------------------------------------------------------------------ */
 @theme {
+  /* ------------------------------------------------------------------
+     端末の基準は iPad **横** (#163)
+     iPad は横に持って使うのが基本 (キーボードやカバーに立てる)。だから
+     1024×768 を「素の状態」にして、狭いほうへ畳んでいく:
+
+       (なし)          … iPad 横 (1024×768)   ← 基準
+       max-ipad-l:     … 1024px 未満 = iPad 縦・小さい iPad
+       max-ipad:       … 768px 未満  = iPhone 縦
+
+     既存の `sm:` (640px) は残っているが、新しい判断はこの 2 つで書く。
+  ------------------------------------------------------------------ */
+  --breakpoint-ipad: 48rem; /* 768px — ここから下は iPhone 縦 */
+  --breakpoint-ipad-l: 64rem; /* 1024px — ここから下は iPad 縦 */
+
   /* 空と野原 */
   --color-sky-top: #cdeeff;
   --color-sky-bottom: #eefaff;
@@ -65,16 +79,17 @@
   --shadow-primary: 0 5px 0 var(--color-primary-shadow);
   --shadow-float: 0 16px 32px rgba(122, 104, 87, 0.18);
 
-  /* 文字サイズは「子どもが読める」ことを優先する。本文 17px が基準 */
-  --text-kid-caption: 0.75rem;
+  /* 文字サイズは「子どもが読める」ことを優先する。
+     iPad で持って見える大きさを基準にし、iPhone でも本文 17px を下回らない。 */
+  --text-kid-caption: clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem);
   --text-kid-caption--line-height: 1.5;
-  --text-kid-label: 0.875rem;
+  --text-kid-label: clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem);
   --text-kid-label--line-height: 1.5;
-  --text-kid-body: 1.0625rem;
+  --text-kid-body: clamp(1.0625rem, 1.02rem + 0.18vw, 1.1875rem);
   --text-kid-body--line-height: 1.75;
-  --text-kid-title: 1.75rem;
+  --text-kid-title: clamp(1.75rem, 1.6rem + 0.6vw, 2.125rem);
   --text-kid-title--line-height: 1.3;
-  --text-kid-hero: 2.75rem;
+  --text-kid-hero: clamp(2.2rem, 1.85rem + 1.6vw, 3.1rem);
   --text-kid-hero--line-height: 1.15;
 
   /* 文字 */
@@ -84,9 +99,117 @@
     sans-serif;
 }
 
+/* ------------------------------------------------------------------
+   レイアウトの幅 (#163)
+   iPad **横** (1024×768) を基準に、縦 (768px) で少し詰める。
+   `@theme` ではなく `:root` に置くのは、Tailwind が未使用のテーマ変数を
+   落としてもシェルが壊れないようにするため。
+------------------------------------------------------------------ */
+:root {
+  --layout-narrow: 34rem; /* 544px — 読み物・ログイン */
+  --layout-practice: 48rem; /* 768px — 学習の1カラム (iPad 横) */
+  --layout-wide: 60rem; /* 960px — 一覧・ホーム (iPad 横) */
+}
+
+/*
+ * iPad 縦 (1024px 未満) では、左右の余白が減るぶん幅も詰める。
+ * iPad 横の 960px のまま縦に置くと、端いっぱいに広がって落ち着かない。
+ */
+@media (max-width: 63.999rem) {
+  :root {
+    --layout-practice: 44rem; /* 704px */
+    --layout-wide: 54rem; /* 864px */
+  }
+}
+
+@layer components {
+  /*
+   * 画面の共通ガワ。`px-4` を各ページで書かず、ここに寄せる。
+   * 左右は iPhone のセーフエリア (横向きのノッチ) を避ける。
+   */
+  .app-shell {
+    width: 100%;
+    max-width: var(--layout-wide);
+    margin-inline: auto;
+    padding-left: max(1rem, env(safe-area-inset-left, 0px));
+    padding-right: max(1rem, env(safe-area-inset-right, 0px));
+  }
+
+  .app-shell--practice {
+    max-width: var(--layout-practice);
+  }
+
+  .app-shell--narrow {
+    max-width: var(--layout-narrow);
+  }
+
+  /*
+   * 絵本のリーダー用 (#163)。絵を見せることが仕事なので、学習画面 (768px)
+   * より広く取る。iPad 横では 1024px いっぱい近くまで使う。
+   */
+  .app-shell--reader {
+    max-width: 72rem;
+  }
+
+  /*
+   * ヘッダー用。本文より広く取る (#163)。
+   * iPad 横 (1024px) でロゴ + ユーザー + ナビ 6 つ + CTA が 1 段に収まる幅。
+   */
+  .app-shell--bar {
+    max-width: 72rem;
+  }
+
+  /*
+   * 学習画面の本体 (#163)。iPad 縦を基準に上下の余白を取り、
+   * iPhone ではホームバーに CTA が隠れないよう safe-area を足す。
+   * `min-h-screen` ではなく `dvh` を使うのは、iPhone のツールバーで
+   * 高さが変わるたびに下がはみ出すのを防ぐため。
+   */
+  .app-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    padding-top: 1.5rem;
+    padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+  }
+
+  /* iPhone の横向きで CTA がノッチに重ならない */
+  @media (min-width: 48rem) {
+    .app-main {
+      padding-top: 2rem;
+      padding-bottom: max(2rem, env(safe-area-inset-bottom, 0px));
+    }
+  }
+
+  /* iPad (横・縦) は指が太い。余白も少しゆったり取る */
+  @media (min-width: 48rem) {
+    .app-shell {
+      padding-left: max(1.5rem, env(safe-area-inset-left, 0px));
+      padding-right: max(1.5rem, env(safe-area-inset-right, 0px));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .app-shell {
+      padding-left: max(2rem, env(safe-area-inset-left, 0px));
+      padding-right: max(2rem, env(safe-area-inset-right, 0px));
+    }
+  }
+}
+
+/* iPhone のホームバーに CTA が隠れないようにする (variant も効く) */
+@utility app-safe-b {
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom, 0px));
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* iPhone の横向きで文字が勝手に拡大されないようにする */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    /* 横スクロールは「はみ出した」のサイン。clip は sticky を壊さない */
+    overflow-x: clip;
   }
 
   body {

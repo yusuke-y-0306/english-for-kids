@@ -53,7 +53,7 @@ export default async function ProgressPage() {
     <>
       <SiteHeader />
 
-      <main className="mx-auto w-full max-w-3xl px-4 pt-6 pb-16 sm:px-6">
+      <main className="app-shell pt-6 pb-16">
         <header className="text-center">
           <span className="inline-flex items-center gap-2 rounded-full bg-badge px-4 py-1.5 font-display text-[0.68rem] font-semibold tracking-[0.2em] text-cream shadow-[0_3px_0_rgba(61,50,41,0.25)]">
             PROGRESS
@@ -82,7 +82,7 @@ export default async function ProgressPage() {
         )}
       </main>
 
-      <footer className="mx-auto w-full max-w-3xl px-4 pb-10 text-center sm:px-6">
+      <footer className="app-shell pb-10 text-center">
         <Link
           href="/"
           className="inline-flex min-h-11 items-center rounded-full border-[3px] border-badge/25 bg-white px-6 py-2.5 text-sm font-extrabold text-badge shadow-[0_4px_0_rgba(138,90,59,0.18)] transition hover:-translate-y-0.5 active:translate-y-0.5"
@@ -247,13 +247,13 @@ function TodayCard({
   const cards = today?.cards ?? { views: 0 };
 
   return (
-    <section className="rounded-[28px] border-4 border-white bg-white/80 px-5 py-6 shadow-[0_8px_22px_rgba(122,104,87,0.12)] sm:px-7">
+    <section className="rounded-[28px] border-4 border-white bg-white/80 px-7 py-6 shadow-[0_8px_22px_rgba(122,104,87,0.12)] max-ipad:px-5">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="text-lg font-extrabold text-ink">きょうの できた</h2>
         <span className="text-xs font-extrabold text-[#8f7a5e]">{formatDayLabel(today?.day ?? "")}</span>
       </div>
 
-      <dl className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+      <dl className="mt-4 grid grid-cols-4 gap-3 max-ipad:grid-cols-2 max-ipad:gap-2.5">
         {/* 1 問ごとに記録するので、カードの「まい」と並べられるのは出題数 (#76) */}
         <Stat testid="stat-quiz" label="クイズ" value={`${quiz.total}`} unit="もん" color="bg-[#eef7e2]" />
         <Stat testid="stat-accuracy" label="せいかい" value={`${quiz.accuracy}`} unit="%" color="bg-[#e6f6ff]" />
@@ -310,7 +310,7 @@ const CHART = {
 function ChartCard({ days }: { days: DailySlice[] }) {
   const studied = days.filter((day) => day.studied).length;
   return (
-    <section className="rounded-[28px] border-4 border-white bg-white/80 px-5 py-6 shadow-[0_8px_22px_rgba(122,104,87,0.12)] sm:px-7">
+    <section className="rounded-[28px] border-4 border-white bg-white/80 px-7 py-6 shadow-[0_8px_22px_rgba(122,104,87,0.12)] max-ipad:px-5">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="text-lg font-extrabold text-ink">さいきん 7 日</h2>
         <span className="text-xs font-extrabold text-[#8f7a5e]">{studied} 日 べんきょうした</span>
@@ -443,7 +443,7 @@ function WeeklyChart({ days }: { days: DailySlice[] }) {
 
 function CategoryCard({ snapshot }: { snapshot: ProgressSnapshot }) {
   return (
-    <section className="rounded-[28px] border-4 border-white bg-white/80 px-5 py-6 shadow-[0_8px_22px_rgba(122,104,87,0.12)] sm:px-7">
+    <section className="rounded-[28px] border-4 border-white bg-white/80 px-7 py-6 shadow-[0_8px_22px_rgba(122,104,87,0.12)] max-ipad:px-5">
       <h2 className="text-lg font-extrabold text-ink">カテゴリ別 できた かず</h2>
       <p className="mt-1 text-[0.75rem] font-bold text-[#8f7a5e]">
         クイズで 3 かい せいかい、または クイズ 1 かい＋はつおん ok、または はつおんを 2 かい やって ok で「おぼえた」。
@@ -517,7 +517,7 @@ function WordsCard({ words }: { words: Record<string, WordMastery> }) {
           </span>
         </summary>
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-2 gap-4 max-ipad:grid-cols-1">
           <WordList
             title={MASTERY_LABELS.mastered}
             emoji="🌟"

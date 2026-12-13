@@ -1,22 +1,29 @@
 import Link from "next/link";
+import MobileMenu from "@/components/MobileMenu";
+import { PRIMARY_NAV } from "@/components/SiteNav";
 import UserChip from "@/components/UserChip";
 import { LinkButton } from "@/components/ui";
+import { cn } from "@/components/ui/cn";
 
 /**
  * SiteHeader — ロゴ(s)・サイト名・ナビゲーション。
+ *
+ * 基準は iPad **横** (#163)。1024px 以上では 6 つとも並べ、iPad 縦
+ * (768〜1023px) では主要 3 つ + メニュー、iPhone (< 768px) ではメニューだけ。
  */
 export default function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 w-full">
       <div className="border-b-2 border-white/70 bg-cream/80 backdrop-blur-md">
-        <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 sm:px-6">
-          <Link href="/" className="group flex items-center gap-3">
-            <LogoMark className="h-11 w-11 shrink-0 drop-shadow-[0_3px_0_rgba(138,90,59,0.18)]" />
-            <span className="flex flex-col leading-none">
-              <span className="text-[1.35rem] font-extrabold tracking-tight text-ink sm:text-[1.6rem]">
+        <div className="app-shell app-shell--bar flex items-center gap-3 py-3">
+          <Link href="/" className="group flex shrink-0 items-center gap-3">
+            <LogoMark className="h-11 w-11 shrink-0 drop-shadow-[0_3px_0_rgba(138,90,59,0.18)] ipad:h-12 ipad:w-12" />
+            {/* iPhone ではロゴの絵だけ。名前まで出すとメニューボタンが押し出される */}
+            <span className="flex flex-col leading-none max-ipad:hidden">
+              <span className="text-[1.35rem] font-extrabold tracking-tight whitespace-nowrap text-ink ipad:text-[1.55rem] min-[75rem]:text-[1.6rem]">
                 こども英語<span className="text-forest">ひろば</span>
               </span>
-              <span className="mt-1 font-display text-[0.58rem] font-semibold uppercase tracking-[0.28em] text-ink-soft">
+              <span className="mt-1 font-display text-[0.58rem] font-semibold tracking-[0.28em] whitespace-nowrap uppercase text-ink-soft max-ipad:hidden">
                 Kodomo Eigo Hiroba
               </span>
             </span>
@@ -24,47 +31,27 @@ export default function SiteHeader() {
 
           <UserChip />
 
-          <nav className="ml-auto flex items-center gap-1.5 sm:gap-2">
-            <Link
-              href="/flashcards"
-              className="hidden rounded-full px-3 py-2 text-sm font-extrabold text-[#5b4a3c] transition hover:bg-white hover:text-ink sm:inline-block sm:px-4"
-            >
-              カード
-            </Link>
-            <Link
-              href="/chants"
-              className="hidden rounded-full px-3 py-2 text-sm font-extrabold text-[#5b4a3c] transition hover:bg-white hover:text-ink sm:inline-block sm:px-4"
-            >
-              チャンツ
-            </Link>
-            <Link
-              href="/books"
-              className="hidden rounded-full px-3 py-2 text-sm font-extrabold text-[#5b4a3c] transition hover:bg-white hover:text-ink sm:inline-block sm:px-4"
-            >
-              えほん
-            </Link>
-            <Link
-              href="/build"
-              className="hidden rounded-full px-3 py-2 text-sm font-extrabold text-[#5b4a3c] transition hover:bg-white hover:text-ink sm:inline-block sm:px-4"
-            >
-              ぶんを つくる
-            </Link>
-            <Link
-              href="/pronunciation"
-              className="hidden rounded-full px-3 py-2 text-sm font-extrabold text-[#5b4a3c] transition hover:bg-white hover:text-ink sm:inline-block sm:px-4"
-            >
-              発音
-            </Link>
-            <Link
-              href="/quiz"
-              className="hidden rounded-full px-3 py-2 text-sm font-extrabold text-[#5b4a3c] transition hover:bg-white hover:text-ink sm:inline-block sm:px-4"
-            >
-              クイズ
-            </Link>
-            <LinkButton href="#menu" size="md">
+          <nav className="ml-auto flex items-center gap-1 max-ipad:hidden" aria-label="メインメニュー">
+            {PRIMARY_NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "min-h-11 items-center rounded-full px-2.5 py-2 text-kid-label font-extrabold whitespace-nowrap text-ink-muted transition hover:bg-white hover:text-ink min-[75rem]:px-4",
+                  item.compact ? "inline-flex" : "inline-flex max-ipad-l:hidden",
+                )}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <LinkButton href="/#menu" size="md" className="ml-1 shrink-0 whitespace-nowrap">
               あそぶ
             </LinkButton>
           </nav>
+
+          <div className="ml-auto shrink-0">
+            <MobileMenu />
+          </div>
         </div>
       </div>
     </header>

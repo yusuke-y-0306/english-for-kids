@@ -298,13 +298,13 @@ export default function WordOrderingPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col px-4 py-6 sm:px-6 sm:py-8">
+    <main className="app-shell app-shell--practice app-main flex flex-col">
       <header className="flex items-center justify-between gap-3 rounded-full border-2 border-white bg-white/85 px-3 py-2.5 shadow-[0_5px_16px_rgba(122,104,87,0.12)] sm:px-4">
         <Link
           href="/"
           className="rounded-full px-3 py-1.5 text-sm font-extrabold text-[#5b4a3c] transition hover:bg-[#fff6e3] hover:text-ink"
         >
-          ← ホーム
+          ←<span className="max-ipad:hidden"> ホーム</span>
         </Link>
         <h1 className="text-base font-extrabold text-ink sm:text-lg">
           単語ならべかえ

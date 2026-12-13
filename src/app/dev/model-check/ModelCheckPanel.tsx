@@ -124,7 +124,7 @@ export default function ModelCheckPanel() {
   const pct = status ? Math.floor((loaded / MODEL_SIZE_BYTES) * 100) : 0;
 
   return (
-    <main className="mx-auto w-full max-w-2xl p-6 text-sm">
+    <main className="app-shell app-shell--practice p-6 text-sm">
       <h1 className="mb-4 text-lg font-bold">モデルキャッシュ確認 (開発専用)</h1>
 
       <section className="mb-4 rounded border border-gray-300 p-3">

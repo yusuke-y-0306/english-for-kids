@@ -38,7 +38,7 @@ export default function Page() {
   const done = categories.reduce((sum, category) => sum + category.done, 0);
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+    <main className="app-shell py-8 ipad:py-12">
       <header>
         <p className="text-kid-caption font-extrabold tracking-[0.12em] text-secondary">
           DEV ONLY
