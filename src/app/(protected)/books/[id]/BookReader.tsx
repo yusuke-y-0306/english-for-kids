@@ -104,7 +104,7 @@ export default function BookReader({ book, alreadyRead }: Props) {
   const dots = book.pages.map((_, index) => index);
 
   return (
-    <main className="app-shell app-shell--practice app-main flex flex-col gap-4">
+    <main className="app-shell app-shell--reader app-main flex flex-col gap-4">
       <header className="flex items-center justify-between gap-2 rounded-full border-2 border-white bg-white/85 px-3 py-2 shadow-[0_5px_16px_rgba(122,104,87,0.12)] sm:px-4">
         <Link
           href="/books"
@@ -123,14 +123,15 @@ export default function BookReader({ book, alreadyRead }: Props) {
 
       <section
         aria-live="polite"
-        className="flex flex-1 flex-col justify-center rounded-[28px] border-4 border-white bg-white/85 px-5 py-8 text-center shadow-[0_10px_26px_rgba(122,104,87,0.14)] max-ipad-l:text-center ipad:px-8 ipad:py-10 ipad:text-left"
+        className="flex flex-1 flex-col justify-center rounded-[28px] border-4 border-white bg-white/85 px-5 py-8 text-center shadow-[0_10px_26px_rgba(122,104,87,0.14)] max-ipad-l:text-center ipad:px-10 ipad:py-8 ipad:text-left"
       >
         {/*
-          iPad 横 (#163): 絵本の見開きのように、絵と文を左右に並べる。
-          iPhone / iPad 縦は 1 段で積む (絵 → 文 → そうさ)。
+          iPad 横 (#163): 絵を主役にする。絵は幅いっぱい・高さいっぱいに近く取り、
+          文とそうさは下の 1 段にまとめる (横長の画面に絵を最大化するため)。
+          iPhone / iPad 縦は 絵 → 文 → そうさ の縦積み。
         */}
-        <div className="grid flex-1 items-center gap-6 ipad:grid-cols-2 max-ipad-l:grid-cols-1">
-          <div className="flex flex-col items-center justify-center">
+        <div className="flex flex-1 flex-col gap-5">
+          <div className="flex flex-1 flex-col items-center justify-center">
             <p className="text-xs font-extrabold tracking-[0.2em] text-[#8f7a5e]">
               {pageIndex + 1} / {book.pages.length}
             </p>
@@ -139,22 +140,26 @@ export default function BookReader({ book, alreadyRead }: Props) {
                 src={page.image}
                 alt=""
                 aria-hidden
-                className="mt-4 block aspect-video w-full rounded-2xl border-4 border-white object-cover shadow-[0_8px_22px_rgba(122,104,87,0.14)]"
+                className="mt-3 block aspect-video max-h-[calc(100dvh-19rem)] w-full rounded-2xl border-4 border-white object-contain shadow-[0_8px_22px_rgba(122,104,87,0.14)] ipad:border-[6px]"
               />
             ) : (
-              <span aria-hidden className="mt-4 block text-[7rem] leading-none max-ipad:text-[5.5rem]">
+              <span aria-hidden className="mt-4 block text-[7rem] leading-none ipad:text-[10rem] max-ipad:text-[5.5rem]">
                 {page.emoji}
               </span>
             )}
           </div>
 
-          <div className="flex flex-col items-center justify-center ipad:items-start">
-            <p className="mt-2 text-4xl leading-snug font-extrabold text-ink ipad:mt-0 max-ipad:text-[1.9rem]">
-              {page.en}
-            </p>
-            <p className="mt-3 text-kid-body font-bold text-[#5b4a3c]">{page.ja}</p>
+          <div className="flex flex-col items-center gap-2 ipad:flex-row ipad:items-center ipad:justify-between ipad:gap-6 ipad:text-left">
+            <div className="flex flex-col items-center ipad:items-start">
+              <p className="text-4xl leading-snug font-extrabold text-ink ipad:text-5xl max-ipad:text-[1.9rem]">
+                {page.en}
+              </p>
+              <p className="mt-1 text-kid-body font-bold text-[#5b4a3c] ipad:mt-0 ipad:text-xl">
+                {page.ja}
+              </p>
+            </div>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 ipad:justify-start">
+            <div className="flex flex-wrap items-center justify-center gap-2.5 ipad:shrink-0 ipad:justify-end">
           <button
             type="button"
             onClick={() => play(pageIndex, false)}
@@ -174,12 +179,12 @@ export default function BookReader({ book, alreadyRead }: Props) {
             {playingAll ? "さいせいちゅう…" : "ぜんぶ きく"}
           </button>
             </div>
-            {muted && (
-              <p className="mt-3 text-xs font-extrabold text-[#b03a63]">
-                おとが OFF だよ（🔊 で つけてね）
-              </p>
-            )}
           </div>
+          {muted && (
+            <p className="text-center text-xs font-extrabold text-[#b03a63]">
+              おとが OFF だよ（🔊 で つけてね）
+            </p>
+          )}
         </div>
       </section>
 

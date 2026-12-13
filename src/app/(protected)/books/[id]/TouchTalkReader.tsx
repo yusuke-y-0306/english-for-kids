@@ -127,7 +127,7 @@ export default function TouchTalkReader({ book, alreadyRead }: Props) {
   }
 
   return (
-    <main className="app-shell app-shell--practice app-main flex flex-col gap-4">
+    <main className="app-shell app-shell--reader app-main flex flex-col gap-4">
       <header className="flex items-center justify-between gap-2 rounded-full border-2 border-white bg-white/85 px-3 py-2 shadow-card sm:px-4">
         <Link
           href="/books"
