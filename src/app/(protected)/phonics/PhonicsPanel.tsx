@@ -211,7 +211,7 @@ export default function PhonicsPanel() {
           href="/"
           className="rounded-full px-2 py-1.5 text-sm font-extrabold whitespace-nowrap text-[#5b4a3c] transition hover:bg-[#fff6e3] hover:text-ink sm:px-3"
         >
-          ← ホーム
+          ←<span className="max-ipad:hidden"> ホーム</span>
         </Link>
         <h1 className="text-base font-extrabold whitespace-nowrap text-ink sm:text-lg">
           フォニックス

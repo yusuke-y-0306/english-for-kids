@@ -8,8 +8,8 @@ import { ALL_NAV } from "@/components/SiteNav";
 /**
  * iPhone 用のメニュー (#163)。
  *
- * iPad ではヘッダーに横並びで出すが、iPhone (768px 未満) では入りきらない。
- * ここでは **48px 以上のタップ領域** を確保したシートを開く。
+ * iPad 横 (1024px 以上) ではヘッダーに 6 つとも並ぶので要らない。iPad 縦と
+ * iPhone では入りきらないので、**48px 以上のタップ領域** を確保したシートを開く。
  * 画面遷移・Escape・背景タップで閉じる。
  */
 export default function MobileMenu() {
@@ -32,7 +32,7 @@ export default function MobileMenu() {
   }, [open]);
 
   return (
-    <div className="relative hidden max-ipad-l:block">
+    <div className="relative ipad-l:hidden">
       <button
         type="button"
         aria-label={open ? "メニューを とじる" : "メニューを ひらく"}

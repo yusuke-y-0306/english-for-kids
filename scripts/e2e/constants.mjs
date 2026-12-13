@@ -37,6 +37,7 @@ export const DATA_DIR = ".e2e/data";
  */
 export const DEVICE_USERS = {
   ipad: { id: "u_e2eipad0000000000", name: "アイパッド" },
+  "ipad-tate": { id: "u_e2etate0000000000", name: "タテパッド" },
   iphone: { id: "u_e2eiphone00000000", name: "アイフォン" },
 };
 
@@ -64,10 +65,25 @@ export const IPHONE_USER_AGENT =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1";
 
 export const DEVICE_PROFILES = {
+  /* 基準。iPad は横に持って使う (#163) */
   ipad: {
-    label: "iPad 縦 (768x1024)",
+    label: "iPad 横 (1024x768)",
+    testMatch: /.*\.spec\.ts/,
     use: {
       storageState: stateFileFor("ipad"),
+      userAgent: IPAD_USER_AGENT,
+      viewport: { width: 1024, height: 768 },
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true,
+    },
+  },
+  /* 縦持ち。レイアウトの折り返しだけ見ればいいので responsive.spec だけ回す */
+  "ipad-tate": {
+    label: "iPad 縦 (768x1024)",
+    testMatch: /responsive\.spec\.ts/,
+    use: {
+      storageState: stateFileFor("ipad-tate"),
       userAgent: IPAD_USER_AGENT,
       viewport: { width: 768, height: 1024 },
       deviceScaleFactor: 2,
@@ -76,7 +92,8 @@ export const DEVICE_PROFILES = {
     },
   },
   iphone: {
-    label: "iPhone (390x844)",
+    label: "iPhone 縦 (390x844)",
+    testMatch: /.*\.spec\.ts/,
     use: {
       storageState: stateFileFor("iphone"),
       userAgent: IPHONE_USER_AGENT,

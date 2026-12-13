@@ -403,7 +403,7 @@ export default function QuizPage() {
             href="/"
             className="rounded-full px-3 py-1.5 text-sm font-extrabold text-[#5b4a3c] transition hover:bg-[#fff6e3] hover:text-ink"
           >
-            ← ホーム
+            ←<span className="max-ipad:hidden"> ホーム</span>
           </Link>
         )}
 

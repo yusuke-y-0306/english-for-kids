@@ -157,7 +157,7 @@ export default async function Home() {
           きょうの ごあいさつ（ユーザーごとの内容）
       ---------------------------------------------------------------- */}
       <section className="app-shell pt-5">
-        <div className="flex flex-col gap-3 rounded-[26px] border-4 border-white bg-white/75 px-4 py-4 shadow-[0_8px_20px_rgba(122,104,87,0.12)] ipad:flex-row ipad:items-center ipad:gap-5 ipad:px-6">
+        <div className="flex flex-row items-center gap-5 rounded-[26px] border-4 border-white bg-white/75 px-4 py-4 shadow-[0_8px_20px_rgba(122,104,87,0.12)] max-ipad:flex-col max-ipad:items-stretch max-ipad:gap-3 ipad:px-6">
           <span className="flex items-center gap-3">
             <span
               aria-hidden
@@ -166,7 +166,7 @@ export default async function Home() {
             >
               {user.avatar}
             </span>
-            <span className="text-base font-extrabold text-ink ipad:text-lg">
+            <span className="text-lg font-extrabold text-ink max-ipad:text-base">
               こんにちは、{user.displayName}！
               <span className="ml-1.5 text-xs font-bold text-[#8f7a5e]">
                 {content.visits} かいめ
@@ -174,7 +174,7 @@ export default async function Home() {
             </span>
           </span>
 
-          <div className="flex flex-wrap items-center gap-2 ipad:ml-auto">
+          <div className="ml-auto flex flex-wrap items-center gap-2 max-ipad:ml-0">
             <Link
               href="/progress"
               className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#f0d59a] bg-[#fff3d6] px-3 py-2 text-xs font-extrabold text-[#a85f08] transition hover:-translate-y-0.5 hover:border-[#e0b21c]"
@@ -218,11 +218,11 @@ export default async function Home() {
       {/* ---------------------------------------------------------------
           ヒーロー：左にことば、右にえ（重ならない2カラム構成）
       ---------------------------------------------------------------- */}
-      <section className="relative app-shell pt-8 pb-14 ipad:pt-10 ipad-l:pt-12">
-        <div className="grid grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] items-center gap-6 max-ipad:grid-cols-1 max-ipad:gap-8 ipad-l:gap-10">
+      <section className="relative app-shell pt-12 pb-16 max-ipad-l:pt-10 max-ipad:pt-8 max-ipad:pb-14">
+        <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-10 max-ipad-l:gap-8 max-ipad:grid-cols-1 max-ipad:gap-8">
           {/* ことば */}
           <div className="anim-pop">
-            <h1 className="text-[2.2rem] leading-[1.22] font-extrabold tracking-tight text-ink ipad:text-[2.75rem] ipad-l:text-[2.9rem]">
+            <h1 className="text-[2.9rem] leading-[1.18] font-extrabold tracking-tight text-ink max-ipad-l:text-[2.6rem] max-ipad:text-[2.2rem] max-ipad:leading-[1.22]">
               <span className="block">さあ、</span>
               <span className="block">
                 <span className="relative inline-block">
@@ -247,7 +247,7 @@ export default async function Home() {
             <div className="overflow-hidden rounded-[32px] border-4 border-white bg-sky-bottom shadow-[0_18px_40px_rgba(122,104,87,0.22)]">
               <HeroScene className="block h-auto w-full" />
             </div>
-            <span className="absolute -top-3 -right-2 rotate-6 rounded-full bg-white px-4 py-2 font-display text-[0.7rem] font-semibold tracking-[0.14em] text-badge shadow-[0_4px_0_rgba(61,50,41,0.14)] ipad:-right-3">
+            <span className="absolute -top-3 rotate-6 rounded-full bg-white px-4 py-2 font-display text-[0.7rem] font-semibold tracking-[0.14em] text-badge shadow-[0_4px_0_rgba(61,50,41,0.14)] -right-3 max-ipad:-right-2">
               HELLO!
             </span>
           </div>
@@ -258,20 +258,20 @@ export default async function Home() {
           メニュー
       ---------------------------------------------------------------- */}
       <section id="menu" className="relative app-shell pb-20">
-        <div className="rounded-[32px] bg-white/70 px-5 py-10 shadow-[0_10px_30px_rgba(122,104,87,0.10)] ipad:px-8">
+        <div className="rounded-[32px] bg-white/70 px-8 py-12 shadow-[0_10px_30px_rgba(122,104,87,0.10)] max-ipad-l:px-6 max-ipad:px-5 max-ipad:py-10">
           <div className="flex flex-col items-center text-center">
             <span className="rounded-full bg-[#f4801f] px-4 py-1.5 font-display text-[0.68rem] font-semibold tracking-[0.22em] text-white">
               MENU
             </span>
-            <h2 className="mt-4 text-[1.85rem] font-extrabold tracking-tight text-ink ipad:text-4xl">
+            <h2 className="mt-4 text-4xl font-extrabold tracking-tight text-ink max-ipad-l:text-[2rem] max-ipad:text-[1.85rem]">
               きょうは なにで あそぶ？
             </h2>
-            <p className="mt-3 max-w-xl text-[0.95rem] leading-relaxed font-bold text-[#5b4a3c] ipad:text-base">
+            <p className="mt-3 max-w-xl text-base leading-relaxed font-bold text-[#5b4a3c]">
               すきな メニューを えらんでね。できたものから ふえていくよ。
             </p>
           </div>
 
-          <ul className="mt-9 grid grid-cols-2 gap-5 max-ipad:grid-cols-1 ipad-l:grid-cols-3">
+          <ul className="mt-9 grid grid-cols-3 gap-5 max-ipad-l:grid-cols-2 max-ipad:grid-cols-1">
             {features.map((f, i) => {
               const inner = (
                 <>
@@ -354,7 +354,7 @@ export default async function Home() {
           フッター
       ---------------------------------------------------------------- */}
       <footer className="mt-auto border-t-2 border-white bg-white/80">
-        <div className="app-shell flex flex-col items-center gap-3 py-8 text-center ipad:flex-row ipad:justify-between ipad:text-left">
+        <div className="app-shell flex flex-row items-center justify-between gap-3 py-8 text-left max-ipad:flex-col max-ipad:gap-3 max-ipad:text-center">
           <div className="flex items-center gap-2.5">
             <Sprout className="h-5 w-5 shrink-0" />
             <p className="text-sm font-extrabold text-ink">こども英語ひろば</p>

@@ -490,7 +490,7 @@ export default function PronunciationPanel({ initialWord = null }: { initialWord
           href="/"
           className="col-start-1 row-start-1 justify-self-start rounded-full px-2 py-1.5 text-sm font-extrabold whitespace-nowrap text-[#5b4a3c] transition hover:bg-[#fff6e3] hover:text-ink sm:order-1 sm:px-3"
         >
-          ← ホーム
+          ←<span className="max-ipad:hidden"> ホーム</span>
         </Link>
         <h1 className="col-start-1 row-start-2 text-base font-extrabold whitespace-nowrap text-ink ipad:order-2 ipad:text-lg max-ipad:text-base">
           発音練習

@@ -3,17 +3,18 @@ import { expect, test, type Page } from "@playwright/test";
 /**
  * デバイス前提のレイアウト (#163)。
  *
- * アプリの基準は **iPad 縦 (768×1024)**。iPhone (390×844) でも同じ内容が
- * 使えることを、ブラウザの実寸で確かめる。project は `ipad` / `iphone` の 2 つ。
+ * アプリの基準は **iPad 横 (1024×768)** — iPad は横に持って使うのが基本だから。
+ * そこから iPad 縦 (768×1024)・iPhone 縦 (390×844) へ畳んでも同じ内容が使えることを、
+ * ブラウザの実寸で確かめる。
  *
  * ここで見るのは「機能」ではなく **ちゃんと収まっているか**:
  *  - 横にはみ出していない (スクロールバーが出ない)
- *  - ヘッダーの行き先に届く (iPhone はメニュー、iPad はナビ)
+ *  - ヘッダーの行き先に届く (横はナビ、縦と iPhone はメニュー)
  *  - 押せる面が 44px 以上
- *  - 学習画面の幅が iPad で間延びしない
+ *  - 学習画面の幅が間延びしない
  */
 
-/** ログイン後に見られる主要画面。すべて iPad 基準で作ってある */
+/** ログイン後に見られる主要画面。すべて iPad 横基準で作ってある */
 const PAGES: ReadonlyArray<{ path: string; name: string }> = [
   { path: "/", name: "ホーム" },
   { path: "/flashcards", name: "カード" },
@@ -88,29 +89,37 @@ test.describe("レイアウトの収まり", () => {
       expect(await overflowingElements(page)).toEqual([]);
     });
   }
+
+  test("iPhone を横にしても横にはみ出さない", async ({ page }) => {
+    /* iPhone 14/15 の横向き。縦より横幅が広く、高さが 400px を切る */
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.goto("/");
+    await page.waitForLoadState("load");
+    expect(await overflowingElements(page)).toEqual([]);
+  });
 });
 
 test.describe("ヘッダーの行き先", () => {
-  test("iPad 縦はナビ、iPhone はメニューから全画面に届く", async ({ page }, testInfo) => {
+  test("端末ごとにナビの出し方が変わる", async ({ page }, testInfo) => {
+    const device = testInfo.project.name;
     await page.goto("/");
+
     const nav = page.getByRole("navigation", { name: "メインメニュー" });
     const menuButton = page.getByTestId("mobile-menu-button");
 
-    if (testInfo.project.name === "iphone") {
+    if (device === "iphone") {
+      /* iPhone はメニューだけ。開けば全部に届く */
       await expect(nav).toBeHidden();
       await expect(menuButton).toBeVisible();
 
       await menuButton.click();
       const menu = page.getByTestId("mobile-menu");
       await expect(menu).toBeVisible();
-
-      /* iPad ではヘッダーに出さない行き先も、ここからは届く */
       await expect(menu.getByRole("link", { name: "カード" })).toBeVisible();
       await expect(menu.getByRole("link", { name: "ずかん" })).toBeVisible();
 
-      /* メニューの中身は 48px 以上 (子どもが押すので 44px では足りない) */
-      const link = menu.getByRole("link", { name: "カード" });
-      const box = await link.boundingBox();
+      /* 子どもが押すので 44px では足りない (48px 以上) */
+      const box = await menu.getByRole("link", { name: "カード" }).boundingBox();
       expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
 
       await page.keyboard.press("Escape");
@@ -118,51 +127,71 @@ test.describe("ヘッダーの行き先", () => {
       return;
     }
 
+    /* iPad は縦も横もナビが出る */
     await expect(nav).toBeVisible();
-    await expect(nav.getByRole("link", { name: "カード" })).toBeVisible();
-    await expect(nav.getByRole("link", { name: "クイズ" })).toBeVisible();
 
-    const box = await nav.getByRole("link", { name: "カード" }).boundingBox();
-    expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
-  });
+    /* フォントが入れ替わる前後で文字幅が変わる。測る前に読み込みを待つ */
+    await page.evaluate(() => document.fonts.ready);
 
-  test("iPad 横向き (1024×768) では 6 つとも出る", async ({ page }) => {
-    await page.setViewportSize({ width: 1024, height: 768 });
-    await page.goto("/");
+    if (device === "ipad") {
+      /* 横は 6 つとも並び、メニューは要らない */
+      for (const label of ["カード", "チャンツ", "えほん", "ぶんを つくる", "発音", "クイズ"]) {
+        const link = nav.getByRole("link", { name: label });
+        await expect(link).toBeVisible();
 
-    const nav = page.getByRole("navigation", { name: "メインメニュー" });
-    for (const label of ["カード", "チャンツ", "えほん", "ぶんを つくる", "発音", "クイズ"]) {
+        /* 1 行に収まっていること。折り返すとヘッダーが 2 段になって崩れる */
+        const box = await link.boundingBox();
+        expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+        expect(box?.height ?? 0).toBeLessThanOrEqual(52);
+      }
+      await expect(menuButton).toBeHidden();
+
+      /* ヘッダー全体も 1 段のまま (折り返すと 90px を超える) */
+      const header = await page.locator("header").boundingBox();
+      expect(header?.height ?? 0).toBeLessThanOrEqual(88);
+      return;
+    }
+
+    /* iPad 縦は主要 3 つだけ。残りはメニューから */
+    for (const label of ["カード", "えほん", "クイズ"]) {
       await expect(nav.getByRole("link", { name: label })).toBeVisible();
     }
-    await expect(page.getByTestId("mobile-menu-button")).toBeHidden();
+    await expect(nav.getByRole("link", { name: "チャンツ" })).toBeHidden();
+    await expect(menuButton).toBeVisible();
+
+    await menuButton.click();
+    await expect(
+      page.getByTestId("mobile-menu").getByRole("link", { name: "チャンツ" }),
+    ).toBeVisible();
+    await page.keyboard.press("Escape");
   });
 });
 
-test.describe("iPad 基準のグリッド", () => {
-  test("ホームのメニューは iPad で 2 列、iPhone で 1 列", async ({ page }, testInfo) => {
+test.describe("iPad 横を基準にしたグリッド", () => {
+  test("ホームのメニューは iPad 横 3 列 / 縦 2 列 / iPhone 1 列", async ({
+    page,
+  }, testInfo) => {
     await page.goto("/");
     const columns = await page
       .locator("#menu ul")
       .evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(" ").length);
 
-    expect(columns).toBe(testInfo.project.name === "iphone" ? 1 : 2);
+    const expected = { ipad: 3, "ipad-tate": 2, iphone: 1 } as const;
+    expect(columns).toBe(expected[testInfo.project.name as keyof typeof expected]);
   });
 
-  test("学習画面は iPad で 704px に収まり、iPhone では画面幅いっぱい", async ({ page }, testInfo) => {
+  test("学習画面の幅は端末ごとの上限に収まる", async ({ page }, testInfo) => {
     await page.goto("/flashcards");
     const width = await page
       .locator("main")
       .evaluate((element) => element.getBoundingClientRect().width);
 
-    if (testInfo.project.name === "iphone") {
-      expect(width).toBeLessThanOrEqual(390);
-      expect(width).toBeGreaterThanOrEqual(360);
-      return;
-    }
+    /* iPad 横 768px / iPad 縦 704px / iPhone は画面幅 */
+    const expected = { ipad: 768, "ipad-tate": 704, iphone: 390 } as const;
+    const limit = expected[testInfo.project.name as keyof typeof expected];
 
-    /* --layout-practice: 44rem = 704px。iPad で間延びさせない上限 */
-    expect(width).toBeLessThanOrEqual(704);
-    expect(width).toBeGreaterThanOrEqual(600);
+    expect(width).toBeLessThanOrEqual(limit);
+    expect(width).toBeGreaterThanOrEqual(limit - 40);
   });
 });
 
@@ -173,11 +202,10 @@ test.describe("iPad 基準のグリッド", () => {
  * エンジンの振る舞いは `tests/unit/wasm-*.test.mjs` が見ている。
  */
 test("はつおん (エンジンを止めた静的表示) が横にはみ出さない", async ({ browser }, testInfo) => {
-  const viewport = testInfo.project.use.viewport as { width: number; height: number } | undefined;
   const context = await browser.newContext({
     javaScriptEnabled: false,
     storageState: testInfo.project.use.storageState as string,
-    viewport,
+    viewport: testInfo.project.use.viewport as { width: number; height: number },
     baseURL: testInfo.project.use.baseURL,
   });
   const page = await context.newPage();

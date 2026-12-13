@@ -51,7 +51,7 @@ export default async function BooksPage() {
           </p>
         </header>
 
-        <ul className="mt-8 grid grid-cols-2 gap-4 max-ipad:grid-cols-1 ipad-l:grid-cols-3">
+        <ul className="mt-8 grid grid-cols-3 gap-4 max-ipad-l:grid-cols-2 max-ipad:grid-cols-1">
           {catalogBooks.map((book, index) => {
             const read = snapshot.books.items[book.id] !== undefined;
             const tints = [

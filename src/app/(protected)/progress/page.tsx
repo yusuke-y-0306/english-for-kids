@@ -247,7 +247,7 @@ function TodayCard({
   const cards = today?.cards ?? { views: 0 };
 
   return (
-    <section className="rounded-[28px] border-4 border-white bg-white/80 px-5 py-6 shadow-[0_8px_22px_rgba(122,104,87,0.12)] ipad:px-7">
+    <section className="rounded-[28px] border-4 border-white bg-white/80 px-7 py-6 shadow-[0_8px_22px_rgba(122,104,87,0.12)] max-ipad:px-5">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="text-lg font-extrabold text-ink">きょうの できた</h2>
         <span className="text-xs font-extrabold text-[#8f7a5e]">{formatDayLabel(today?.day ?? "")}</span>
@@ -310,7 +310,7 @@ const CHART = {
 function ChartCard({ days }: { days: DailySlice[] }) {
   const studied = days.filter((day) => day.studied).length;
   return (
-    <section className="rounded-[28px] border-4 border-white bg-white/80 px-5 py-6 shadow-[0_8px_22px_rgba(122,104,87,0.12)] ipad:px-7">
+    <section className="rounded-[28px] border-4 border-white bg-white/80 px-7 py-6 shadow-[0_8px_22px_rgba(122,104,87,0.12)] max-ipad:px-5">
       <div className="flex items-baseline justify-between gap-3">
         <h2 className="text-lg font-extrabold text-ink">さいきん 7 日</h2>
         <span className="text-xs font-extrabold text-[#8f7a5e]">{studied} 日 べんきょうした</span>
@@ -443,7 +443,7 @@ function WeeklyChart({ days }: { days: DailySlice[] }) {
 
 function CategoryCard({ snapshot }: { snapshot: ProgressSnapshot }) {
   return (
-    <section className="rounded-[28px] border-4 border-white bg-white/80 px-5 py-6 shadow-[0_8px_22px_rgba(122,104,87,0.12)] ipad:px-7">
+    <section className="rounded-[28px] border-4 border-white bg-white/80 px-7 py-6 shadow-[0_8px_22px_rgba(122,104,87,0.12)] max-ipad:px-5">
       <h2 className="text-lg font-extrabold text-ink">カテゴリ別 できた かず</h2>
       <p className="mt-1 text-[0.75rem] font-bold text-[#8f7a5e]">
         クイズで 3 かい せいかい、または クイズ 1 かい＋はつおん ok、または はつおんを 2 かい やって ok で「おぼえた」。

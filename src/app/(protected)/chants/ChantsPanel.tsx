@@ -183,13 +183,13 @@ export default function ChantsPanel() {
             href="/"
             className="rounded-full px-2 py-1.5 text-sm font-extrabold whitespace-nowrap text-ink-muted transition hover:bg-[#fff6e3] hover:text-ink"
           >
-            ← ホーム
+            ←<span className="max-ipad:hidden"> ホーム</span>
           </Link>
           <h1 className="text-lg font-extrabold text-ink">チャンツ</h1>
           <MuteToggle />
         </header>
 
-        <section className="rounded-card border-4 border-white bg-white/85 px-4 py-4 shadow-card ipad:px-6">
+        <section className="rounded-card border-4 border-white bg-white/85 px-6 py-4 shadow-card max-ipad:px-4">
           <p className="text-kid-body font-bold text-ink">
             リズムで おぼえる うた。おとの きもちよさを たのしもう。
           </p>
@@ -198,7 +198,7 @@ export default function ChantsPanel() {
           </p>
         </section>
 
-        <ul className="grid grid-cols-2 gap-3 max-ipad:grid-cols-1 ipad-l:grid-cols-3">
+        <ul className="grid grid-cols-3 gap-3 max-ipad-l:grid-cols-2 max-ipad:grid-cols-1">
           {chants.map((item, index) => (
             <li key={item.id}>
               <button
@@ -250,7 +250,7 @@ export default function ChantsPanel() {
         <MuteToggle />
       </header>
 
-      <section className="rounded-card border-4 border-white bg-white/85 px-4 py-4 shadow-card ipad:px-5">
+      <section className="rounded-card border-4 border-white bg-white/85 px-5 py-4 shadow-card max-ipad:px-4">
         <p className="text-kid-label font-bold text-ink-muted">{chant.ja}</p>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">

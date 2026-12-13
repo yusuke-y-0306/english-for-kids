@@ -14,10 +14,10 @@ import {
  * E2E ハーネスの設定。
  *
  * 方針:
- *  - **端末の基準は iPad 縦 (#163)**。iPad を素の状態にして、iPhone は
- *    同じレイアウトを 768px 未満で詰める。なので project もこの 2 つ。
- *    横向き (1024×768) は `tests/e2e/responsive.spec.ts` が viewport を
- *    差し替えて確かめる (project を増やすほど CI が伸びるため)。
+ *  - **端末の基準は iPad 横 (#163)**。iPad は横に持って使うのが基本なので、
+ *    1024×768 を素の状態にし、縦 (768×1024) と iPhone (390×844) へ畳む。
+ *    `ipad` と `iphone` は全 spec、`ipad-tate` はレイアウト検証だけ
+ *    (`responsive.spec.ts`) を回す — 機能は端末で変わらないため。
  *  - **環境を固定する** (ここが本体)。UA・タイムゾーン・データ置き場・シードを
  *    決め打ちにしないと、E2E は「たまに落ちるテスト」になる。
  *  - ブラウザエンジンは chromium のみ。iPad / iPhone の違いは viewport と
@@ -49,6 +49,7 @@ export default defineConfig({
   },
   projects: Object.entries(DEVICE_PROFILES).map(([name, profile]) => ({
     name,
+    testMatch: profile.testMatch,
     use: profile.use,
   })),
   webServer: {

@@ -61,27 +61,38 @@ UI 監査で、見た目の貧弱さの原因は「ページごとに手で塗�
 | `text-kid-title` | 28px / 1.3 | 画面の見出し |
 | `text-kid-hero` | 44px / 1.15 | ヒーロー |
 
-## 端末とレイアウト — iPad が基準 (#163)
+## 端末とレイアウト — iPad 横が基準 (#163)
 
-こどもは iPhone を持たない。使うのは **親が渡した iPad** で、たまに親の iPhone。
-そこで UI の「素の状態」を iPad 縦にして、iPhone は同じ設計を詰める。
+こどもは iPhone を持たない。使うのは **親が渡した iPad** で、しかも iPad は
+**横に持って使う**のが基本 (カバーで立てる・キーボードを付ける)。だから UI の
+「素の状態」は iPad 横 (1024×768)。iPhone は同じ設計を畳んで使えるようにする。
 
 | 端末 | CSS px | 位置づけ |
 | --- | --- | --- |
-| iPhone (14/15 目安) | 390×844 | `max-ipad:` で詰める |
-| **iPad 縦** | **768×1024** | **基準 (素のクラスがこれ)** |
-| iPad 横 / 大きい iPad | 1024×768〜 | `ipad-l:` で広げる |
+| **iPad 横** | **1024×768** | **基準 (素のクラスがこれ)** |
+| iPad 縦・小さい iPad | 768×1024 | `max-ipad-l:` で詰める |
+| iPhone 縦 | 390×844 | `max-ipad:` で 1 カラムに積む |
 
 ### ブレークポイント
 
-`globals.css` の `@theme` で 2 つだけ足してある。Tailwind の `sm:` (640px) は
-残っているが、**新しい判断は `ipad:` / `max-ipad:` で書く**。
+`globals.css` の `@theme` で 2 つ足してある。Tailwind の `sm:` (640px) は
+残っているが、**新しい判断はこの 2 つで書く**。
 
 | variant | 効く幅 | 用途 |
 | --- | --- | --- |
+| (なし) | 0〜 | **iPad 横の見た目** |
+| `max-ipad-l:` | < 1024px | iPad 縦・小さい iPad 用の詰め |
 | `max-ipad:` | < 768px | iPhone 用の詰め (1 カラム・小さい文字) |
-| (なし) | 0〜 | **iPad 縦の見た目** |
-| `ipad-l:` | ≥ 1024px | iPad 横・3 カラムなど |
+
+### 「向きで別のUI」になっているか
+
+同じものを縮めるだけでは、iPad 横の広さが活きない。次の 3 つは **並べ方そのもの** が違う。
+
+| 画面 | iPad 横 | iPhone 縦 |
+| --- | --- | --- |
+| ホーム | ヒーロー 2 カラム / メニュー 3 列 | 1 カラム |
+| カード | カード左・そうさ右 | 上がカード、下にそうさ |
+| えほん (直線) | 見開き (絵left・文right) | 絵 → 文 → そうさ の縦積み |
 
 ### 画面のガワ
 
@@ -91,11 +102,12 @@ UI 監査で、見た目の貧弱さの原因は「ページごとに手で塗�
 <PageContainer as="main" width="practice">…</PageContainer>
 ```
 
-| クラス | 幅 | 用途 |
+| クラス | 幅 (iPad 横) | 用途 |
 | --- | --- | --- |
-| `.app-shell` | 864px | ホーム・一覧 |
-| `.app-shell--practice` | 704px | 学習の 1 カラム (`PageContainer width="practice"`) |
+| `.app-shell` | 960px | ホーム・一覧 (iPad 縦では 864px) |
+| `.app-shell--practice` | 768px | 学習の 1 カラム (縦では 704px) |
 | `.app-shell--narrow` | 544px | 読み物・ログイン |
+| `.app-shell--bar` | 1152px | ヘッダー (ナビ 6 つが 1 段で収まる幅) |
 | `.app-main` | — | 学習画面の本体 (`100dvh` + 上下余白 + safe-area) |
 
 - 左右の余白は iPhone のセーフエリア (`env(safe-area-inset-*)`) を避ける。
@@ -107,21 +119,29 @@ UI 監査で、見た目の貧弱さの原因は「ページごとに手で塗�
 
 - ヘッダーとメニューの行き先は **44px 以上**。iPad では `Button` が
   `ipad:min-h-12` (48px) に育つ。
-- iPhone ではヘッダーのナビを `MobileMenu` に畳む (48px のボタン +
-  2 カラムのシート)。iPad 縦では主要 3 つだけヘッダーに出し、残りは
-  同じメニューから届く (1024px 以上で 6 つ全部が出る)。
+- ヘッダーのナビは、iPad 横で 6 つ全部、iPad 縦で主要 3 つ + `MobileMenu`、
+  iPhone では `MobileMenu` だけ (48px ボタン + 2 カラムのシート)。
+- ロゴの文字は折り返さない (`whitespace-nowrap`)。折り返すとヘッダーが 2 段になり、
+  メニューボタンがユーザー表示に重なる。
 
 ### テスト
 
-`playwright.config.ts` の project は **`ipad` (768×1024) と `iphone` (390×844)**。
-横向きは `tests/e2e/responsive.spec.ts` が viewport を差し替えて確かめる。
+`playwright.config.ts` の project は 3 つ。**`ipad` (1024×768) が基準**。
+
+| project | 端末 | 回す spec |
+| --- | --- | --- |
+| `ipad` | iPad 横 (1024×768) | 全部 |
+| `ipad-tate` | iPad 縦 (768×1024) | `responsive.spec.ts` のみ |
+| `iphone` | iPhone 縦 (390×844) | 全部 |
 
 `responsive.spec.ts` が見ているもの:
 
 - 主要 10 画面が横にはみ出さない (横スクロールする棚は除く)
-- ヘッダーの行き先に届く (iPhone はメニュー / iPad はナビ)
-- ホームのメニューが iPad で 2 列・iPhone で 1 列
-- 学習画面の幅が iPad で 704px を超えない
+- iPhone を横にしてもはみ出さない
+- 端末ごとにヘッダーの出し方が変わる (横=ナビ6 / 縦=ナビ3+メニュー / iPhone=メニュー)
+- ナビが 1 行に収まっている (折り返すとヘッダーが崩れる)
+- ホームのメニューが iPad 横 3 列 / 縦 2 列 / iPhone 1 列
+- 学習画面の幅が端末ごとの上限に収まる
 - `meta viewport` が `width=device-width` + `viewport-fit=cover`
 
 発音の画面だけは **JS を切って** 組版を見る。端末内エンジン (13MB の wasm +
