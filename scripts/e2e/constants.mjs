@@ -24,5 +24,66 @@ export const USER_AGENT =
   "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36";
 
 export const DATA_DIR = ".e2e/data";
-export const STATE_FILE = ".e2e/state.json";
+
+/**
+ * 端末ごとに **別の子** を用意する (#163)。
+ *
+ * 端末 (iPad / iPhone) は project ごとに回るが、データ置き場は 1 つ。
+ * 同じ子を使い回すと、2 周目は「もう読んだ絵本」「もう数えたカード」が
+ * 積み上がって、固定値の検証が成り立たなくなる (読了は絵本 ID が冪等キー)。
+ * そこで project = 端末ごとに別の子にする。家族で別々の端末、という想定。
+ *
+ * 進捗の検証は差分で書くのが基本だが、土台が毎回まっさらだと読みやすい。
+ */
+export const DEVICE_USERS = {
+  ipad: { id: "u_e2eipad0000000000", name: "アイパッド" },
+  iphone: { id: "u_e2eiphone00000000", name: "アイフォン" },
+};
+
+/** 端末ごとの storageState。prepare.mjs が作る */
+export const stateFileFor = (device) => `.e2e/state-${device}.json`;
+
+/** 既存のツール (shot-story.mjs 等) 用。iPad の子を使う */
+export const STATE_FILE = stateFileFor("ipad");
 export const REPORT_FILE = ".verify/e2e.json";
+
+/**
+ * 端末プロファイル (#163) — **基準は iPad 縦**。
+ *
+ * アプリの UI は iPad (768×1024) を素の状態として作る。iPhone は
+ * 768px 未満として同じレイアウトを詰める。E2E もこの 2 つを回す。
+ *
+ * UA は `src/lib/auth/ua.ts` の端末指紋に効くが、`prepare.mjs` が置く
+ * cookie は端末指紋を持たない「旧形式」なので、どの UA でも初回は通る
+ * (通った後に、その端末の指紋で cookie が再発行される)。
+ */
+export const IPAD_USER_AGENT =
+  "Mozilla/5.0 (iPad; CPU OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1";
+
+export const IPHONE_USER_AGENT =
+  "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1";
+
+export const DEVICE_PROFILES = {
+  ipad: {
+    label: "iPad 縦 (768x1024)",
+    use: {
+      storageState: stateFileFor("ipad"),
+      userAgent: IPAD_USER_AGENT,
+      viewport: { width: 768, height: 1024 },
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true,
+    },
+  },
+  iphone: {
+    label: "iPhone (390x844)",
+    use: {
+      storageState: stateFileFor("iphone"),
+      userAgent: IPHONE_USER_AGENT,
+      viewport: { width: 390, height: 844 },
+      deviceScaleFactor: 3,
+      isMobile: true,
+      hasTouch: true,
+    },
+  },
+};

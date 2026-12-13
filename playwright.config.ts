@@ -1,23 +1,27 @@
-import { defineConfig, devices } from "@playwright/test";
+import { defineConfig } from "@playwright/test";
 import {
   BASE_URL,
   DATA_DIR,
+  DEVICE_PROFILES,
   E2E_PORT,
   MASTER_KEY,
   REPORT_FILE,
   SESSION_SECRET,
   STATE_FILE,
-  USER_AGENT,
 } from "./scripts/e2e/constants.mjs";
 
 /**
  * E2E ハーネスの設定。
  *
  * 方針:
+ *  - **端末の基準は iPad 縦 (#163)**。iPad を素の状態にして、iPhone は
+ *    同じレイアウトを 768px 未満で詰める。なので project もこの 2 つ。
+ *    横向き (1024×768) は `tests/e2e/responsive.spec.ts` が viewport を
+ *    差し替えて確かめる (project を増やすほど CI が伸びるため)。
  *  - **環境を固定する** (ここが本体)。UA・タイムゾーン・データ置き場・シードを
  *    決め打ちにしないと、E2E は「たまに落ちるテスト」になる。
- *  - ブラウザは chromium のみ。増やすのは、実際に Safari 固有の不具合を
- *    踏んだときでいい。
+ *  - ブラウザエンジンは chromium のみ。iPad / iPhone の違いは viewport と
+ *    `isMobile` / `hasTouch` で再現する (Safari 固有の不具合を踏んだら webkit を足す)。
  *  - 失敗時は trace を残す (スクリーンショットより再現性が高い)。
  *
  * 前段のフィクスチャ作成は `node scripts/e2e/prepare.mjs` (npm run test:e2e が実行)。
@@ -36,7 +40,6 @@ export default defineConfig({
     : [["list"]],
   use: {
     baseURL: BASE_URL,
-    userAgent: USER_AGENT,
     locale: "ja-JP",
     timezoneId: "Asia/Tokyo",
     storageState: STATE_FILE,
@@ -44,7 +47,10 @@ export default defineConfig({
     video: "off",
     screenshot: "only-on-failure",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: Object.entries(DEVICE_PROFILES).map(([name, profile]) => ({
+    name,
+    use: profile.use,
+  })),
   webServer: {
     command: `npm run start -- -p ${E2E_PORT}`,
     url: `${BASE_URL}/login`,

@@ -60,7 +60,7 @@ export default function UserChip() {
         >
           {me.avatar}
         </span>
-        <span className="hidden text-xs font-extrabold text-[#5b4a3c] sm:inline">
+        <span className="hidden text-xs font-extrabold text-[#5b4a3c] ipad:inline">
           {me.displayName}
         </span>
       </span>

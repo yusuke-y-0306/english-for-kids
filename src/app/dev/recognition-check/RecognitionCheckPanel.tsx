@@ -69,7 +69,7 @@ export default function RecognitionCheckPanel() {
   ].join("\n");
 
   return (
-    <main className="mx-auto w-full max-w-2xl space-y-4 p-6 text-sm">
+    <main className="app-shell app-shell--practice space-y-4 p-6 text-sm">
       <h1 className="text-lg font-bold">認識経路の確認 (開発専用)</h1>
 
       <PrivacyNotice />

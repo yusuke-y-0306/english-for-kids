@@ -127,7 +127,7 @@ export default function TouchTalkReader({ book, alreadyRead }: Props) {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col gap-4 px-4 py-6 sm:px-6 sm:py-8">
+    <main className="app-shell app-shell--practice app-main flex flex-col gap-4">
       <header className="flex items-center justify-between gap-2 rounded-full border-2 border-white bg-white/85 px-3 py-2 shadow-card sm:px-4">
         <Link
           href="/books"
@@ -252,7 +252,7 @@ export default function TouchTalkReader({ book, alreadyRead }: Props) {
           <p className="mt-1 mb-4 text-kid-label font-bold text-[#4c6b31]">
             {alreadyRead ? "なんども よめて すごいね。" : "1 さつ よめたね。バッジに ふえたよ。"}
           </p>
-          <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:justify-center">
+          <div className="flex flex-row items-stretch justify-center gap-2 max-ipad:flex-col max-ipad:justify-stretch">
             <Button variant="secondary" size="lg" onClick={restart}>
               ↻ はじめから
             </Button>

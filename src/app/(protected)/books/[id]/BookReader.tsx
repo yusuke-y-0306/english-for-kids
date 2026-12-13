@@ -104,7 +104,7 @@ export default function BookReader({ book, alreadyRead }: Props) {
   const dots = book.pages.map((_, index) => index);
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col gap-4 px-4 py-6 sm:px-6 sm:py-8">
+    <main className="app-shell app-shell--practice app-main flex flex-col gap-4">
       <header className="flex items-center justify-between gap-2 rounded-full border-2 border-white bg-white/85 px-3 py-2 shadow-[0_5px_16px_rgba(122,104,87,0.12)] sm:px-4">
         <Link
           href="/books"
@@ -136,14 +136,14 @@ export default function BookReader({ book, alreadyRead }: Props) {
             className="mx-auto mt-4 block aspect-video w-full max-w-lg rounded-2xl border-4 border-white object-cover shadow-[0_8px_22px_rgba(122,104,87,0.14)]"
           />
         ) : (
-          <span aria-hidden className="mt-4 block text-[5.5rem] leading-none sm:text-[7rem]">
+          <span aria-hidden className="mt-4 block text-[6.5rem] leading-none ipad:text-[7rem]">
             {page.emoji}
           </span>
         )}
-        <p className="mt-5 text-[1.6rem] leading-snug font-extrabold text-ink sm:text-4xl">
+        <p className="mt-5 text-[1.9rem] leading-snug font-extrabold text-ink ipad:text-4xl">
           {page.en}
         </p>
-        <p className="mt-3 text-sm font-bold text-[#5b4a3c] sm:text-base">{page.ja}</p>
+        <p className="mt-3 text-kid-body font-bold text-[#5b4a3c]">{page.ja}</p>
 
         <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
           <button

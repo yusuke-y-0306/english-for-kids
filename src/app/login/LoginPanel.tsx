@@ -382,7 +382,7 @@ export default function LoginPanel({
       )}
 
       {firstTimeDevice && (
-        <div className="mx-auto max-w-md rounded-[26px] border-4 border-white bg-white/85 p-5 text-center shadow-[0_8px_20px_rgba(122,104,87,0.14)] sm:p-6">
+        <div className="mx-auto max-w-md rounded-[26px] border-4 border-white bg-white/85 p-5 text-center shadow-[0_8px_20px_rgba(122,104,87,0.14)] ipad:p-7">
           <p className="text-base font-extrabold text-ink">はじめての たんまつ ですね</p>
           <p className="mt-2 text-xs leading-relaxed font-bold text-[#8f7a5e]">
             この たんまつでは まだ だれも つかっていないので、

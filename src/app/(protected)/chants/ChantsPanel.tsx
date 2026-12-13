@@ -177,7 +177,7 @@ export default function ChantsPanel() {
   /* ------------------------------------------------------------------ */
   if (!chant) {
     return (
-      <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-4 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="app-shell app-main flex flex-col gap-4">
         <header className="flex items-center justify-between gap-2 rounded-full border-2 border-white bg-white/85 px-3 py-2 shadow-[0_5px_16px_rgba(122,104,87,0.12)] sm:px-4">
           <Link
             href="/"
@@ -185,11 +185,11 @@ export default function ChantsPanel() {
           >
             ← ホーム
           </Link>
-          <h1 className="text-base font-extrabold text-ink sm:text-lg">チャンツ</h1>
+          <h1 className="text-lg font-extrabold text-ink">チャンツ</h1>
           <MuteToggle />
         </header>
 
-        <section className="rounded-card border-4 border-white bg-white/85 px-4 py-4 shadow-card sm:px-6">
+        <section className="rounded-card border-4 border-white bg-white/85 px-4 py-4 shadow-card ipad:px-6">
           <p className="text-kid-body font-bold text-ink">
             リズムで おぼえる うた。おとの きもちよさを たのしもう。
           </p>
@@ -198,7 +198,7 @@ export default function ChantsPanel() {
           </p>
         </section>
 
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <ul className="grid grid-cols-2 gap-3 max-ipad:grid-cols-1 ipad-l:grid-cols-3">
           {chants.map((item, index) => (
             <li key={item.id}>
               <button
@@ -235,7 +235,7 @@ export default function ChantsPanel() {
   /* 再生画面                                                            */
   /* ------------------------------------------------------------------ */
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-4 px-4 py-6 sm:px-6 sm:py-8">
+    <main className="app-shell app-main flex flex-col gap-4">
       <header className="flex items-center justify-between gap-2 rounded-full border-2 border-white bg-white/85 px-3 py-2 shadow-[0_5px_16px_rgba(122,104,87,0.12)] sm:px-4">
         <button
           type="button"
@@ -250,7 +250,7 @@ export default function ChantsPanel() {
         <MuteToggle />
       </header>
 
-      <section className="rounded-card border-4 border-white bg-white/85 px-4 py-4 shadow-card sm:px-5">
+      <section className="rounded-card border-4 border-white bg-white/85 px-4 py-4 shadow-card ipad:px-5">
         <p className="text-kid-label font-bold text-ink-muted">{chant.ja}</p>
 
         <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -347,7 +347,7 @@ export default function ChantsPanel() {
                   {isActive && playing ? "♪" : index + 1}
                 </button>
 
-                <p className="min-w-0 flex-1 text-xl leading-relaxed font-extrabold text-ink sm:text-2xl">
+                <p className="min-w-0 flex-1 text-2xl leading-relaxed font-extrabold text-ink">
                   {parts.map((part, wordIdx) => {
                     const highlighted = isActive && wordIdx === wordIndex;
                     return (

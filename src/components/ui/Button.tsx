@@ -30,8 +30,9 @@ const VARIANTS: Record<ButtonVariant, string> = {
 };
 
 const SIZES: Record<ButtonSize, string> = {
-  md: "min-h-11 px-5 text-kid-label",
-  lg: "min-h-14 px-7 text-kid-body",
+  /* iPad は指が太いので、押せる面を少し大きく取る (#163) */
+  md: "min-h-11 px-5 text-kid-label ipad:min-h-12 ipad:px-6",
+  lg: "min-h-14 px-7 text-kid-body ipad:min-h-16 ipad:px-8",
 };
 
 export function buttonClasses({

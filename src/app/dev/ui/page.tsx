@@ -28,7 +28,7 @@ export default function Page() {
   if (process.env.NODE_ENV !== "development") notFound();
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+    <main className="app-shell py-8 ipad:py-12">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-kid-caption font-extrabold tracking-[0.12em] text-secondary">

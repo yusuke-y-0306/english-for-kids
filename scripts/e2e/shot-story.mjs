@@ -1,5 +1,5 @@
 import { chromium } from "@playwright/test";
-import { BASE_URL, USER_AGENT } from "./constants.mjs";
+import { BASE_URL, STATE_FILE, USER_AGENT } from "./constants.mjs";
 
 const out = process.argv[2] ?? ".verify/shots";
 const browser = await chromium.launch();
@@ -8,7 +8,7 @@ const context = await browser.newContext({
   userAgent: USER_AGENT,
   locale: "ja-JP",
   timezoneId: "Asia/Tokyo",
-  storageState: ".e2e/state.json",
+  storageState: STATE_FILE,
   viewport: { width: 430, height: 932 },
   deviceScaleFactor: 2,
 });

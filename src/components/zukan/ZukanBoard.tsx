@@ -56,7 +56,7 @@ export function ZukanBoard({ words }: { words: BoardWord[] }) {
 
   return (
     <>
-      <ul className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3">
+      <ul className="mt-5 grid grid-cols-4 gap-3 max-ipad:grid-cols-3 max-ipad:gap-2.5">
         {words.map((word) => (
           <li key={word.id}>
             <button
@@ -75,7 +75,7 @@ export function ZukanBoard({ words }: { words: BoardWord[] }) {
                 alt=""
                 width={72}
                 height={72}
-                className={`h-16 w-16 sm:h-20 sm:w-20 ${
+                className={`h-20 w-20 max-ipad:h-16 max-ipad:w-16 ${
                   word.level === "unseen" ? "opacity-25" : ""
                 }`}
                 style={word.level === "unseen" ? { filter: "brightness(0)" } : undefined}

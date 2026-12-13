@@ -88,7 +88,7 @@ export default function FlashcardsPage() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-2xl flex-col px-4 py-6 sm:px-6 sm:py-8">
+    <main className="app-shell app-shell--practice app-main flex flex-col">
       {/* ヘッダー */}
       <header className="flex items-center justify-between gap-3 rounded-full border-2 border-white bg-white/85 px-3 py-2.5 shadow-[0_5px_16px_rgba(122,104,87,0.12)] sm:px-4">
         <Link
@@ -97,7 +97,7 @@ export default function FlashcardsPage() {
         >
           ← ホーム
         </Link>
-        <h1 className="text-base font-extrabold text-ink sm:text-lg">
+        <h1 className="text-lg font-extrabold text-ink">
           フラッシュカード
         </h1>
         <div className="flex items-center gap-1.5">
@@ -144,7 +144,7 @@ export default function FlashcardsPage() {
         )}
 
         {showAllCats && (
-          <div className="mt-3 grid grid-cols-2 gap-2 rounded-card border-4 border-white bg-surface-raised/85 p-3 shadow-card sm:grid-cols-3">
+          <div className="mt-3 grid grid-cols-3 gap-2 rounded-card border-4 border-white bg-surface-raised/85 p-3 shadow-card max-ipad:grid-cols-2">
             {categories.map((c) => (
               <Chip
                 key={c.id}
@@ -172,14 +172,14 @@ export default function FlashcardsPage() {
           onClick={flip}
           aria-label="カードをめくる"
           data-testid="flashcard"
-          className="relative block h-72 w-full [transform-style:preserve-3d] transition-transform duration-500 ease-out active:scale-[0.995] sm:h-80"
+          className="relative block h-96 w-full [transform-style:preserve-3d] transition-transform duration-500 ease-out active:scale-[0.995] max-ipad:h-72"
           style={{ transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)" }}
         >
           {/* おもてがわ（えいご） */}
           <div
             className={`absolute inset-0 flex flex-col items-center justify-center rounded-card border-4 border-white bg-gradient-to-br ${cat.color} p-6 text-white shadow-float [backface-visibility:hidden]`}
           >
-            <div className="text-7xl drop-shadow-sm">{word.emoji}</div>
+            <div className="text-8xl drop-shadow-sm max-ipad:text-7xl">{word.emoji}</div>
             <div className="mt-4 text-4xl font-extrabold tracking-tight drop-shadow-sm">
               {word.en}
             </div>
@@ -190,7 +190,7 @@ export default function FlashcardsPage() {
 
           {/* うらがわ（にほんご） */}
           <div className="absolute inset-0 flex flex-col items-center justify-center rounded-card border-4 border-white bg-cream p-6 shadow-float [backface-visibility:hidden] [transform:rotateY(180deg)]">
-            <div className="text-7xl">{word.emoji}</div>
+            <div className="text-8xl max-ipad:text-7xl">{word.emoji}</div>
             <div className="mt-4 text-4xl font-extrabold tracking-tight text-ink">
               {word.ja}
             </div>

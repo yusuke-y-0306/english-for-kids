@@ -61,6 +61,73 @@ UI 監査で、見た目の貧弱さの原因は「ページごとに手で塗�
 | `text-kid-title` | 28px / 1.3 | 画面の見出し |
 | `text-kid-hero` | 44px / 1.15 | ヒーロー |
 
+## 端末とレイアウト — iPad が基準 (#163)
+
+こどもは iPhone を持たない。使うのは **親が渡した iPad** で、たまに親の iPhone。
+そこで UI の「素の状態」を iPad 縦にして、iPhone は同じ設計を詰める。
+
+| 端末 | CSS px | 位置づけ |
+| --- | --- | --- |
+| iPhone (14/15 目安) | 390×844 | `max-ipad:` で詰める |
+| **iPad 縦** | **768×1024** | **基準 (素のクラスがこれ)** |
+| iPad 横 / 大きい iPad | 1024×768〜 | `ipad-l:` で広げる |
+
+### ブレークポイント
+
+`globals.css` の `@theme` で 2 つだけ足してある。Tailwind の `sm:` (640px) は
+残っているが、**新しい判断は `ipad:` / `max-ipad:` で書く**。
+
+| variant | 効く幅 | 用途 |
+| --- | --- | --- |
+| `max-ipad:` | < 768px | iPhone 用の詰め (1 カラム・小さい文字) |
+| (なし) | 0〜 | **iPad 縦の見た目** |
+| `ipad-l:` | ≥ 1024px | iPad 横・3 カラムなど |
+
+### 画面のガワ
+
+ページごとに `px-4 sm:px-6` を書かない。`PageContainer` か `.app-shell` を使う。
+
+```tsx
+<PageContainer as="main" width="practice">…</PageContainer>
+```
+
+| クラス | 幅 | 用途 |
+| --- | --- | --- |
+| `.app-shell` | 864px | ホーム・一覧 |
+| `.app-shell--practice` | 704px | 学習の 1 カラム (`PageContainer width="practice"`) |
+| `.app-shell--narrow` | 544px | 読み物・ログイン |
+| `.app-main` | — | 学習画面の本体 (`100dvh` + 上下余白 + safe-area) |
+
+- 左右の余白は iPhone のセーフエリア (`env(safe-area-inset-*)`) を避ける。
+  `viewport` は `viewportFit: "cover"` を設定済み (`src/app/layout.tsx`)。
+- `min-h-screen` ではなく `100dvh`。iPhone のツールバーで高さが変わっても
+  下がはみ出さない。
+
+### 押せる面
+
+- ヘッダーとメニューの行き先は **44px 以上**。iPad では `Button` が
+  `ipad:min-h-12` (48px) に育つ。
+- iPhone ではヘッダーのナビを `MobileMenu` に畳む (48px のボタン +
+  2 カラムのシート)。iPad 縦では主要 3 つだけヘッダーに出し、残りは
+  同じメニューから届く (1024px 以上で 6 つ全部が出る)。
+
+### テスト
+
+`playwright.config.ts` の project は **`ipad` (768×1024) と `iphone` (390×844)**。
+横向きは `tests/e2e/responsive.spec.ts` が viewport を差し替えて確かめる。
+
+`responsive.spec.ts` が見ているもの:
+
+- 主要 10 画面が横にはみ出さない (横スクロールする棚は除く)
+- ヘッダーの行き先に届く (iPhone はメニュー / iPad はナビ)
+- ホームのメニューが iPad で 2 列・iPhone で 1 列
+- 学習画面の幅が iPad で 704px を超えない
+- `meta viewport` が `width=device-width` + `viewport-fit=cover`
+
+発音の画面だけは **JS を切って** 組版を見る。端末内エンジン (13MB の wasm +
+pthread) の初期化はメモリの小さい検証 VM でレンダラごと落ちるため。
+エンジンの挙動は `tests/unit/wasm-*.test.mjs` が担当する。
+
 ## 部品（`src/components/ui/`）
 
 ### Button / LinkButton
