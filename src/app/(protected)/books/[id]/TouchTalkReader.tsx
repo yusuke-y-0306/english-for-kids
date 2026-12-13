@@ -13,7 +13,11 @@ import {
   type TouchTalkBook,
 } from "@/lib/books/touch-talk";
 import { TOUCH_TALK_SHAPES } from "@/lib/books/touch-talk-shapes";
-import { TOUCH_TALK_BACKGROUND_ART, TOUCH_TALK_SHAPE_ART } from "./touch-talk-art";
+import {
+  TOUCH_TALK_BACKGROUND_ART,
+  TOUCH_TALK_SHAPE_ART,
+  TouchTalkDefs,
+} from "./touch-talk-art";
 
 /**
  * タッチ＆トーク絵本のリーダー — issue #155
@@ -156,6 +160,7 @@ export default function TouchTalkReader({ book, alreadyRead }: Props) {
             role="group"
             aria-label={page.prompt}
           >
+            <TouchTalkDefs />
             {TOUCH_TALK_BACKGROUND_ART[page.background]()}
             {page.objects.map((object) => {
               const Shape = TOUCH_TALK_SHAPE_ART[object.shape];
@@ -194,7 +199,11 @@ export default function TouchTalkReader({ book, alreadyRead }: Props) {
                     fontSize="20"
                     fontFamily="var(--font-rounded)"
                     fontWeight="700"
-                    fill="var(--color-ink-muted)"
+                    fill="var(--color-ink)"
+                    stroke="var(--color-bunny)"
+                    strokeWidth="5"
+                    strokeLinejoin="round"
+                    paintOrder="stroke"
                   >
                     {TOUCH_TALK_SHAPES[object.shape].label}
                   </text>
