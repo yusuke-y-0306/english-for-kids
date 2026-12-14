@@ -7,7 +7,6 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import test, { after, before, describe } from "node:test";
 
-import { encryptSecret } from "../../src/lib/auth/crypto.ts";
 import { uaHashOf } from "../../src/lib/auth/ua.ts";
 
 /**
@@ -22,7 +21,9 @@ import { uaHashOf } from "../../src/lib/auth/ua.ts";
 
 const SESSION_SECRET = randomBytes(32).toString("hex");
 const MASTER_KEY = randomBytes(32);
-const FAMILY = "family-passphrase-52";
+/* #165 で「合言葉」は廃止。親アカウント (メール + 管理フレーズ) になった */
+const PARENT_EMAIL = "parent@example.com";
+const PARENT_PHRASE = "kite-river-42-harbor";
 
 const USER_TOKEN = "u_token0000000000000";
 const USER_DEVICE = "u_device000000000000";
@@ -40,8 +41,22 @@ const IPHONE_UPDATED =
 let baseUrl;
 let server;
 let dataDir;
+let parentCookie;
 
 const now = new Date().toISOString();
+
+
+/** 管理フレーズの HMAC (サーバーと同じ式)。テストのために TS を読み込まずに済ませる */
+function phraseHashOf(phrase, masterKeyBuffer) {
+  const normalized = phrase
+    .normalize("NFKC")
+    .replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, "")
+    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .trim();
+  return createHmac("sha256", masterKeyBuffer)
+    .update(`phrase:v1:${normalized}`)
+    .digest("hex");
+}
 
 function signToken(payload) {
   const body = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
@@ -79,14 +94,16 @@ function get(pathname, { cookie, ua = IPHONE } = {}) {
   });
 }
 
-function post(pathname, body, { cookie, ua = IPHONE } = {}) {
+function post(pathname, body, { cookie, parentCookie: pc, ua = IPHONE } = {}) {
+  /* cookie = こどものセッション (efk_session)、parentCookie = 親セッション (efk_parent) */
+  const header = pc ?? (cookie ? `efk_session=${cookie}` : undefined);
   return fetch(`${baseUrl}${pathname}`, {
     method: "POST",
     redirect: "manual",
     headers: {
       "content-type": "application/json",
       "user-agent": ua,
-      ...(cookie ? { cookie: `efk_session=${cookie}` } : {}),
+      ...(header ? { cookie: header } : {}),
     },
     body: JSON.stringify(body),
   });
@@ -119,7 +136,17 @@ before(async () => {
     JSON.stringify({
       version: 1,
       updatedAt: now,
-      familySecret: encryptSecret(JSON.stringify({ guardianPassphrase: FAMILY }), MASTER_KEY),
+      parents: [
+        {
+          id: "p_test0000000000000",
+          email: "parent@example.com",
+          /* 管理フレーズは HMAC だけを持つ (issue #165) */
+          phraseHash: phraseHashOf(PARENT_PHRASE, MASTER_KEY),
+          createdAt: now,
+          updatedAt: now,
+          sessionVersion: 0,
+        },
+      ],
       users: [
         /* 全端末失効のテスト用 (tokenVersion だけ見る) */
         { ...user(USER_TOKEN, "Token"), tokenVersion: 0, devices: [] },
@@ -177,7 +204,23 @@ before(async () => {
       await new Promise((resolve) => setTimeout(resolve, 300));
     }
   }
+
+  parentCookie = await loginParent();
 });
+
+/** 親としてログインして、親セッション cookie を取る (issue #165) */
+async function loginParent() {
+  const res = await post("/api/auth/parents/login", {
+    email: PARENT_EMAIL,
+    phrase: PARENT_PHRASE,
+  });
+  assert.equal(res.status, 200, "親ログインに失敗しました");
+  const setCookie = res.headers.get("set-cookie") ?? "";
+  const pair = setCookie.split(";")[0];
+  assert.match(pair, /^efk_parent=/);
+  return pair;
+}
+
 
 after(() => {
   server?.kill("SIGTERM");
@@ -241,12 +284,11 @@ describe("端末単位の失効", () => {
     assert.equal((await get("/api/auth/me", { cookie: phoneUpdated, ua: IPHONE_UPDATED })).status, 200);
 
     /* 親が「この端末だけ」切る */
-    const res = await post("/api/auth/revoke", {
-      scope: "device",
-      userId: USER_DEVICE,
-      ua: uaHashOf(IPHONE),
-      guardianPassphrase: FAMILY,
-    });
+    const res = await post(
+      "/api/auth/revoke",
+      { scope: "device", userId: USER_DEVICE, ua: uaHashOf(IPHONE) },
+      { parentCookie },
+    );
     assert.equal(res.status, 200);
     const body = await res.json();
     assert.equal(body.scope, "device");
@@ -256,14 +298,11 @@ describe("端末単位の失効", () => {
     assert.equal((await get("/api/auth/me", { cookie: phoneUpdated, ua: IPHONE_UPDATED })).status, 200);
   });
 
-  test("端末の一覧は合言葉を確かめた後だけ返る", async () => {
+  test("端末の一覧は親セッションがある時だけ返る", async () => {
     const denied = await post("/api/auth/devices", { userId: USER_DEVICE });
     assert.equal(denied.status, 403);
 
-    const res = await post("/api/auth/devices", {
-      userId: USER_DEVICE,
-      guardianPassphrase: FAMILY,
-    });
+    const res = await post("/api/auth/devices", { userId: USER_DEVICE }, { parentCookie });
     assert.equal(res.status, 200);
     const body = await res.json();
     assert.equal(body.devices.length, 2);
@@ -277,12 +316,11 @@ describe("端末単位の失効", () => {
   });
 });
 
-describe("合言葉による失効 (端末を失くした子)", () => {
-  test("合言葉が違えば 403", async () => {
+describe("親セッションによる失効 (端末を失くした子)", () => {
+  test("親セッションが無ければ 403", async () => {
     const res = await post("/api/auth/revoke", {
       scope: "all",
       userId: USER_GUARDIAN,
-      guardianPassphrase: "wrong-passphrase",
     });
     assert.equal(res.status, 403);
   });
@@ -291,11 +329,11 @@ describe("合言葉による失効 (端末を失くした子)", () => {
     const cookie = sessionCookie(USER_GUARDIAN);
     assert.equal((await get("/api/auth/me", { cookie })).status, 200);
 
-    const res = await post("/api/auth/revoke", {
-      scope: "all",
-      userId: USER_GUARDIAN,
-      guardianPassphrase: FAMILY,
-    });
+    const res = await post(
+      "/api/auth/revoke",
+      { scope: "all", userId: USER_GUARDIAN },
+      { parentCookie },
+    );
     assert.equal(res.status, 200);
 
     assert.equal((await get("/api/auth/me", { cookie })).status, 401);

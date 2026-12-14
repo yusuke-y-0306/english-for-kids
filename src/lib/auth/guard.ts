@@ -1,6 +1,7 @@
 import { readDeviceUsers } from "./device";
+import { getCurrentParent } from "./parent-session";
 import { getCurrentUser } from "./session";
-import { verifyFamilyPassphrase, type PoolUser } from "./pool";
+import type { PoolUser } from "./pool";
 import type { PersonalDataAccess } from "./access";
 
 /**
@@ -40,11 +41,14 @@ export async function deviceAccess(): Promise<PersonalDataAccess> {
 }
 
 /**
- * おうちの合言葉を確認済みとして。家族全員が見える。
- * 合言葉が違えば null。
+ * おうちの ひと (親セッション) として。家族全員が見える。
+ *
+ * #165 で「おうち 共通の合言葉」は廃止し、認可の根拠を親アカウント 1 本にした。
+ * 親としてログインしていなければ null。
  */
-export async function guardianAccess(passphrase: string): Promise<PersonalDataAccess | null> {
-  if (!(await verifyFamilyPassphrase(passphrase))) return null;
+export async function guardianAccess(): Promise<PersonalDataAccess | null> {
+  const parent = await getCurrentParent();
+  if (!parent) return null;
   return seal("guardian", "all");
 }
 

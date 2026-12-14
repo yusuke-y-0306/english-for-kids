@@ -60,6 +60,11 @@ export const PUBLIC_EXACT: readonly PublicRoute[] = [
     reason: "ログイン画面そのもの。ここを閉じると誰も入れなくなる",
   },
   {
+    path: "/parent",
+    reason:
+      "親アカウントの登録・ログイン・リセット画面。ログイン前に開けないと誰も入れなくなる (issue #165)",
+  },
+  {
     path: "/api/auth/logout",
     reason: "cookie を消すだけで個人情報を返さない。セッションが死んでいても叩ける必要がある",
   },
@@ -88,7 +93,13 @@ export const PUBLIC_PREFIX: readonly PublicRoute[] = [
   },
   {
     path: "/api/auth/setup/",
-    reason: "初回設定。個人情報を返す経路 (children) は合言葉を別途検証してから返す",
+    reason:
+      "初回設定。個人情報を返す経路 (children) は親セッションを別途検証してから返す (issue #165)",
+  },
+  {
+    path: "/api/auth/parents/",
+    reason:
+      "親アカウントの登録・ログイン・ログアウト・リセット。いずれもセッションが無い状態で叩く必要がある。個人情報はセッションを確かめてからだけ返す (issue #165)",
   },
   {
     path: "/_next/",

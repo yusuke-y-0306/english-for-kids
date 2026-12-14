@@ -106,8 +106,9 @@ describe("公開経路は最小限", () => {
     // 意図して増やすならこの数字とテストを更新する。
     // #84 で /sw.js (完全一致) と /audio/ (接頭辞) を足した
     // #91 で /books/ (接頭辞 + 静的ファイル限定) を足した
-    assert.equal(PUBLIC_EXACT.length, 5);
-    assert.equal(PUBLIC_PREFIX.length, 8);
+    // #165 で /parent (完全一致) と /api/auth/parents/ (接頭辞) を足した
+    assert.equal(PUBLIC_EXACT.length, 6);
+    assert.equal(PUBLIC_PREFIX.length, 9);
     for (const route of publicRouteList()) {
       assert.ok(route.reason.length > 5, `${route.path} に理由が書かれていない`);
     }
@@ -164,10 +165,10 @@ describe("app 配下のルートは全て判断対象", () => {
       assert.ok(access === "public" || access === "session");
     }
 
-    // 公開されているページは /login だけ (それ以外の画面は要ログイン)
+    // 公開されているページは /login と /parent だけ (それ以外の画面は要ログイン)
     const publicPages = routes.filter(
       (r) => !isApiPath(r) && evaluateRoute(r) === "public",
     );
-    assert.deepEqual(publicPages.sort(), ["/login"]);
+    assert.deepEqual(publicPages.sort(), ["/login", "/parent"]);
   });
 });

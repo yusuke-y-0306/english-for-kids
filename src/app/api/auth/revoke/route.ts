@@ -1,14 +1,13 @@
 import { headers } from "next/headers";
-import { clientKey, jsonError, jsonOk, readJson } from "@/lib/auth/http";
+import { jsonError, jsonOk, readJson } from "@/lib/auth/http";
+import { guardianAccess } from "@/lib/auth/guard";
 import {
   findUser,
   revokeAllSessions,
   revokeDeviceSessions,
-  verifyFamilyPassphrase,
 } from "@/lib/auth/pool";
 import { clearSessionCookie, getCurrentUser } from "@/lib/auth/session";
 import { bindingOf } from "@/lib/auth/ua";
-import { clearFailures, isLocked, lockMessage, recordFailure } from "@/lib/auth/throttle";
 
 export const dynamic = "force-dynamic";
 
@@ -17,10 +16,10 @@ export const dynamic = "force-dynamic";
  *
  * 2 通りの呼び方がある:
  *
- *  1. **本人のセッションで呼ぶ** (合言葉なし)
- *     → 自分のセッションを切る。`scope: "all"` は全端末、`"device"` はこの端末だけ。
- *  2. **おうちの 合言葉で呼ぶ** (端末を失くした子を親が切る)
+ *  1. **親セッションで呼ぶ** (issue #165)
  *     → `userId` を指定して、その子の全端末 / 特定端末を切る。
+ *  2. **本人のセッションで呼ぶ**
+ *     → 自分のセッションを切る。`scope: "all"` は全端末、`"device"` はこの端末だけ。
  *
  * `efk_device` (この端末が覚えている こども) は **消さない**。セッションだけ切って、
  * 次にログインするときの候補は残す方が子どもに優しい。
@@ -28,45 +27,41 @@ export const dynamic = "force-dynamic";
 
 type RevokeBody = {
   scope?: "all" | "device";
-  /** 合言葉で呼ぶときに切る対象 */
+  /** 親セッションで呼ぶときに切る対象 */
   userId?: string;
   /** `scope: "device"` のときの端末 (UA ハッシュ) */
   ua?: string;
-  guardianPassphrase?: string;
 };
 
 export async function POST(request: Request) {
   const body = await readJson<RevokeBody>(request);
   const scope = body?.scope === "device" ? "device" : "all";
-  const passphrase = body?.guardianPassphrase ?? "";
 
-  /* ---------- 1. おうちの ひと (合言葉で対象を指定) ---------- */
+  /* ---------- 1. おうちの ひと (親セッションで対象を指定) ---------- */
 
-  if (passphrase !== "") {
-    const ip = await clientKey();
-    const lockKey = `revoke:${ip}`;
-    if (isLocked(lockKey)) return jsonError(lockMessage(), 429);
+  const parentAccess = await guardianAccess();
+  const requestedUserId = (body?.userId ?? "").trim();
+  if (requestedUserId !== "" && !parentAccess) {
+    /* 他人のセッションを切るのは おうちの ひと だけ */
+    return jsonError("おうちの ひとの ログインが ひつようです", 403);
+  }
 
-    if (!(await verifyFamilyPassphrase(passphrase))) {
-      recordFailure(lockKey);
-      return jsonError("合言葉（保護者パスフレーズ）が ちがいます", 403);
+  if (parentAccess) {
+    const userId = requestedUserId;
+    if (userId !== "") {
+      if (!(await findUser(userId))) return jsonError("ユーザーが見つかりません", 404);
+
+      if (scope === "device") {
+        const ua = (body?.ua ?? "").trim();
+        if (ua === "") return jsonError("ua が 必要です");
+        const deviceVersion = await revokeDeviceSessions(userId, ua);
+        if (deviceVersion === undefined) return jsonError("その端末は 見つかりません", 404);
+        return jsonOk({ scope, userId, deviceVersion });
+      }
+
+      const tokenVersion = await revokeAllSessions(userId);
+      return jsonOk({ scope: "all", userId, tokenVersion });
     }
-    clearFailures(lockKey);
-
-    const userId = (body?.userId ?? "").trim();
-    if (userId === "") return jsonError("userId が 必要です");
-    if (!(await findUser(userId))) return jsonError("ユーザーが見つかりません", 404);
-
-    if (scope === "device") {
-      const ua = (body?.ua ?? "").trim();
-      if (ua === "") return jsonError("ua が 必要です");
-      const deviceVersion = await revokeDeviceSessions(userId, ua);
-      if (deviceVersion === undefined) return jsonError("その端末は 見つかりません", 404);
-      return jsonOk({ scope, userId, deviceVersion });
-    }
-
-    const tokenVersion = await revokeAllSessions(userId);
-    return jsonOk({ scope: "all", userId, tokenVersion });
   }
 
   /* ---------- 2. 本人のセッション ---------- */

@@ -4,7 +4,6 @@ import { findAvatar } from "./avatars";
 import { masterKey, usersFile } from "./config";
 import {
   decryptSecret,
-  encryptSecret,
   randomId,
   safeEqual,
   type EncryptedSecret,
@@ -17,8 +16,12 @@ import type { DeviceBinding } from "./ua";
  * ユーザープール — DB を使わず、テキストファイル (JSON) で管理する。
  *
  * - 保存先: data/users.json (リポジトリには含めない / .gitignore 済み)
- * - 「おうち 共通の合言葉」(保護者パスフレーズ) を 1 つだけ持つ。新規追加も
- *   端末追加も同じ合言葉で通す (守るべき秘密を増やさない)。AES-256-GCM で暗号化。
+ * - **親アカウント** (`parents`) が「おうちの ひと」の正体 (issue #165)。
+ *   メールアドレス + 管理フレーズで登録し、管理フレーズは HMAC だけを保存する
+ *   (平文も暗号文も残さない。重複チェックと照合の両方に同じ HMAC を使う)。
+ * - こどもは今まで通り、端末の生体認証 (WebAuthn) だけでログインする。
+ * - `familySecret` は #165 以前の「おうち 共通の合言葉」。**移行のためだけに読む**
+ *   (最初の親登録が済んだら消す)。
  * - 書き込みは tmp ファイル + rename のアトミック更新。プロセス内は直列化する
  */
 
@@ -77,9 +80,39 @@ export type StoredDevice = {
 export type UserPool = {
   version: 1;
   updatedAt: string;
-  /** おうち 共通の合言葉 (暗号化)。これ 1 つで 新規追加 も 端末追加 も通す */
+  /** 親アカウント (issue #165)。無い世代のファイルも読めるように optional */
+  parents?: PoolParent[];
+  /**
+   * 旧「おうち 共通の合言葉」(暗号化)。#165 で親アカウントに一本化したため
+   * **移行のときだけ** 参照する。最初の親登録が済んだら消す。
+   */
   familySecret?: EncryptedSecret;
   users: PoolUser[];
+};
+
+/**
+ * 親アカウント (issue #165)。
+ *
+ * 管理フレーズそのものは保存しない。`masterKey` を鍵にした HMAC だけを持つ。
+ * 同じフレーズを別の親が使えないことを、この HMAC の一致で判定する
+ * (平文を持たずに「重複している」と言える)。
+ */
+export type PoolParent = {
+  id: string;
+  /** 正規化済みのメールアドレス (小文字・前後空白なし) */
+  email: string;
+  /** HMAC-SHA256(masterKey, "phrase:v1:" + 正規化フレーズ) の hex */
+  phraseHash: string;
+  /** HMAC-SHA256(masterKey, "recovery:v1:" + 正規化コード) の hex (使い捨て) */
+  recoveryHash?: string;
+  createdAt: string;
+  updatedAt: string;
+  lastUsedAt?: string;
+  /**
+   * 親セッションの世代。上げると、それ以前に発行した親 cookie が無効になる
+   * (管理フレーズの再設定時に全端末からログアウトさせる)。
+   */
+  sessionVersion?: number;
 };
 
 const EMPTY_POOL: UserPool = { version: 1, updatedAt: "", users: [] };
@@ -96,6 +129,7 @@ export async function readPool(): Promise<UserPool> {
     return {
       version: 1,
       updatedAt: typeof parsed.updatedAt === "string" ? parsed.updatedAt : "",
+      parents: Array.isArray(parsed.parents) ? parsed.parents : [],
       familySecret: parsed.familySecret,
       users: parsed.users
         .filter(
@@ -280,20 +314,18 @@ export type CreateUserInput = {
   displayName: string;
   avatar?: string;
   color?: string;
-  guardianPassphrase?: string;
-  /** 事前に暗号化済みの秘密 (cookie 経由で持ち回るため平文を保持しない) */
-  preparedSecret?: EncryptedSecret;
 };
 
-/** ユーザーを新規作成する (秘密は暗号化して保存) */
+/**
+ * ユーザー (こども) を新規作成する。
+ *
+ * #165 で「おうち 共通の合言葉」は廃止したので、こどもは秘密を持たない。
+ * 認可は親アカウント (親セッション) が担う。
+ */
 export async function createUser(input: CreateUserInput): Promise<PoolUser> {
   const displayName = input.displayName.trim();
   if (displayName === "") throw new Error("なまえを入力してください");
   if (displayName.length > 24) throw new Error("なまえは24文字までにしてください");
-  const passphrase = input.guardianPassphrase?.trim();
-  if (!input.preparedSecret && (!passphrase || passphrase.length < 8)) {
-    throw new Error("保護者パスフレーズは8文字以上にしてください");
-  }
 
   return withPool((pool) => {
     if (pool.users.some((u) => u.displayName === displayName)) {
@@ -309,17 +341,11 @@ export async function createUser(input: CreateUserInput): Promise<PoolUser> {
       displayName,
       avatar: avatar.emoji,
       color: input.color ?? avatar.color,
-      secret:
-        input.preparedSecret ??
-        encryptSecret(JSON.stringify({ guardianPassphrase: passphrase }), masterKey()),
       credentials: [],
       createdAt: now,
       updatedAt: now,
     };
     pool.users.push(user);
-    /* 最初の 1 人を作った時点で、その合言葉が「おうち 共通」になる。
-       旧形式 (ユーザーごとの秘密しか無い) プールでも、ここで引き継がれる。 */
-    if (!pool.familySecret && user.secret) pool.familySecret = user.secret;
     return user;
   });
 }
@@ -344,13 +370,14 @@ function matchesSecret(secret: EncryptedSecret, normalizedInput: string): boolea
 }
 
 /**
- * おうち 共通の合言葉 (保護者パスフレーズ) を照合する。
+ * 旧「おうち 共通の合言葉」を照合する — **移行専用** (issue #165)。
  *
- * 新規追加 (2 人目以降) も、既存の こどもへの端末追加も、この 1 つだけ。
- * 旧形式のプール (familySecret 無し) では、いずれかの こどもの 秘密を
- * 合言葉とみなす — 既存インストールが そのまま動き続けるように。
+ * 既存インストールには親アカウントが無い。いきなり合言葉を捨てると
+ * 誰も こどもを追加できなくなるため、最初の親登録のときだけ
+ * 「いまの合言葉」を移行の証明として受け付ける。登録が済んだら
+ * `retireLegacySecrets()` で消す。
  */
-export async function verifyFamilyPassphrase(input: string): Promise<boolean> {
+export async function verifyLegacyHouseholdPassphrase(input: string): Promise<boolean> {
   const pool = await readPool();
   const normalized = normalizePassphrase(input);
   if (normalized === "") return false;
@@ -358,17 +385,21 @@ export async function verifyFamilyPassphrase(input: string): Promise<boolean> {
   return pool.users.some((u) => (u.secret ? matchesSecret(u.secret, normalized) : false));
 }
 
-/** おうち 共通の合言葉を 決め直す (初回セットアップ / 忘れたときの復旧) */
-export async function setFamilyPassphrase(nextPassphrase: string): Promise<void> {
-  const normalized = normalizePassphrase(nextPassphrase);
-  if (normalized.length < 8) {
-    throw new Error("合言葉は 8 もじ いじょうに してください");
-  }
+/** 旧「おうち 共通の合言葉」が残っているか (移行が必要か) */
+export async function hasLegacySecret(): Promise<boolean> {
+  const pool = await readPool();
+  return !!pool.familySecret || pool.users.some((u) => !!u.secret);
+}
+
+/**
+ * 旧「おうち 共通の合言葉」を retire する (issue #165)。
+ * 親アカウントへの移行が済んだら呼ぶ。以降は親セッションだけを認可の根拠にする。
+ */
+export async function retireLegacySecrets(): Promise<void> {
   await withPool((pool) => {
-    pool.familySecret = encryptSecret(
-      JSON.stringify({ guardianPassphrase: normalized }),
-      masterKey(),
-    );
+    delete pool.familySecret;
+    /* 旧形式の こどもごとの秘密も消す (認可にはもう使わない) */
+    for (const user of pool.users) delete user.secret;
   });
 }
 

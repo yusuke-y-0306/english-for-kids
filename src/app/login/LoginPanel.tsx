@@ -15,7 +15,6 @@ import type {
   RegistrationResponseJSON,
 } from "@simplewebauthn/server";
 import { AVATARS } from "@/lib/auth/avatars";
-import { normalizePassphrase } from "@/lib/auth/passphrase";
 import type { PickerUser } from "@/lib/auth/pool";
 
 type Props = {
@@ -25,6 +24,10 @@ type Props = {
   firstTimeDevice?: boolean;
   /** セッションの端末指紋が変わって /login に戻された (?reason=ua_changed) — issue #53 */
   deviceChanged?: boolean;
+  /** いま ログイン中の親 (issue #165)。いなければ null */
+  parentEmail?: string | null;
+  /** 親アカウントが 1 つでも あるか。false なら まず 親登録へ */
+  hasParent?: boolean;
   /** いま この端末で ログイン中のユーザー (いなければ null) */
   currentUser?: {
     id: string;
@@ -131,6 +134,8 @@ export default function LoginPanel({
   needsSetup,
   firstTimeDevice = false,
   deviceChanged = false,
+  parentEmail = null,
+  hasParent = true,
   currentUser = null,
 }: Props) {
   const router = useRouter();
@@ -146,11 +151,11 @@ export default function LoginPanel({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
-  const [parentOpen, setParentOpen] = useState(needsSetup);
-  const [mode, setMode] = useState<SetupMode>(needsSetup ? "first" : "device");
+  const [parentOpen, setParentOpen] = useState(needsSetup || users.length === 0);
+  /* こどもが 0 人なら「はじめての こども」、いれば「この端末を とうろく」から始める */
+  const [mode, setMode] = useState<SetupMode>(users.length === 0 ? "first" : "device");
   const [displayName, setDisplayName] = useState("");
   const [avatar, setAvatar] = useState(AVATARS[0].emoji);
-  const [passphrase, setPassphrase] = useState("");
   const [targetUserId, setTargetUserId] = useState(users[0]?.id ?? "");
   const [logoutBusy, setLogoutBusy] = useState(false);
   /* はじめての 端末では、合言葉を 確かめてから こどもの なまえを 出す */
@@ -159,10 +164,6 @@ export default function LoginPanel({
   const children = firstTimeDevice ? (unlockedChildren ?? []) : users;
 
   const selectedUserId = targetUserId || users[0]?.id || "";
-  const passphraseLabel =
-    mode === "first"
-      ? "おうちの 合言葉を きめる（8もじ いじょう）"
-      : "おうちの 合言葉（保護者パスフレーズ）";
 
   function goHome() {
     router.replace("/");
@@ -179,14 +180,14 @@ export default function LoginPanel({
     }
   }
 
-  /** 合言葉を 確かめて、この端末で つかえる こどもの 一覧を 出す */
+  /** 親セッションで、この端末で つかえる こどもの 一覧を 出す (issue #165) */
   async function unlockChildren() {
     setError(null);
     setBusy(true);
     try {
       const { users: list } = await postJson<{ users: PickerUser[] }>(
         "/api/auth/setup/children",
-        { guardianPassphrase: normalizePassphrase(passphrase) },
+        {},
       );
       setUnlockedChildren(list);
       if (list[0]) setTargetUserId(list[0].id);
@@ -252,6 +253,10 @@ export default function LoginPanel({
   async function register() {
     setError(null);
     setNotice(null);
+    if (!parentEmail) {
+      setError("おうちの ひとの ログインが ひつようです");
+      return;
+    }
     setBusy(true);
     try {
       if (!browserSupportsWebAuthn()) {
@@ -267,10 +272,7 @@ export default function LoginPanel({
         );
       }
 
-      const payload: Record<string, unknown> = {
-        mode,
-        guardianPassphrase: normalizePassphrase(passphrase),
-      };
+      const payload: Record<string, unknown> = { mode };
       if (mode === "device") payload.userId = selectedUserId;
       if (mode === "first" || mode === "new") {
         payload.displayName = displayName;
@@ -471,12 +473,27 @@ export default function LoginPanel({
           <p className="mt-2 text-center text-xs leading-relaxed font-bold text-[#8f7a5e]">
             子どもは ID・パスワードを うちません。
             <br className="hidden sm:block" />
-            おうちの 合言葉（保護者パスフレーズ）は 1 つだけ。
+            こどもを ふやす・端末を ふやす ときは、
             <br className="hidden sm:block" />
-            こどもを ふやす ときも、端末を ふやす ときも 同じ 合言葉です。
+            おうちの ひと（メール + 管理フレーズ）で ログインしてね。
           </p>
 
-          {!needsSetup && (
+          {parentEmail ? (
+            <p className="mt-4 text-center text-[0.7rem] font-extrabold text-[#8f7a5e]">
+              {parentEmail} で ログインちゅう
+            </p>
+          ) : (
+            <div className="mt-4 text-center">
+              <a
+                href={hasParent ? "/parent" : "/parent?mode=register"}
+                className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#f4801f] px-5 py-2.5 text-sm font-extrabold text-white shadow-[0_4px_0_#c25f0d] transition hover:-translate-y-0.5"
+              >
+                {hasParent ? "おうちの ひと ログイン" : "はじめての おうちの ひと とうろく"}
+              </a>
+            </div>
+          )}
+
+          {parentEmail && users.length > 0 && (
             <div className="mt-5 flex flex-wrap justify-center gap-2">
               <ModeButton
                 active={mode === "device"}
@@ -491,7 +508,11 @@ export default function LoginPanel({
             </div>
           )}
 
-          <div className={`mt-5 grid gap-4 ${busyClass}`}>
+          <div
+            className={`mt-5 grid gap-4 ${busyClass} ${
+              parentEmail ? "" : "pointer-events-none opacity-60"
+            }`}
+          >
             {(mode === "first" || mode === "new") && (
               <>
                 <label className="block">
@@ -551,30 +572,9 @@ export default function LoginPanel({
               <p className="rounded-2xl border-2 border-dashed border-[#e0b21c] bg-[#fff8e1] px-4 py-3 text-center text-xs leading-relaxed font-extrabold text-[#a85f08]">
                 はじめての たんまつ なので、まだ なまえを 出していません。
                 <br />
-                おうちの 合言葉を いれて「つぎへ」を おしてね。
+                「つぎへ」を おすと、とうろく できる こどもが 出ます。
               </p>
             )}
-
-            <label className="block">
-              <span className="text-xs font-extrabold text-[#5b4a3c]">
-                {passphraseLabel}
-              </span>
-              <span className="mt-1 block text-[0.7rem] leading-relaxed font-bold text-[#8f7a5e]">
-                {mode === "first"
-                  ? "これが おうち 共通の 合言葉に なります。わすれないように メモしてね。"
-                  : "おうちの ひとが さいしょに きめた 合言葉です。"}
-              </span>
-              <input
-                type="password"
-                value={passphrase}
-                onChange={(e) => setPassphrase(e.target.value)}
-                autoComplete="new-password"
-                autoCapitalize="none"
-                autoCorrect="off"
-                spellCheck={false}
-                className="mt-1 w-full rounded-xl border-2 border-[#e6d9c8] bg-white px-3 py-2.5 text-base font-bold text-ink outline-none focus:border-[#f4801f]"
-              />
-            </label>
 
             {mode === "device" && children.length === 0 ? (
               <button
@@ -589,11 +589,17 @@ export default function LoginPanel({
               <button
                 type="button"
                 onClick={register}
-                disabled={busy}
+                disabled={busy || !parentEmail}
                 className="mt-1 inline-flex min-h-12 items-center justify-center rounded-full bg-[#f4801f] px-6 py-3 text-base font-extrabold text-white shadow-[0_5px_0_#c25f0d] transition hover:-translate-y-0.5 hover:shadow-[0_7px_0_#c25f0d] active:translate-y-1 active:shadow-[0_2px_0_#c25f0d] disabled:opacity-60"
               >
                 {busy ? "とうろく ちゅう…" : "ゆび/かお を とうろく する"}
               </button>
+            )}
+
+            {!parentEmail && (
+              <p className="rounded-2xl border-2 border-dashed border-[#e0b21c] bg-[#fff8e1] px-4 py-3 text-center text-xs leading-relaxed font-extrabold text-[#a85f08]">
+                とうろく するには、おうちの ひとの ログインが ひつようです。
+              </p>
             )}
           </div>
         </section>

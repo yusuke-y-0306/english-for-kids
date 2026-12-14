@@ -11,7 +11,7 @@
     "asr:engine": "node scripts/asr-engine.mjs",
     "lint": "eslint",
     "auth:keygen": "node scripts/auth-keygen.mjs",
-    "auth:passphrase": "node scripts/auth-passphrase.mjs",
+    "auth:parent": "node scripts/auth-parent.mjs",
     "auth:users": "node scripts/auth-users.mjs",
     "models:fetch": "node scripts/models.mjs fetch",
     "models:manifest": "node scripts/models.mjs manifest --init",
