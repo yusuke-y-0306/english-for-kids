@@ -22,9 +22,25 @@ try {
   console.log(`ユーザープール: ${file}`);
   console.log(`最終更新: ${pool.updatedAt ?? "-"}`);
   console.log(`ユーザー数: ${users.length}`);
-  console.log(
-    `おうちの 合言葉: ${pool.familySecret ? "設定済み" : "未設定 (旧形式: いずれかの こどもの 秘密が 兼ねる)"}\n`,
-  );
+  const parents = Array.isArray(pool.parents) ? pool.parents : [];
+  console.log(`親アカウント数: ${parents.length}`);
+  for (const parent of parents) {
+    console.log(
+      [
+        `  - ${parent.email}`,
+        `id=${parent.id}`,
+        `リカバリー=${parent.recoveryHash ? "あり" : "なし"}`,
+        `最終ログイン=${parent.lastUsedAt ?? "-"}`,
+      ].join("  "),
+    );
+  }
+  if (pool.familySecret || users.some((user) => user.secret)) {
+    console.log(
+      "旧「おうち 共通の 合言葉」が 残っています (最初の 親登録で 移行できます)\n",
+    );
+  } else {
+    console.log("");
+  }
   for (const user of users) {
     const credentials = Array.isArray(user.credentials) ? user.credentials : [];
     console.log(

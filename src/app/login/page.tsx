@@ -1,5 +1,7 @@
 import { listUsersForPicker, readPool } from "@/lib/auth/pool";
 import { deviceAccess } from "@/lib/auth/guard";
+import { getCurrentParent } from "@/lib/auth/parent-session";
+import { listParents } from "@/lib/auth/parents";
 import { getCurrentUser } from "@/lib/auth/session";
 import LoginPanel from "./LoginPanel";
 
@@ -29,11 +31,15 @@ export default async function LoginPage({
      URL を知っているだけの 新しい端末に 家族の なまえを 見せない。
      絞り込みは呼び出し側ではなく `deviceAccess()` の許可証が持っている
      (listUsersForPicker は許可証の範囲外を返さない)。 */
-  const [users, pool] = await Promise.all([
+  const [users, pool, parents, parent] = await Promise.all([
     listUsersForPicker(await deviceAccess()),
     readPool(),
+    listParents(),
+    getCurrentParent(),
   ]);
   const firstTimeDevice = pool.users.length > 0 && users.length === 0;
+  /* 親アカウントが 1 つも無い = まだ この おうちの 初期設定が 終わっていない (issue #165) */
+  const needsParentSetup = parents.length === 0;
 
   return (
     <main className="relative app-shell app-shell--narrow flex flex-1 flex-col py-8 ipad:justify-center ipad:py-12">
@@ -42,7 +48,13 @@ export default async function LoginPage({
           こども英語<span className="text-forest">ひろば</span>
         </h1>
         <p className="mt-3 text-sm leading-relaxed font-bold text-[#5b4a3c]">
-          {firstTimeDevice ? (
+          {needsParentSetup ? (
+            <>
+              はじめに、おうちの ひとが
+              <br />
+              とうろくしてね。
+            </>
+          ) : firstTimeDevice ? (
             <>
               この たんまつは はじめて ですね。
               <br />
@@ -60,9 +72,11 @@ export default async function LoginPage({
 
       <LoginPanel
         users={users}
-        needsSetup={pool.users.length === 0}
+        needsSetup={needsParentSetup}
         firstTimeDevice={firstTimeDevice}
         deviceChanged={reason === "ua_changed"}
+        hasParent={parents.length > 0}
+        parentEmail={parent?.email ?? null}
         currentUser={
           current
             ? {

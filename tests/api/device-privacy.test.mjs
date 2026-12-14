@@ -7,7 +7,6 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import test, { after, before, describe } from "node:test";
 
-import { encryptSecret } from "../../src/lib/auth/crypto.ts";
 
 /**
  * 「新しい端末で URL を開いただけで 家族の なまえが 見える」のを防ぐ — の仕様。
@@ -21,18 +20,34 @@ import { encryptSecret } from "../../src/lib/auth/crypto.ts";
 
 const SESSION_SECRET = randomBytes(32).toString("hex");
 const MASTER_KEY = randomBytes(32).toString("base64");
-const FAMILY = "legacy-passphrase";
+/* #165 で「合言葉」は廃止。親アカウント (メール + 管理フレーズ) になった */
+const PARENT_EMAIL = "parent@example.com";
+const PARENT_PHRASE = "kite-river-42-harbor";
 const USER_ID = "u_legacy000000000000";
 const CHILD_NAME = "ゆうすけ";
 
 let baseUrl;
 let server;
 let dataDir;
+let parentCookie;
 
 function sign(payload) {
   const body = Buffer.from(JSON.stringify(payload), "utf8").toString("base64url");
   const sig = createHmac("sha256", SESSION_SECRET).update(body).digest("base64url");
   return `${body}.${sig}`;
+}
+
+
+/** 管理フレーズの HMAC (サーバーと同じ式)。テストのために TS を読み込まずに済ませる */
+function phraseHashOf(phrase, masterKeyBuffer) {
+  const normalized = phrase
+    .normalize("NFKC")
+    .replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, "")
+    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .trim();
+  return createHmac("sha256", masterKeyBuffer)
+    .update(`phrase:v1:${normalized}`)
+    .digest("hex");
 }
 
 function deviceCookie(uids) {
@@ -67,10 +82,17 @@ before(async () => {
     JSON.stringify({
       version: 1,
       updatedAt: now,
-      familySecret: encryptSecret(
-        JSON.stringify({ guardianPassphrase: FAMILY }),
-        Buffer.from(MASTER_KEY, "base64"),
-      ),
+      parents: [
+        {
+          id: "p_test0000000000000",
+          email: "parent@example.com",
+          /* 管理フレーズは HMAC だけを持つ (issue #165) */
+          phraseHash: phraseHashOf(PARENT_PHRASE, Buffer.from(MASTER_KEY, "base64")),
+          createdAt: now,
+          updatedAt: now,
+          sessionVersion: 0,
+        },
+      ],
       users: [
         {
           id: USER_ID,
@@ -119,6 +141,13 @@ before(async () => {
     if (Date.now() > deadline) throw new Error(`サーバが起動しませんでした:\n${log}`);
     await new Promise((resolve) => setTimeout(resolve, 300));
   }
+
+  const login = await post("/api/auth/parents/login", {
+    email: PARENT_EMAIL,
+    phrase: PARENT_PHRASE,
+  });
+  assert.equal(login.status, 200, "親ログインに失敗しました");
+  parentCookie = (login.headers.get("set-cookie") ?? "").split(";")[0];
 });
 
 after(async () => {
@@ -133,11 +162,11 @@ describe("はじめての端末", () => {
     assert.match(html, /はじめての たんまつ/);
   });
 
-  test("なまえの 一覧は 合言葉を 確かめた あとだけ", async () => {
-    const wrong = await post("/api/auth/setup/children", { guardianPassphrase: "nope" });
+  test("なまえの 一覧は 親セッションがある時だけ返る", async () => {
+    const wrong = await post("/api/auth/setup/children", {});
     assert.equal(wrong.status, 403);
 
-    const ok = await post("/api/auth/setup/children", { guardianPassphrase: FAMILY });
+    const ok = await post("/api/auth/setup/children", {}, parentCookie);
     assert.equal(ok.status, 200);
     const body = await ok.json();
     assert.equal(body.users.length, 1);

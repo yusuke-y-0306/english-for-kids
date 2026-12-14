@@ -5,6 +5,7 @@ import {
 import { toBase64Url } from "@/lib/auth/crypto";
 import { rememberDeviceUser } from "@/lib/auth/device";
 import { jsonError, jsonOk, readJson } from "@/lib/auth/http";
+import { guardianAccess } from "@/lib/auth/guard";
 import { addCredential, createUser, findUser, readPool } from "@/lib/auth/pool";
 import { relyingParty } from "@/lib/auth/rp";
 import {
@@ -24,6 +25,11 @@ export async function POST(request: Request) {
   const pending = await readChallengeCookie();
   if (!pending) {
     return jsonError("登録の有効期限が切れました。もういちど おねがいします", 400);
+  }
+
+  /* 端末の登録は「おうちの ひと」の操作 (issue #165) */
+  if (!(await guardianAccess())) {
+    return jsonError("おうちの ひとの ログインが ひつようです", 403);
   }
 
   const { rpID, origin } = await relyingParty();
@@ -61,7 +67,7 @@ export async function POST(request: Request) {
       if (pending.mode === "first" && pool.users.length > 0) {
         return jsonError("すでに ユーザーが とうろく されています", 409);
       }
-      if (!pending.pendingDisplayName || !pending.pendingSecret) {
+      if (!pending.pendingDisplayName) {
         return jsonError("登録情報が ふそく しています", 400);
       }
       await createUser({
@@ -69,7 +75,6 @@ export async function POST(request: Request) {
         displayName: pending.pendingDisplayName,
         avatar: pending.pendingAvatar,
         color: pending.pendingColor,
-        preparedSecret: pending.pendingSecret,
       });
       await addCredential(pending.userId, stored);
     } else {

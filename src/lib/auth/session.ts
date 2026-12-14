@@ -8,7 +8,7 @@ import {
   sessionSecret,
   sessionUaStrict,
 } from "./config";
-import { signToken, verifyToken, type EncryptedSecret } from "./crypto";
+import { signToken, verifyToken } from "./crypto";
 import { findUser, recordLoginDevice, type PoolUser } from "./pool";
 import { checkSessionFreshness } from "./session-check";
 import { issueSessionToken, type SessionPayload } from "./token";
@@ -107,8 +107,6 @@ export type ChallengePayload = {
   pendingDisplayName?: string;
   pendingAvatar?: string;
   pendingColor?: string;
-  /** 新規作成時に保存する「秘密」(マスター鍵で暗号化済み) */
-  pendingSecret?: EncryptedSecret;
   exp: number;
 };
 
