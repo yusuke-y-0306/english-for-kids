@@ -16,8 +16,11 @@ import type { PoolParent } from "./pool";
  */
 export const PARENT_COOKIE = "efk_parent";
 
-/** 7 日。管理フレーズを毎回打たせないが、子ども用 (30 日) よりは短くする */
-const PARENT_SESSION_MAX_AGE_SEC = 60 * 60 * 24 * 7;
+/**
+ * 30 日。子ども用と同じ長さにして、親が毎回 管理フレーズを打たなくて済むようにする
+ * (レビュー指摘: #166。「強度が気になるなら親も FIDO2」は別 issue で検討)。
+ */
+const PARENT_SESSION_MAX_AGE_SEC = 60 * 60 * 24 * 30;
 
 export type ParentSessionPayload = {
   /** 親アカウント ID */
