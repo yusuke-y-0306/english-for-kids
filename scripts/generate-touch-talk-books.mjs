@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * タッチ＆トーク絵本のページ音声を生成する — issue #155
+ * タッチ＆トーク絵本の音声を生成する — issue #155 / #158
  *
- * `content/touch-talk/*.ts` の各ページ `englishText` を 1 本の mp3 にし、
- * データに書かれた `audioUrl` (`/audio/books/<id>/<pageId>.mp3`) の場所へ置く。
- * 出力先をデータ側の URL から決めるので、画面が鳴らすファイルと必ず一致する。
+ * 2 種類の音声を作る:
+ *  - ページのナレーション: `englishText` を 1 本の mp3 にし、データの `audioUrl` へ置く
+ *  - モノの英単語: `objects[].word` を 1 語ずつ mp3 にし、`/audio/books/<id>/words/<objectId>.mp3` へ置く
  *
  * TTS は直線絵本・分岐絵本と同じ実装 (`scripts/chant-tts.py` = edge-tts) を使う。
  * 読み上げた文は `content/touch-talk/_audio.json` に残すので、本文を直して
@@ -13,7 +13,7 @@
  * 準備: `pip install edge-tts` (+ 環境によって `PYTHONPATH`)
  *
  * 使い方:
- *   npm run books:generate:touch-talk              # 足りないページだけ
+ *   npm run books:generate:touch-talk              # 足りないものだけ
  *   npm run books:generate:touch-talk -- --force   # 全部作り直す
  *   npm run books:generate:touch-talk -- --dry-run # 何を作るかだけ表示
  *
@@ -29,6 +29,7 @@ import {
   MAX_TOUCH_TALK_PAGE_AUDIO_BYTES,
   MAX_TOTAL_BOOK_AUDIO_BYTES,
 } from "../src/lib/audio/book-assets.ts";
+import { touchTalkWordAudioPath } from "../src/lib/books/touch-talk.ts";
 import { touchTalkBooks } from "../src/lib/books/touch-talk-books.ts";
 
 /** 読み上げた文の記録。`_` 始まりなので本文としては読み込まれない */
@@ -38,6 +39,8 @@ const DEFAULT_VOICE = "en-US-JennyNeural";
 const DEFAULT_PITCH = "+15Hz";
 /** 読み聞かせ用の速さ */
 const RATE = "-25%";
+/** モノの英単語の速さ（単語音声と同じ） */
+const WORD_RATE = "-10%";
 
 function parseArgs(argv) {
   const options = { force: false, dryRun: false, voice: DEFAULT_VOICE, pitch: DEFAULT_PITCH };
@@ -58,7 +61,7 @@ async function readManifest() {
   } catch {
     /* 無ければ作り直す */
   }
-  return { voice: DEFAULT_VOICE, rate: RATE, pitch: DEFAULT_PITCH, books: {} };
+  return { voice: DEFAULT_VOICE, rate: RATE, pitch: DEFAULT_PITCH, wordRate: WORD_RATE, books: {} };
 }
 
 function exists(file) {
@@ -66,14 +69,6 @@ function exists(file) {
     (info) => info.size > 0,
     () => false,
   );
-}
-
-/** 本文が同じで実ファイルもあるページは作り直さない */
-async function reusable(manifest, id, pageId, text) {
-  const entry = manifest.books?.[id]?.pages?.[pageId];
-  if (!entry || entry.text !== text) return null;
-  if (!(await exists(path.join("public", entry.src)))) return null;
-  return { src: entry.src, durationMs: entry.durationMs, text };
 }
 
 function runPython({ python, jobsFile, outFile }) {
@@ -96,9 +91,15 @@ async function main() {
   const python = process.env.EDGE_TTS_PYTHON ?? "python3";
   const manifest = await readManifest();
 
-  /** @type {{ book: string, pageId: string, text: string, out: string, src: string }[]} */
+  /** @type {{ book: string, kind: "page"|"word", key: string, text: string, out: string, src: string, rate: string }[]} */
   const jobs = [];
-  const next = { voice: options.voice, rate: RATE, pitch: options.pitch, books: {} };
+  const next = {
+    voice: options.voice,
+    rate: RATE,
+    pitch: options.pitch,
+    wordRate: WORD_RATE,
+    books: {},
+  };
 
   for (const book of touchTalkBooks) {
     const pages = {};
@@ -106,32 +107,62 @@ async function main() {
       const text = String(page.englishText ?? "").trim();
       if (text === "") throw new Error(`${book.id} ${page.id}: englishText が空です`);
       const src = page.audioUrl;
-      const kept = options.force ? null : await reusable(manifest, book.id, page.id, text);
-      if (kept) {
-        pages[page.id] = kept;
+      const cached = manifest.books?.[book.id]?.pages?.[page.id];
+      const canReuse =
+        !options.force &&
+        cached &&
+        cached.text === text &&
+        cached.src === src &&
+        (await exists(path.join("public", cached.src)));
+      if (canReuse) {
+        pages[page.id] = cached;
         continue;
       }
-      jobs.push({ book: book.id, pageId: page.id, text, src, out: `public${src}` });
+      jobs.push({ book: book.id, kind: "page", key: page.id, text, src, out: `public${src}`, rate: RATE });
       pages[page.id] = null;
     }
-    next.books[book.id] = { pages };
+
+    const words = {};
+    const seen = new Set();
+    for (const page of book.pages) {
+      for (const object of page.objects) {
+        if (seen.has(object.id)) continue;
+        seen.add(object.id);
+        const text = String(object.word ?? "").trim();
+        if (text === "") throw new Error(`${book.id} ${object.id}: word が空です`);
+        const src = touchTalkWordAudioPath(book.id, object.id);
+        const cached = manifest.books?.[book.id]?.words?.[object.id];
+        const canReuse =
+          !options.force &&
+          cached &&
+          cached.text === text &&
+          cached.src === src &&
+          (await exists(path.join("public", cached.src)));
+        if (canReuse) {
+          words[object.id] = cached;
+          continue;
+        }
+        jobs.push({ book: book.id, kind: "word", key: object.id, text, src, out: `public${src}`, rate: WORD_RATE });
+        words[object.id] = null;
+      }
+    }
+
+    next.books[book.id] = { pages, words };
   }
 
   if (options.dryRun) {
-    const total = touchTalkBooks.reduce((n, book) => n + book.pages.length, 0);
-    console.log(`生成するページ: ${jobs.length} / 全 ${total}`);
-    for (const job of jobs) console.log(`  ${job.book} ${job.pageId}: ${job.text}`);
+    console.log(`生成する音声: ${jobs.length}`);
+    for (const job of jobs) console.log(`  [${job.kind}] ${job.book} ${job.key}: ${job.text}`);
     return;
   }
 
-  let generatedBytes = 0;
   if (jobs.length > 0) {
     const jobsFile = path.join(tmpdir(), `efk-tt-jobs-${process.pid}.json`);
     const outFile = path.join(tmpdir(), `efk-tt-out-${process.pid}.json`);
     const payload = jobs.map((job) => ({
       text: job.text,
       voice: options.voice,
-      rate: RATE,
+      rate: job.rate,
       pitch: options.pitch,
       out: job.out,
     }));
@@ -143,19 +174,16 @@ async function main() {
     }
     for (const [i, job] of jobs.entries()) {
       const result = results[i];
-      if (!result.ok) throw new Error(`${job.book} ${job.pageId}: ${result.error}`);
+      if (!result.ok) throw new Error(`${job.book} ${job.key}: ${result.error}`);
       const info = await stat(path.join("public", job.src));
       if (info.size > MAX_TOUCH_TALK_PAGE_AUDIO_BYTES) {
         throw new Error(
-          `${job.book} ${job.pageId}: 音声が大きすぎます (${info.size} bytes / 上限 ${MAX_TOUCH_TALK_PAGE_AUDIO_BYTES})`,
+          `${job.book} ${job.key}: 音声が大きすぎます (${info.size} bytes / 上限 ${MAX_TOUCH_TALK_PAGE_AUDIO_BYTES})`,
         );
       }
-      generatedBytes += info.size;
-      next.books[job.book].pages[job.pageId] = {
-        src: job.src,
-        durationMs: result.durationMs,
-        text: job.text,
-      };
+      const entry = { src: job.src, durationMs: result.durationMs, text: job.text };
+      if (job.kind === "page") next.books[job.book].pages[job.key] = entry;
+      else next.books[job.book].words[job.key] = entry;
     }
   }
 
@@ -168,17 +196,23 @@ async function main() {
       const info = await stat(path.join("public", entry.src)).catch(() => null);
       if (!info || info.size === 0) throw new Error(`${book.id} ${page.id}: ${entry.src} がありません`);
       totalBytes += info.size;
+      for (const object of page.objects) {
+        const word = next.books[book.id].words[object.id];
+        if (!word) throw new Error(`${book.id} ${object.id}: 単語の音声情報がありません`);
+        const wordInfo = await stat(path.join("public", word.src)).catch(() => null);
+        if (!wordInfo || wordInfo.size === 0) throw new Error(`${book.id} ${object.id}: ${word.src} がありません`);
+        totalBytes += wordInfo.size;
+      }
     }
   }
 
-  void generatedBytes;
   if (totalBytes > MAX_TOTAL_BOOK_AUDIO_BYTES) {
     throw new Error(`絵本音声の合計が大きすぎます (${totalBytes} bytes)`);
   }
 
   await mkdir(path.dirname(MANIFEST), { recursive: true });
   await writeFile(MANIFEST, `${JSON.stringify(next, null, 2)}\n`, "utf8");
-  console.log(`タッチ＆トーク音声: ${jobs.length} ページ生成 / ${MANIFEST} を更新しました`);
+  console.log(`タッチ＆トーク音声: ${jobs.length} 本生成 / ${MANIFEST} を更新しました`);
 }
 
 main().catch((error) => {

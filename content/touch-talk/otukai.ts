@@ -1,115 +1,82 @@
 /**
- * タッチ＆トーク絵本「おつかい」— issue #155
+ * タッチ＆トーク絵本「おつかい」— issue #155 / #158
  *
- * 各ページ、絵の中の正解オブジェクト（targetId）をタッチすると話が進む。
- * 挿絵は「背景（background）＋オブジェクト（shape・座標）」の組み合わせで、
- * 画面側が SVG として描く（画像ファイルは持たない）。
+ * 背景の挿絵（おみせの たな）の上に、商品の画像（白い背景を透明にした PNG）を
+ * 重ねる。商品をタッチすると **その画像だけ** が少し大きくなり、英単語を読み上げる。
+ *
+ * `left` / `top` / `width` / `height` は背景（1280 x 800）に対するパーセント。
+ * 画像の縦横比は PNG の実寸と一致させること（引き伸ばさない）。
  */
 export const bookData = {
   id: "otukai",
   title: "おつかい",
   en: "The Errand",
-  emoji: "🥛",
-  summary: "バディが おみせまで ぎゅうにゅうを かいものに いく おはなし。",
+  emoji: "🛒",
+  summary: "おみせの たなの たべものを タッチして、えいごの なまえを きいてみよう。",
   level: "pre-a1",
   pages: [
     {
       id: "page-1",
+      backgroundUrl: "/books/otukai/shelf.jpg",
       audioUrl: "/audio/books/otukai/page-1.mp3",
-      englishText: "Mom says, \"We need milk. Please go to the shop.\"",
-      japaneseText: "ママが「ぎゅうにゅうを かってきて」と いいます。",
-      prompt: "ドアを さわって、でかけよう！",
-      targetId: "door",
-      background: "room",
+      englishText: "Tap the food on the shelf!",
+      japaneseText: "たなの たべものを タッチしてね。",
+      prompt: "たなの たべものを タッチしてね！",
       objects: [
-        { id: "buddy", shape: "buddy", x: 240, y: 300 },
-        { id: "door", shape: "door", x: 560, y: 240 },
-      ],
-    },
-    {
-      id: "page-2",
-      audioUrl: "/audio/books/otukai/page-2.mp3",
-      englishText: "Buddy walks down the street. He sees the shop.",
-      japaneseText: "バディが みちを あるくと、おみせが みえました。",
-      prompt: "かんばんを さわって、おみせに はいろう！",
-      targetId: "sign",
-      background: "street",
-      objects: [
-        { id: "bird", shape: "bird", x: 180, y: 180 },
-        { id: "house", shape: "house", x: 560, y: 200 },
-        { id: "sign", shape: "sign", x: 360, y: 320 },
-      ],
-    },
-    {
-      id: "page-3",
-      audioUrl: "/audio/books/otukai/page-3.mp3",
-      englishText: "In the shop, Buddy sees many things. Can you find the milk?",
-      japaneseText: "おみせには いろいろな ものが あります。ぎゅうにゅうは どれかな？",
-      prompt: "ぎゅうにゅうを さわって！",
-      targetId: "milk",
-      background: "shop",
-      objects: [
-        { id: "milk", shape: "milk", x: 150, y: 220 },
-        { id: "bread", shape: "bread", x: 330, y: 160 },
-        { id: "apple", shape: "apple", x: 510, y: 220 },
-        { id: "egg", shape: "egg", x: 360, y: 320 },
-        { id: "banana", shape: "banana", x: 570, y: 380 },
-      ],
-    },
-    {
-      id: "page-4",
-      audioUrl: "/audio/books/otukai/page-4.mp3",
-      englishText: "Buddy takes the milk. Now he pays the shopkeeper.",
-      japaneseText: "バディは ぎゅうにゅうを とりました。つぎは おかねを はらいます。",
-      prompt: "おかねを さわって、はらおう！",
-      targetId: "coin",
-      background: "shop",
-      objects: [
-        { id: "shopkeeper", shape: "shopkeeper", x: 200, y: 260 },
-        { id: "coin", shape: "coin", x: 540, y: 180 },
-        { id: "apple", shape: "apple", x: 560, y: 380 },
-      ],
-    },
-    {
-      id: "page-5",
-      audioUrl: "/audio/books/otukai/page-5.mp3",
-      englishText: "Buddy puts the milk in his bag. \"Thank you!\" he says.",
-      japaneseText: "バディは ぎゅうにゅうを バッグに いれます。「ありがとう！」",
-      prompt: "バッグを さわって、ぎゅうにゅうを いれよう！",
-      targetId: "bag",
-      background: "shop",
-      objects: [
-        { id: "bag", shape: "bag", x: 180, y: 300 },
-        { id: "shopkeeper", shape: "shopkeeper", x: 480, y: 220 },
-        { id: "coin", shape: "coin", x: 560, y: 380 },
-      ],
-    },
-    {
-      id: "page-6",
-      audioUrl: "/audio/books/otukai/page-6.mp3",
-      englishText: "Buddy walks home with the milk.",
-      japaneseText: "バディは ぎゅうにゅうを もって おうちへ かえります。",
-      prompt: "おうちの ドアを さわって、ただいま！",
-      targetId: "door",
-      background: "street",
-      objects: [
-        { id: "bird", shape: "bird", x: 150, y: 180 },
-        { id: "sign", shape: "sign", x: 560, y: 180 },
-        { id: "door", shape: "door", x: 360, y: 320 },
-      ],
-    },
-    {
-      id: "page-7",
-      audioUrl: "/audio/books/otukai/page-7.mp3",
-      englishText: "Buddy gives the milk to Mom. \"Good job, Buddy!\" says Mom.",
-      japaneseText: "バディが ママに ぎゅうにゅうを わたすと、「よく できたね！」と いいます。",
-      prompt: "ママを さわって、おしまい！",
-      targetId: "mom",
-      background: "room",
-      objects: [
-        { id: "buddy", shape: "buddy", x: 200, y: 200 },
-        { id: "mom", shape: "mom", x: 520, y: 240 },
-        { id: "milk", shape: "milk", x: 360, y: 380 },
+        {
+          id: "jam",
+          word: "Strawberry jam",
+          imageUrl: "/books/otukai/items/jam.png",
+          left: 25.76,
+          top: 26.75,
+          width: 5.62,
+          height: 12.0,
+        },
+        {
+          id: "cereal",
+          word: "Cereal",
+          imageUrl: "/books/otukai/items/cereal.png",
+          left: 47.45,
+          top: 26.75,
+          width: 5.25,
+          height: 12.0,
+        },
+        {
+          id: "apples",
+          word: "Apples",
+          imageUrl: "/books/otukai/items/apples.png",
+          left: 66.96,
+          top: 26.75,
+          width: 9.27,
+          height: 12.0,
+        },
+        {
+          id: "bread",
+          word: "Bread",
+          imageUrl: "/books/otukai/items/bread.png",
+          left: 24.54,
+          top: 59.25,
+          width: 8.05,
+          height: 10.75,
+        },
+        {
+          id: "bananas",
+          word: "Bananas",
+          imageUrl: "/books/otukai/items/bananas.png",
+          left: 46.61,
+          top: 59.25,
+          width: 6.94,
+          height: 10.75,
+        },
+        {
+          id: "cheese",
+          word: "Cheese",
+          imageUrl: "/books/otukai/items/cheese.png",
+          left: 67.74,
+          top: 59.25,
+          width: 7.71,
+          height: 10.75,
+        },
       ],
     },
   ],

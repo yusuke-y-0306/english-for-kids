@@ -156,21 +156,23 @@ Node 24 の type stripping でそのまま import できるので、`books:check
 4. `englishText` を TTS に渡し、`public/audio/books/<id>/<pageId>.mp3` に保存
 5. `npm run books:check`（`--strict-assets` で欠けを検査）
 
-## タッチ＆トーク絵本（さわって すすむ えほん）— issue #155
+## タッチ＆トーク絵本（さわって あそぶ えほん）— issue #155 / #158
 
-読み手が **絵の中の正解オブジェクトをタッチ** すると物語が進む形式。分岐は無い
-（1 本道）。挿絵は画像ファイルではなく、**コードで描く SVG**（背景＋形の部品の
-組み合わせ）。
+背景の挿絵の上に、モノの画像（白い背景を透明にした PNG）を重ねる形式。
+モノをタッチすると **その画像だけ** が少し大きくなり（背景は動かさない）、
+英単語を表示・読み上げる。ページのモノをぜんぶタッチすると次のページへ進み、
+最後のページなら読了になる。
 
 ```
 content/touch-talk/<id>.ts             # 本文（人が書く）
-content/touch-talk/_audio.json         # ページ音声（books:generate:touch-talk が書く）
-public/audio/books/<id>/<pageId>.mp3   # 1 ページ = 1 mp3（他形式と同じ置き場）
-src/lib/books/touch-talk-shapes.ts     # 形・背景の部品カタログ（かなラベル）
+content/touch-talk/_audio.json         # ページ音声・単語音声（books:generate:touch-talk が書く）
+public/books/<id>/*.jpg|png            # 背景の挿絵
+public/books/<id>/items/<objectId>.png # 重ねる画像（背景は透明）
+public/audio/books/<id>/<pageId>.mp3   # ページのナレーション
+public/audio/books/<id>/words/<objectId>.mp3  # モノ 1 つずつの英単語
 src/lib/books/touch-talk.ts            # スキーマと検証（唯一の正）
 src/lib/books/touch-talk-books.ts      # ファイル一覧（静的 import）
 src/app/(protected)/books/[id]/TouchTalkReader.tsx  # リーダー
-src/app/(protected)/books/[id]/touch-talk-art.tsx   # SVG の描画
 ```
 
 ### 制約
@@ -179,30 +181,36 @@ src/app/(protected)/books/[id]/touch-talk-art.tsx   # SVG の描画
 | --- | --- |
 | `id` | lower-kebab-case。**ファイル名と一致** |
 | `level` | `pre-a1` / `a1` |
-| `pages` | **4〜10 ページ**。配列の順番がそのまま物語 |
+| `pages` | **1〜10 ページ**。配列の順番がそのまま物語 |
 | ページ `id` | `page-1`〜`page-N` の**連番** |
-| `objects` | 1 ページ **2〜8 個**。`shape`（カタログの key）・中心座標 `x`/`y`・`scale`（既定 1） |
-| `targetId` | `objects` の中の 1 つ。**タッチしたら正解** |
-| タップ領域 | 中心を 100 単位の正方形とし、**中心同士が 130 単位以上離れる**こと（重なり禁止） |
+| `backgroundUrl` | `/books/...` の public パス |
+| `objects` | 1 ページ **2〜8 個**。`word`・`imageUrl`・`left`/`top`/`width`/`height`（背景に対する %） |
+| タップ領域 | 背景の外にはみ出さない・**重ならない**こと |
 | `prompt` / `japaneseText` | **ひらがな・カタカナだけ**（漢字・英字は弾く） |
 | `audioUrl` | `/audio/books/<id>/<pageId>.mp3` 固定 |
+| 単語の音声 | `/audio/books/<id>/words/<objectId>.mp3` 固定。`word` をそのまま読み上げる |
 
-### 挿絵（SVG）
+### 挿絵（重ねる画像の作り方）
 
-画像は無い。`touch-talk-art.tsx` が「背景」（room / street / shop / park / kitchen）と
-「形」（buddy / milk / apple など 14 種）を描く。**新しい形を足すとき**は
-`touch-talk-shapes.ts` のカタログと `touch-talk-art.tsx` の描画の **両方** に足す
-（`Record<keyof typeof TOUCH_TALK_SHAPES, ...>` 型が片方だけの追加をビルドで止める）。
+- 背景は普通の画像（jpg / png。例: 1280 x 800）。
+- モノの画像は **背景を透明にした PNG**。白い背景は外周から塗りつぶして透明にする
+  （モノの中の白いハイライトは残す）。
+- `left` / `top` / `width` / `height` は背景の幅・高さに対するパーセント。
+  `width` / `height` の比は PNG の縦横比と合わせる（引き伸ばさない）。
+- リーダーは背景を通常の `<img>`、重ねる画像を 1 つずつ別のボタンとして描く。
+  そのため拡大するのはタッチした画像だけで、背景は動かない。
 
 ### 音声
 
 `npm run books:generate:touch-talk`（`--force` / `--dry-run` / `--voice=` / `--pitch=`）。
-声・速さ・高さは直線・分岐絵本と同じ読み聞かせ設定（#154）。
+ページのナレーションは直線・分岐絵本と同じ読み聞かせ設定（#154）、モノの英単語は
+単語音声と同じ `-10%`。生成物（mp3 と `_audio.json`）は **コミットする**（CI はネットワークに出ない）。
 
 ### 追加するとき
 
-1. `content/touch-talk/<id>.ts` を書く（4〜10 ページ、各ページに 2〜8 個のオブジェクトと正解 1 つ）
+1. `content/touch-talk/<id>.ts` を書く
 2. `src/lib/books/touch-talk-books.ts` に import と 1 行を足す
-3. `npm run books:generate:touch-talk`
-4. `npm run books:check`
-5. 生成された mp3 と `_audio.json` を **コミットする**
+3. 背景画像とモノの PNG を `public/books/<id>/` に置く
+4. `npm run books:generate:touch-talk`
+5. `npm run books:check`
+6. 生成された mp3 と `_audio.json` を **コミットする**
