@@ -13,6 +13,16 @@
         }
       },
       "words": {
+        "orange-juice": {
+          "src": "/audio/books/otukai/words/orange-juice.mp3",
+          "durationMs": 1561,
+          "text": "Orange juice"
+        },
+        "milk": {
+          "src": "/audio/books/otukai/words/milk.mp3",
+          "durationMs": 1047,
+          "text": "Milk"
+        },
         "jam": {
           "src": "/audio/books/otukai/words/jam.mp3",
           "durationMs": 1672,

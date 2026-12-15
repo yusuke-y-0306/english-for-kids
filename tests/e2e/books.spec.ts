@@ -134,7 +134,16 @@ test.describe("えほん", () => {
     await expect(page.locator('img[src*="items/jam"]')).toBeVisible();
 
     /* 商品をタッチすると、その英単語が表示される */
-    for (const word of ["Strawberry jam", "Cereal", "Apples", "Bread", "Bananas", "Cheese"]) {
+    for (const word of [
+      "Orange juice",
+      "Milk",
+      "Strawberry jam",
+      "Cereal",
+      "Apples",
+      "Bread",
+      "Bananas",
+      "Cheese",
+    ]) {
       await page.getByRole("button", { name: word }).click();
       await expect(page.getByText(word, { exact: true })).toBeVisible();
     }
