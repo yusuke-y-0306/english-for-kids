@@ -119,7 +119,7 @@ test.describe("えほん", () => {
     await expect(page.getByText(/\d+ さつ よんだ/)).toBeVisible();
   });
 
-  test("タッチ＆トーク絵本は正解をタッチすると先へ進む", async ({ page }) => {
+  test("タッチ＆トーク絵本は正解をタッチすると読了になる", async ({ page }) => {
     await page.goto("/books");
 
     const card = page.locator("main ul > li").filter({ hasText: "おつかい" });
@@ -127,10 +127,21 @@ test.describe("えほん", () => {
     await card.locator("a").click();
 
     await expect(page.getByRole("heading", { name: "おつかい" })).toBeVisible();
+    await expect(page.getByText("ぎゅうにゅうを タッチしてね！")).toBeVisible();
 
-    /* 1 ページ目はドアが正解。タッチすると 2 ページ目へ */
-    await expect(page.getByText("ドアを さわって、でかけよう！")).toBeVisible();
-    await page.getByRole("button", { name: "ドア" }).click();
-    await expect(page.getByText("かんばんを さわって、おみせに はいろう！")).toBeVisible();
+    /* 背景の挿絵と、重ねた商品の画像が見えている (#158) */
+    await expect(page.locator('img[src*="shelf.jpg"]')).toBeVisible();
+    await expect(page.locator('img[src*="items/milk.png"]')).toBeVisible();
+
+    /* 正解以外のモノもタッチできる（単語は出るが、物語は進まない） */
+    await page.getByRole("button", { name: "Apples" }).click();
+    await expect(page.getByText("Apples", { exact: true })).toBeVisible();
+    await expect(page.getByText("ちがう みたい。もう いちど さがしてね。")).toBeVisible();
+    await expect(page.getByText("🎉 おしまい！")).toHaveCount(0);
+
+    /* 正解の Milk をタッチすると読了になる */
+    await page.getByRole("button", { name: "Milk" }).click();
+    await expect(page.getByText("Milk", { exact: true })).toBeVisible();
+    await expect(page.getByText("🎉 おしまい！")).toBeVisible();
   });
 });

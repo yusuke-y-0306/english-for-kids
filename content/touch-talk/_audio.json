@@ -2,43 +2,56 @@
   "voice": "en-US-JennyNeural",
   "rate": "-25%",
   "pitch": "+15Hz",
+  "wordRate": "-10%",
   "books": {
     "otukai": {
       "pages": {
         "page-1": {
           "src": "/audio/books/otukai/page-1.mp3",
-          "durationMs": 5533,
-          "text": "Mom says, \"We need milk. Please go to the shop.\""
+          "durationMs": 4217,
+          "text": "Can you find the milk? Tap the milk!"
+        }
+      },
+      "words": {
+        "orange-juice": {
+          "src": "/audio/books/otukai/words/orange-juice.mp3",
+          "durationMs": 1561,
+          "text": "Orange juice"
         },
-        "page-2": {
-          "src": "/audio/books/otukai/page-2.mp3",
-          "durationMs": 5033,
-          "text": "Buddy walks down the street. He sees the shop."
+        "milk": {
+          "src": "/audio/books/otukai/words/milk.mp3",
+          "durationMs": 1047,
+          "text": "Milk"
         },
-        "page-3": {
-          "src": "/audio/books/otukai/page-3.mp3",
-          "durationMs": 6217,
-          "text": "In the shop, Buddy sees many things. Can you find the milk?"
+        "jam": {
+          "src": "/audio/books/otukai/words/jam.mp3",
+          "durationMs": 1672,
+          "text": "Strawberry jam"
         },
-        "page-4": {
-          "src": "/audio/books/otukai/page-4.mp3",
-          "durationMs": 5300,
-          "text": "Buddy takes the milk. Now he pays the shopkeeper."
+        "cereal": {
+          "src": "/audio/books/otukai/words/cereal.mp3",
+          "durationMs": 1311,
+          "text": "Cereal"
         },
-        "page-5": {
-          "src": "/audio/books/otukai/page-5.mp3",
-          "durationMs": 5917,
-          "text": "Buddy puts the milk in his bag. \"Thank you!\" he says."
+        "apples": {
+          "src": "/audio/books/otukai/words/apples.mp3",
+          "durationMs": 1186,
+          "text": "Apples"
         },
-        "page-6": {
-          "src": "/audio/books/otukai/page-6.mp3",
-          "durationMs": 2533,
-          "text": "Buddy walks home with the milk."
+        "bread": {
+          "src": "/audio/books/otukai/words/bread.mp3",
+          "durationMs": 1019,
+          "text": "Bread"
         },
-        "page-7": {
-          "src": "/audio/books/otukai/page-7.mp3",
-          "durationMs": 6333,
-          "text": "Buddy gives the milk to Mom. \"Good job, Buddy!\" says Mom."
+        "bananas": {
+          "src": "/audio/books/otukai/words/bananas.mp3",
+          "durationMs": 1339,
+          "text": "Bananas"
+        },
+        "cheese": {
+          "src": "/audio/books/otukai/words/cheese.mp3",
+          "durationMs": 1158,
+          "text": "Cheese"
         }
       }
     }

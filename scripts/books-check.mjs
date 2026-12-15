@@ -24,6 +24,7 @@ import {
 import { endingCountOf } from "../src/lib/books/interactive.ts";
 import { interactiveBookSources, interactiveBooks } from "../src/lib/books/interactive-books.ts";
 import { buildBooks } from "../src/lib/books/load.ts";
+import { touchTalkWordAudioPath } from "../src/lib/books/touch-talk.ts";
 import { touchTalkBookSources, touchTalkBooks } from "../src/lib/books/touch-talk-books.ts";
 import { unknownRateOf } from "../src/lib/books/words.ts";
 
@@ -174,18 +175,33 @@ async function checkTouchTalkBooks(linearBooks, interactiveBooks) {
   let missingAudio = 0;
   for (const book of touchTalkBooks) {
     for (const page of book.pages) {
-      const audioFile = path.join(PUBLIC_DIRECTORY, page.audioUrl);
-      if (!(await exists(audioFile))) {
-        missingAudio += 1;
-        continue;
+      /* 背景とモノの画像はこの形式の本体なので、欠けたら落とす */
+      const backgroundFile = path.join(PUBLIC_DIRECTORY, page.backgroundUrl);
+      if (!(await exists(backgroundFile))) throw new Error(`${backgroundFile} がありません`);
+      for (const object of page.objects) {
+        const imageFile = path.join(PUBLIC_DIRECTORY, object.imageUrl);
+        if (!(await exists(imageFile))) throw new Error(`${imageFile} がありません`);
       }
-      const info = await stat(audioFile);
-      if (info.size === 0) throw new Error(`${audioFile} が空です`);
-      if (info.size > MAX_TOUCH_TALK_PAGE_AUDIO_BYTES) {
-        throw new Error(
-          `${audioFile}: ${Math.round(info.size / 1024)}KB — 上限 ` +
-            `${Math.round(MAX_TOUCH_TALK_PAGE_AUDIO_BYTES / 1024)}KB を超えています`,
-        );
+
+      /* ページのナレーションと、モノ 1 つずつの英単語の音声 */
+      const audioUrls = [
+        page.audioUrl,
+        ...page.objects.map((object) => touchTalkWordAudioPath(book.id, object.id)),
+      ];
+      for (const audioUrl of audioUrls) {
+        const audioFile = path.join(PUBLIC_DIRECTORY, audioUrl);
+        if (!(await exists(audioFile))) {
+          missingAudio += 1;
+          continue;
+        }
+        const info = await stat(audioFile);
+        if (info.size === 0) throw new Error(`${audioFile} が空です`);
+        if (info.size > MAX_TOUCH_TALK_PAGE_AUDIO_BYTES) {
+          throw new Error(
+            `${audioFile}: ${Math.round(info.size / 1024)}KB — 上限 ` +
+              `${Math.round(MAX_TOUCH_TALK_PAGE_AUDIO_BYTES / 1024)}KB を超えています`,
+          );
+        }
       }
     }
     console.log(`  ${book.id}: ${book.pages.length} pages / ${book.level}`);
@@ -203,6 +219,16 @@ async function checkTouchTalkBooks(linearBooks, interactiveBooks) {
             `${book.id} ${page.id}: 音声の読み上げ文が本文と一致しません — ` +
               "`npm run books:generate:touch-talk` で作り直してください",
           );
+        }
+        for (const object of page.objects) {
+          const wordEntry = manifest.books?.[book.id]?.words?.[object.id];
+          const word = String(object.word).trim();
+          if (wordEntry && wordEntry.text !== word) {
+            throw new Error(
+              `${book.id} ${object.id}: 単語の音声が文章と一致しません — ` +
+                "`npm run books:generate:touch-talk` で作り直してください",
+            );
+          }
         }
       }
     }
