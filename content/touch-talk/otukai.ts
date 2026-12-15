@@ -2,7 +2,8 @@
  * タッチ＆トーク絵本「おつかい」— issue #155 / #158
  *
  * 背景の挿絵（おみせの たな）の上に、商品の画像（白い背景を透明にした PNG）を
- * 重ねる。商品をタッチすると **その画像だけ** が少し大きくなり、英単語を読み上げる。
+ * 重ねる。どの商品もタッチできて、タッチすると **その画像だけ** が少し大きくなり、
+ * 英単語を読み上げる。正解（targetId）をタッチすると物語が進む（1 本道）。
  *
  * `left` / `top` / `width` / `height` は背景（1280 x 800）に対するパーセント。
  * 画像の縦横比は PNG の実寸と一致させること（引き伸ばさない）。
@@ -20,9 +21,10 @@ export const bookData = {
       id: "page-1",
       backgroundUrl: "/books/otukai/shelf.jpg",
       audioUrl: "/audio/books/otukai/page-1.mp3",
-      englishText: "Tap the food on the shelf!",
-      japaneseText: "たなの たべものを タッチしてね。",
-      prompt: "たなの たべものを タッチしてね！",
+      englishText: "Can you find the milk? Tap the milk!",
+      japaneseText: "ぎゅうにゅうを さがして タッチしてね。",
+      prompt: "ぎゅうにゅうを タッチしてね！",
+      targetId: "milk",
       objects: [
         {
           id: "orange-juice",

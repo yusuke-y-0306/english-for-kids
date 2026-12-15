@@ -43,6 +43,7 @@ function page(n, overrides = {}) {
     englishText: "Tap the food on the shelf!",
     japaneseText: "たなの たべものを タッチしてね。",
     prompt: "たなの たべものを タッチしてね！",
+    targetId: "milk",
     objects: [obj("milk", "Milk"), obj("bread", "Bread", { left: 50 })],
     ...overrides,
   };
@@ -91,6 +92,18 @@ describe("buildTouchTalkBook", () => {
     const source = fixture();
     source.data.pages[0] = page(2);
     rejects(source, /連番のページ id/);
+  });
+
+  test("targetId が objects に無ければ落ちる", () => {
+    const source = fixture();
+    source.data.pages[0].targetId = "cheese";
+    rejects(source, /objects にない id です/);
+  });
+
+  test("targetId が無ければ落ちる", () => {
+    const source = fixture();
+    delete source.data.pages[0].targetId;
+    rejects(source, /空でない文字列/);
   });
 
   test("backgroundUrl が public パスでなければ落ちる", () => {

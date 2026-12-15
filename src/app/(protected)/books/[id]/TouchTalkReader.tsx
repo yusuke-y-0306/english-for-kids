@@ -19,8 +19,9 @@ import {
  * 挿絵は「背景の画像」＋「重ねた モノの画像（PNG）」。重ねた画像は 1 枚ずつ
  * 別のボタンなので、タッチしても **その画像だけ** が大きくなる（背景は動かない）。
  *
- * - モノをタッチ → その画像が「ぽん」と少し大きくなり、英単語を表示・読み上げる
- * - ページのモノを全部タッチすると次のページへ（最後のページなら読了）
+ * - どのモノをタッチしても → その画像が「ぽん」と少し大きくなり、英単語を表示・読み上げる
+ * - ページの **正解（`targetId`）** をタッチすると物語が進む（最後のページなら読了）。
+ *   まちがったモノをタッチしても進まない（やさしく言い直すだけ）
  * - ページのナレーション音声はページを開くと自動で鳴る（初回だけ止められたら
  *   ボタンで鳴らす）
  * - 読了は **1 回だけ** 記録する（絵本 ID が冪等キー）
@@ -46,8 +47,8 @@ export default function TouchTalkReader({ book, alreadyRead }: Props) {
   const [activeObjectId, setActiveObjectId] = useState<string | null>(null);
   /** いま表示している英単語 */
   const [spokenWord, setSpokenWord] = useState<string | null>(null);
-  /** このページでタッチしたモノの id */
-  const [tappedIds, setTappedIds] = useState<readonly string[]>([]);
+  /** まちがったモノをタッチしたか（正解をタッチするまでやさしく言い直す） */
+  const [wrong, setWrong] = useState(false);
   const popTimer = useRef<number | null>(null);
   const recorded = useRef(false);
 
@@ -124,24 +125,24 @@ export default function TouchTalkReader({ book, alreadyRead }: Props) {
       popTimer.current = null;
     }, POP_MS);
 
-    /* 英単語を表示して読み上げる */
+    /* 英単語を表示して読み上げる（どのモノでも） */
     setSpokenWord(object.word);
     if (!muted) {
       setPlaying(false);
       playBookPage(touchTalkWordAudioPath(book.id, object.id));
     }
 
-    /* ページのモノを全部タッチしたら次へ（最後のページなら読了） */
-    if (!tappedIds.includes(object.id)) {
-      const next = [...tappedIds, object.id];
-      setTappedIds(next);
-      if (next.length === page.objects.length) {
-        if (lastPage) {
-          setDone(true);
-        } else {
-          setPageIndex((index) => index + 1);
-        }
+    /* 正解（targetId）をタッチしたときだけ物語が進む（最後のページなら読了） */
+    if (object.id === page.targetId) {
+      setWrong(false);
+      if (lastPage) {
+        setDone(true);
+      } else {
+        setPageIndex((index) => index + 1);
+        setSpokenWord(null);
       }
+    } else {
+      setWrong(true);
     }
   }
 
@@ -152,7 +153,7 @@ export default function TouchTalkReader({ book, alreadyRead }: Props) {
     setBlocked(false);
     setActiveObjectId(null);
     setSpokenWord(null);
-    setTappedIds([]);
+    setWrong(false);
     setPageIndex(0);
     setDone(false);
   }
@@ -236,6 +237,11 @@ export default function TouchTalkReader({ book, alreadyRead }: Props) {
         >
           {spokenWord ?? ""}
         </div>
+        {wrong && (
+          <p className="mt-1 text-center text-kid-caption font-extrabold text-danger">
+            ちがう みたい。もう いちど さがしてね。
+          </p>
+        )}
 
         <div className="px-4 pt-1 pb-5 sm:px-6">
           <p className="text-center text-kid-body font-extrabold text-ink">{page.englishText}</p>
@@ -287,7 +293,7 @@ export default function TouchTalkReader({ book, alreadyRead }: Props) {
       )}
 
       <p className="text-center text-kid-caption font-bold text-ink-muted">
-        えの なかの ものを タッチすると、なまえを おしえてくれるよ。
+        ただしい ものを タッチすると、おはなしが すすむよ。
       </p>
     </main>
   );

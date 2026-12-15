@@ -2,8 +2,9 @@
  * タッチ＆トーク絵本のスキーマと検証 — issue #155 / #158
  *
  * 挿絵は「背景の画像」＋「その上に重ねる モノの画像（白い背景を透明にした PNG）」。
- * モノをタッチすると **その画像だけ** が少し大きくなり（背景は動かない）、
- * 英単語を読み上げる。
+ * どのモノもタッチできて、タッチすると **その画像だけ** が少し大きくなり
+ * （背景は動かない）、英単語を表示・読み上げる。
+ * ページの **正解（`targetId`）** をタッチすると物語が進む（分岐は無い 1 本道）。
  *
  * 置き場所は `content/touch-talk/<id>.ts`。
  *
@@ -42,6 +43,8 @@ export type TouchTalkPage = {
   englishText: string;
   japaneseText: string;
   prompt: string;
+  /** 正解。このオブジェクトをタッチすると物語が進む（最後のページなら読了） */
+  targetId: string;
   objects: TouchTalkObject[];
 };
 
@@ -139,6 +142,7 @@ const PAGE_KEYS = [
   "englishText",
   "japaneseText",
   "prompt",
+  "targetId",
   "objects",
 ] as const;
 const OBJECT_KEYS = ["id", "word", "imageUrl", "left", "top", "width", "height"] as const;
@@ -259,6 +263,12 @@ export function buildTouchTalkBook(source: TouchTalkBookSource): TouchTalkBook {
       }
     }
 
+    /* 正解（targetId）は objects の中の 1 つ。タッチすると物語が進む */
+    const targetId = asString(page.targetId, path, `${where}.targetId`, { max: 24 });
+    if (!objects.some((object) => object.id === targetId)) {
+      fail(path, `${where}.targetId`, `objects にない id です (${targetId})`);
+    }
+
     return {
       id: pageId,
       backgroundUrl,
@@ -266,6 +276,7 @@ export function buildTouchTalkBook(source: TouchTalkBookSource): TouchTalkBook {
       englishText,
       japaneseText,
       prompt,
+      targetId,
       objects,
     };
   });

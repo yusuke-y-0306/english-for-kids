@@ -159,9 +159,9 @@ Node 24 の type stripping でそのまま import できるので、`books:check
 ## タッチ＆トーク絵本（さわって あそぶ えほん）— issue #155 / #158
 
 背景の挿絵の上に、モノの画像（白い背景を透明にした PNG）を重ねる形式。
-モノをタッチすると **その画像だけ** が少し大きくなり（背景は動かさない）、
-英単語を表示・読み上げる。ページのモノをぜんぶタッチすると次のページへ進み、
-最後のページなら読了になる。
+**どのモノもタッチできて**、タッチすると **その画像だけ** が少し大きくなり
+（背景は動かさない）、英単語を表示・読み上げる。ページの **正解（`targetId`）** を
+タッチすると物語が進む（分岐は無い 1 本道）。最後のページの正解で読了になる。
 
 ```
 content/touch-talk/<id>.ts             # 本文（人が書く）
@@ -185,6 +185,7 @@ src/app/(protected)/books/[id]/TouchTalkReader.tsx  # リーダー
 | ページ `id` | `page-1`〜`page-N` の**連番** |
 | `backgroundUrl` | `/books/...` の public パス |
 | `objects` | 1 ページ **2〜8 個**。`word`・`imageUrl`・`left`/`top`/`width`/`height`（背景に対する %） |
+| `targetId` | `objects` の中の 1 つ。タッチすると次のページへ（最後のページなら読了） |
 | タップ領域 | 背景の外にはみ出さない・**重ならない**こと |
 | `prompt` / `japaneseText` | **ひらがな・カタカナだけ**（漢字・英字は弾く） |
 | `audioUrl` | `/audio/books/<id>/<pageId>.mp3` 固定 |
