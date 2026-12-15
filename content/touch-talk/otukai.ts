@@ -9,7 +9,7 @@
  * 画像の縦横比は PNG の実寸と一致させること（引き伸ばさない）。
  * 上段 = orange-juice / milk / jam / cereal、下段 = apples / bread / bananas / cheese。
  * 上段の棚の面は y≈316〜380、下段は y≈565〜640 なので、画像の下端（top + height）が
- * 棚の上面に乗る位置（上段 43.1% / 下段 74.4%）に合わせてある。
+ * 棚の上面に乗る位置（上段 45.1% / 下段 77.4%）に合わせてある。
  */
 export const bookData = {
   id: "otukai",
@@ -33,7 +33,7 @@ export const bookData = {
           word: "Orange juice",
           imageUrl: "/books/otukai/items/orange-juice.png",
           left: 21.32,
-          top: 17.62,
+          top: 19.62,
           width: 7.12,
           height: 25.5,
         },
@@ -42,7 +42,7 @@ export const bookData = {
           word: "Milk",
           imageUrl: "/books/otukai/items/milk.png",
           left: 34.3,
-          top: 17.62,
+          top: 19.62,
           width: 9.56,
           height: 25.5,
         },
@@ -51,7 +51,7 @@ export const bookData = {
           word: "Strawberry jam",
           imageUrl: "/books/otukai/items/jam.png",
           left: 49.71,
-          top: 17.62,
+          top: 19.62,
           width: 11.95,
           height: 25.5,
         },
@@ -60,7 +60,7 @@ export const bookData = {
           word: "Cereal",
           imageUrl: "/books/otukai/items/cereal.png",
           left: 67.52,
-          top: 17.62,
+          top: 19.62,
           width: 11.16,
           height: 25.5,
         },
@@ -69,7 +69,7 @@ export const bookData = {
           word: "Apples",
           imageUrl: "/books/otukai/items/apples.png",
           left: 16.31,
-          top: 51.88,
+          top: 54.88,
           width: 17.37,
           height: 22.5,
         },
@@ -78,7 +78,7 @@ export const bookData = {
           word: "Bread",
           imageUrl: "/books/otukai/items/bread.png",
           left: 34.52,
-          top: 51.88,
+          top: 54.88,
           width: 16.85,
           height: 22.5,
         },
@@ -87,7 +87,7 @@ export const bookData = {
           word: "Bananas",
           imageUrl: "/books/otukai/items/bananas.png",
           left: 52.21,
-          top: 51.88,
+          top: 54.88,
           width: 14.52,
           height: 22.5,
         },
@@ -96,7 +96,7 @@ export const bookData = {
           word: "Cheese",
           imageUrl: "/books/otukai/items/cheese.png",
           left: 67.56,
-          top: 51.88,
+          top: 54.88,
           width: 16.13,
           height: 22.5,
         },
