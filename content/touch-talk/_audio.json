@@ -8,11 +8,66 @@
       "pages": {
         "page-1": {
           "src": "/audio/books/otukai/page-1.mp3",
-          "durationMs": 4217,
-          "text": "Can you find the milk? Tap the milk!"
+          "durationMs": 5533,
+          "text": "Mom says, \"We need milk. Please go to the shop.\""
+        },
+        "page-2": {
+          "src": "/audio/books/otukai/page-2.mp3",
+          "durationMs": 5033,
+          "text": "Buddy walks down the street. He sees the shop."
+        },
+        "page-3": {
+          "src": "/audio/books/otukai/page-3.mp3",
+          "durationMs": 6217,
+          "text": "In the shop, Buddy sees many things. Can you find the milk?"
+        },
+        "page-4": {
+          "src": "/audio/books/otukai/page-4.mp3",
+          "durationMs": 5300,
+          "text": "Buddy takes the milk. Now he pays the shopkeeper."
+        },
+        "page-5": {
+          "src": "/audio/books/otukai/page-5.mp3",
+          "durationMs": 5917,
+          "text": "Buddy puts the milk in his bag. \"Thank you!\" he says."
+        },
+        "page-6": {
+          "src": "/audio/books/otukai/page-6.mp3",
+          "durationMs": 2533,
+          "text": "Buddy walks home with the milk."
+        },
+        "page-7": {
+          "src": "/audio/books/otukai/page-7.mp3",
+          "durationMs": 6333,
+          "text": "Buddy gives the milk to Mom. \"Good job, Buddy!\" says Mom."
         }
       },
       "words": {
+        "buddy": {
+          "src": "/audio/books/otukai/words/buddy.mp3",
+          "durationMs": 1033,
+          "text": "Buddy"
+        },
+        "mom": {
+          "src": "/audio/books/otukai/words/mom.mp3",
+          "durationMs": 1006,
+          "text": "Mom"
+        },
+        "door": {
+          "src": "/audio/books/otukai/words/door.mp3",
+          "durationMs": 1033,
+          "text": "Door"
+        },
+        "sign": {
+          "src": "/audio/books/otukai/words/sign.mp3",
+          "durationMs": 1131,
+          "text": "Sign"
+        },
+        "bird": {
+          "src": "/audio/books/otukai/words/bird.mp3",
+          "durationMs": 978,
+          "text": "Bird"
+        },
         "orange-juice": {
           "src": "/audio/books/otukai/words/orange-juice.mp3",
           "durationMs": 1561,
@@ -52,6 +107,21 @@
           "src": "/audio/books/otukai/words/cheese.mp3",
           "durationMs": 1158,
           "text": "Cheese"
+        },
+        "shopkeeper": {
+          "src": "/audio/books/otukai/words/shopkeeper.mp3",
+          "durationMs": 1436,
+          "text": "Shopkeeper"
+        },
+        "coin": {
+          "src": "/audio/books/otukai/words/coin.mp3",
+          "durationMs": 1047,
+          "text": "Coin"
+        },
+        "bag": {
+          "src": "/audio/books/otukai/words/bag.mp3",
+          "durationMs": 1019,
+          "text": "Bag"
         }
       }
     }

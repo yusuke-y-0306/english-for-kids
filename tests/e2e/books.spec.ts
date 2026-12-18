@@ -127,21 +127,46 @@ test.describe("えほん", () => {
     await card.locator("a").click();
 
     await expect(page.getByRole("heading", { name: "おつかい" })).toBeVisible();
-    await expect(page.getByText("ぎゅうにゅうを タッチしてね！")).toBeVisible();
 
-    /* 背景の挿絵と、重ねた商品の画像が見えている (#158) */
-    await expect(page.locator('img[src*="shelf.jpg"]')).toBeVisible();
-    await expect(page.locator('img[src*="items/milk.png"]')).toBeVisible();
+    /* P1 部屋：ドアが正解 (#158 の 7 ページ構成) */
+    await expect(page.getByText("ドアを さわって、でかけよう！")).toBeVisible();
+    await expect(page.locator('img[src*="room.jpg"]')).toBeVisible();
+    await expect(page.locator('img[src*="items/door.png"]')).toBeVisible();
 
     /* 正解以外のモノもタッチできる（単語は出るが、物語は進まない） */
-    await page.getByRole("button", { name: "Apples" }).click();
-    await expect(page.getByText("Apples", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Mom" }).click();
+    await expect(page.getByText("Mom", { exact: true })).toBeVisible();
     await expect(page.getByText("ちがう みたい。もう いちど さがしてね。")).toBeVisible();
     await expect(page.getByText("🎉 おしまい！")).toHaveCount(0);
 
-    /* 正解の Milk をタッチすると読了になる */
+    /* P1 ドア → P2 街（看板） */
+    await page.getByRole("button", { name: "Door" }).click();
+    await expect(page.getByText("かんばんを さわって、おみせに はいろう！")).toBeVisible();
+    await expect(page.locator('img[src*="street.jpg"]')).toBeVisible();
+    await page.getByRole("button", { name: "Sign" }).click();
+
+    /* P3 棚（Milk） */
+    await expect(page.getByText("ぎゅうにゅうを さわって！")).toBeVisible();
+    await expect(page.locator('img[src*="shelf.jpg"]')).toBeVisible();
+    await expect(page.locator('img[src*="items/milk.png"]')).toBeVisible();
     await page.getByRole("button", { name: "Milk" }).click();
-    await expect(page.getByText("Milk", { exact: true })).toBeVisible();
+
+    /* P4 レジ（コイン） */
+    await expect(page.getByText("おかねを さわって、はらおう！")).toBeVisible();
+    await page.getByRole("button", { name: "Coin" }).click();
+
+    /* P5 レジ（バッグ） */
+    await expect(page.getByText("バッグを さわって、ぎゅうにゅうを いれよう！")).toBeVisible();
+    await page.getByRole("button", { name: "Bag" }).click();
+
+    /* P6 部屋（ドア） */
+    await expect(page.getByText("おうちの ドアを さわって、ただいま！")).toBeVisible();
+    await page.getByRole("button", { name: "Door" }).click();
+
+    /* P7 部屋（ママ） */
+    await expect(page.getByText("ママを さわって、おしまい！")).toBeVisible();
+    await page.getByRole("button", { name: "Mom" }).click();
+    await expect(page.getByText("Mom", { exact: true })).toBeVisible();
     await expect(page.getByText("🎉 おしまい！")).toBeVisible();
   });
 });
