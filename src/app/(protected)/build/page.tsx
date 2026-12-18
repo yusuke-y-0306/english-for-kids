@@ -179,7 +179,7 @@ function TaskCard({
                     : "bg-badge text-white hover:-translate-y-0.5 hover:bg-[#75492e]"
                 }`}
               >
-                {task.words[i]}
+                {task.words[i].text}
               </button>
             ))}
           </div>
@@ -206,6 +206,11 @@ function TaskCard({
             📝 {result.detail ?? "ぶんぽうを たしかめてみよう"}
           </p>
         )}
+        {result?.verdict === "missing-required" && (
+          <p className="mt-3 rounded-[22px] bg-[#fff8e2] p-3 text-center text-sm font-extrabold text-[#8a5a12]">
+            🤔 たりない カードが あるよ。ぜんぶ つかってみよう
+          </p>
+        )}
         {result?.verdict === "wrong-order" && (
           <p className="mt-3 rounded-[22px] bg-[#fff8e2] p-3 text-center text-sm font-extrabold text-[#8a5a12]">
             🤔 ことばは あってるよ！じゅんばんを かんがえてみよう
@@ -227,7 +232,7 @@ function TaskCard({
             disabled={solved}
             className="min-h-11 rounded-2xl border-2 border-white bg-[#fff6e3] px-4 py-2 text-base font-extrabold text-ink shadow-[0_4px_0_rgba(122,104,87,0.16)] transition hover:-translate-y-0.5 hover:bg-white active:translate-y-0.5 active:shadow-none disabled:opacity-40"
           >
-            {task.words[i]}
+            {task.words[i].text}
           </button>
         ))}
       </div>

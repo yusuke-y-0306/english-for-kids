@@ -3,10 +3,14 @@
  *
  * 「I like ___」「Can I have ___?」「Where is the ___?」のような**文の型**を
  * 語彙（名詞・形容詞）に差し替えるだけで、単語ならべかえタスクを掛け算で増やす。
- * 判定は既存の `GrammarChecker` に任せる（複数の正解を許容する）。
+ * 判定は `sentence-validation.ts` の `validateSentence` に任せる（#170）。
+ * 各テンプレートが単語カードの role・chunkRules・validSentenceRegex を持ち、
+ * 語彙を差し替えても・副詞の位置が変わっても正解にできる。
  *
  * この module は **実行時の import を持たない**（`phonics.ts` と同じ流儀）ので、
  * `node --test` の型ストリッピングで直接 import して境界を固定できる。
+ *
+ * 判定用の型（WordItem / ChunkRule）は `grammar/sentence-validation.ts` と共有する。
  *
  * 生成は**決定的**（乱数を使わない）— 同じ入力なら同じタスク・同じ ID を返す。
  * シャッフルは画面側（`seededShuffle`）がクライアントで行う。
@@ -16,6 +20,8 @@
  * この層が知っている単語の最小形（`words.ts` の `Word` がそのまま渡せる）。
  * 使うのは `pos === "noun"` と `pos === "adjective"` だけ。
  */
+import type { ChunkRule, WordItem } from "./grammar/sentence-validation.ts";
+
 export type ConversationWord = {
   id: string;
   en: string;
@@ -24,14 +30,29 @@ export type ConversationWord = {
   pos: string;
 };
 
-/** 文法パターン（`grammar/types.ts` の `GrammarPattern` と同じ形） */
-export type Pattern = {
+/** 単語カード。role は文型判定（sentence-validation.ts）で使う */
+export type CardSpec = { text: string; role: string; required?: boolean };
+
+type PhraseTemplate = {
   id: string;
-  tokens: string[];
-  slots: Record<string, string[] | string[][]>;
+  prompt: string;
+  promptJa: string;
+  hintJa: string;
+  /** 固定カード。required: true は回答に必ず必要 */
+  cards: CardSpec[];
+  /** 語彙スロット → その role。空きスロットは語彙を足さない */
+  vocab: { noun?: string; adj?: string };
+  /** 正解には使わないダミーカード（役割を変えて文型に合わなくする） */
+  distractors: CardSpec[];
+  /** role を "-" で連結した列に適用する句の圧縮ルール（定義順） */
+  chunkRules: ChunkRule[];
+  /** 圧縮後のタグ列にマッチさせる文型 */
+  validSentenceRegex: string;
+  reply: string;
+  replyEmoji: string;
 };
 
-/** 生成されるタスク（`sentences.ts` の `Task` と同じ形） */
+/** 生成されるタスク（表示用の情報＋判定に使う words / chunkRules / validSentenceRegex） */
 export type GeneratedTask = {
   id: string;
   /** 相手の絵文字 */
@@ -46,34 +67,15 @@ export type GeneratedTask = {
   promptJa: string;
   /** ヒント（単語の意味など） */
   hintJa: string;
-  /** 単語カード（5〜10枚） */
-  words: string[];
-  /** このタスクで「正しい文」とみなす文型 */
-  patterns: Pattern[];
+  /** 単語カード（role・required 付き） */
+  words: WordItem[];
+  /** 句の圧縮ルール */
+  chunkRules: ChunkRule[];
+  /** 正しい文型（圧縮後のタグ列にマッチさせる） */
+  validSentenceRegex: string;
   /** 正解したときのお返事 */
   reply: string;
   /** お返事の絵文字 */
-  replyEmoji: string;
-};
-
-type SlotRole = "noun" | "adjective";
-
-type PhraseTemplate = {
-  id: string;
-  prompt: string;
-  promptJa: string;
-  hintJa: string;
-  /** 文の骨組み。`<slot>` はスロット、それ以外はリテラル（大文字小文字は無視） */
-  tokens: string[];
-  /** 固定スロットの値（subject / article など）。語彙に依存しない */
-  fixed: Record<string, string[]>;
-  /** 語彙スロット → 品詞。この穴に語彙を差し替える */
-  vocab: Record<string, SlotRole>;
-  /** 固定カード（表示用のケーシング済み）。語彙カードとダミーは生成時に足す */
-  cards: string[];
-  /** 正解には使わないダミーカード（語彙に依存しない） */
-  distractors: string[];
-  reply: string;
   replyEmoji: string;
 };
 
@@ -82,13 +84,18 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
     id: "like",
     prompt: "What do you like?",
     promptJa: "なにが すき？",
-    hintJa: "I like ... = わたしは ... が すき",
-    tokens: ["<subject>", "like", "<noun>"],
-    fixed: { subject: ["I"] },
-    vocab: { noun: "noun" },
-    cards: ["I", "like"],
+    hintJa: "I like ... = わたしは ... が すき / today は まえにも うしろにも おける",
+    cards: [
+      { text: "I", role: "SUBJ", required: true },
+      { text: "like", role: "VERB", required: true },
+      // 副詞は文頭にも文末にも置ける（Today I like apples. / I like apples today.）
+      { text: "today", role: "ADV" },
+    ],
+    vocab: { noun: "NOUN" },
     // 「I likes」のような 3 単現のまちがいを選べるようにする
-    distractors: ["likes"],
+    distractors: [{ text: "likes", role: "VERB_S" }],
+    chunkRules: [],
+    validSentenceRegex: "^(ADV-)?SUBJ-VERB-NOUN(-ADV)?$",
     reply: "I like it too!",
     replyEmoji: "💛",
   },
@@ -97,11 +104,16 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
     prompt: "What do you have?",
     promptJa: "なにを もっている？",
     hintJa: "I have ... = わたしは ... を もっている / an は 母音のまえ",
-    tokens: ["<subject>", "have", "<article>", "<noun>"],
-    fixed: { subject: ["I"], article: ["a", "an"] },
-    vocab: { noun: "noun" },
-    cards: ["I", "have", "a", "an"],
-    distractors: ["has"],
+    cards: [
+      { text: "I", role: "SUBJ", required: true },
+      { text: "have", role: "VERB", required: true },
+      { text: "a", role: "ART" },
+      { text: "an", role: "ART" },
+    ],
+    vocab: { noun: "NOUN" },
+    distractors: [{ text: "has", role: "VERB_S" }],
+    chunkRules: [{ pattern: "ART-NOUN", replaceWith: "NP" }],
+    validSentenceRegex: "^SUBJ-VERB-NP$",
     reply: "That's nice!",
     replyEmoji: "👍",
   },
@@ -110,11 +122,17 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
     prompt: "What do you want?",
     promptJa: "なにが ほしい？",
     hintJa: "Can I have ...? = ... を もらえますか",
-    tokens: ["can", "<subject>", "have", "<article>", "<noun>"],
-    fixed: { subject: ["I"], article: ["a", "an"] },
-    vocab: { noun: "noun" },
-    cards: ["Can", "I", "have", "a", "an"],
-    distractors: ["want"],
+    cards: [
+      { text: "Can", role: "MODAL", required: true },
+      { text: "I", role: "SUBJ", required: true },
+      { text: "have", role: "VERB", required: true },
+      { text: "a", role: "ART" },
+      { text: "an", role: "ART" },
+    ],
+    vocab: { noun: "NOUN" },
+    distractors: [{ text: "want", role: "VERB_X" }],
+    chunkRules: [{ pattern: "ART-NOUN", replaceWith: "NP" }],
+    validSentenceRegex: "^MODAL-SUBJ-VERB-NP$",
     reply: "Sure! Here you are.",
     replyEmoji: "🎁",
   },
@@ -123,11 +141,15 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
     prompt: "Where is it?",
     promptJa: "どこに ある？",
     hintJa: "Where is the ...? = ... は どこ？",
-    tokens: ["where", "is", "the", "<noun>"],
-    fixed: {},
-    vocab: { noun: "noun" },
-    cards: ["Where", "is", "the"],
-    distractors: ["a"],
+    cards: [
+      { text: "Where", role: "WH", required: true },
+      { text: "is", role: "BE", required: true },
+      { text: "the", role: "DET", required: true },
+    ],
+    vocab: { noun: "NOUN" },
+    distractors: [{ text: "a", role: "ART_X" }],
+    chunkRules: [{ pattern: "DET-NOUN", replaceWith: "NP" }],
+    validSentenceRegex: "^WH-BE-NP$",
     reply: "Found it!",
     replyEmoji: "🔍",
   },
@@ -136,11 +158,16 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
     prompt: "What is it like?",
     promptJa: "どんな かんじ？",
     hintJa: "This is a ... = これは ... です / an は 母音のまえ",
-    tokens: ["this", "is", "<article>", "<adj>", "<noun>"],
-    fixed: { article: ["a", "an"] },
-    vocab: { adj: "adjective", noun: "noun" },
-    cards: ["This", "is", "a", "an"],
-    distractors: ["the"],
+    cards: [
+      { text: "This", role: "DEM", required: true },
+      { text: "is", role: "BE", required: true },
+      { text: "a", role: "ART" },
+      { text: "an", role: "ART" },
+    ],
+    vocab: { adj: "ADJ", noun: "NOUN" },
+    distractors: [{ text: "the", role: "DET_X" }],
+    chunkRules: [{ pattern: "ART-ADJ-NOUN", replaceWith: "NP" }],
+    validSentenceRegex: "^DEM-BE-NP$",
     reply: "Wow, I see!",
     replyEmoji: "✨",
   },
@@ -293,19 +320,8 @@ export const SCENES: Scene[] = [
 /** 1 場面あたりのターン数（issue #90 の「4 ターン」） */
 export const TURNS_PER_SCENE = 4;
 
-const SLOT_RE = /^<([a-z0-9_]+)>$/;
-
-function slotName(token: string): string | null {
-  const match = SLOT_RE.exec(token);
-  return match ? match[1] : null;
-}
-
 function sortById<T extends { id: string }>(items: readonly T[]): T[] {
   return [...items].sort((a, b) => a.id.localeCompare(b.id));
-}
-
-function dedupe(words: readonly string[]): string[] {
-  return [...new Set(words)];
 }
 
 /** `count` 個を、`offset` から回転しながら重複なく選ぶ（決定的） */
@@ -359,11 +375,21 @@ export function generateTasks(
       const fillNouns = takeRotating(nounPool, template.vocab.noun ? 3 : 0, globalIndex);
       const fillAdjs = takeRotating(adjPool, template.vocab.adj ? 2 : 0, globalIndex);
 
-      const slots: Record<string, string[]> = { ...template.fixed };
-      if (template.vocab.noun) slots[template.vocab.noun] = nounPool.map((word) => word.en);
-      if (template.vocab.adj) slots[template.vocab.adj] = adjPool.map((word) => word.en);
-
       const id = `${scene.id}:${turnIndex}:${template.id}`;
+
+      const cards: WordItem[] = [];
+      const seen = new Set<string>();
+      const addCard = (text: string, role: string, required = false) => {
+        const key = text.trim().toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        cards.push({ id: `${id}:${cards.length}`, text, role, required });
+      };
+
+      for (const card of template.cards) addCard(card.text, card.role, card.required ?? false);
+      for (const noun of fillNouns) addCard(noun.en, template.vocab.noun ?? "NOUN");
+      for (const adj of fillAdjs) addCard(adj.en, template.vocab.adj ?? "ADJ");
+      for (const distractor of template.distractors) addCard(distractor.text, distractor.role);
 
       tasks.push({
         id,
@@ -373,13 +399,9 @@ export function generateTasks(
         prompt: template.prompt,
         promptJa: template.promptJa,
         hintJa: template.hintJa,
-        words: dedupe([
-          ...template.cards,
-          ...fillNouns.map((word) => word.en),
-          ...fillAdjs.map((word) => word.en),
-          ...template.distractors,
-        ]),
-        patterns: [{ id, tokens: template.tokens, slots }],
+        words: cards,
+        chunkRules: template.chunkRules,
+        validSentenceRegex: template.validSentenceRegex,
         reply: template.reply,
         replyEmoji: template.replyEmoji,
       });
