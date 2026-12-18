@@ -1,31 +1,109 @@
 /**
  * タッチ＆トーク絵本「おつかい」— issue #155 / #158
  *
- * 背景の挿絵（おみせの たな）の上に、商品の画像（白い背景を透明にした PNG）を
- * 重ねる。どの商品もタッチできて、タッチすると **その画像だけ** が少し大きくなり、
- * 英単語を読み上げる。正解（targetId）をタッチすると物語が進む（1 本道）。
+ * 7 ページの 1 本道。背景の挿絵（部屋・街・棚・レジカウンター）の上に、
+ * キャラクターや小物の画像（白い背景を透明にした PNG）を重ねる。
+ * どのモノもタッチできて、タッチすると **その画像だけ** が少し大きくなり、
+ * 英単語を読み上げる。正解（`targetId`）をタッチすると物語が進む。
+ *
+ * P1 部屋（ドア）→ P2 街（看板）→ P3 棚（Milk）→ P4 レジ（コイン）
+ * → P5 レジ（バッグ）→ P6 部屋（ドア）→ P7 部屋（ママ）
  *
  * `left` / `top` / `width` / `height` は背景（1280 x 800）に対するパーセント。
  * 画像の縦横比は PNG の実寸と一致させること（引き伸ばさない）。
- * 上段 = orange-juice / milk / jam / cereal、下段 = apples / bread / bananas / cheese。
- * 上段の棚の面は y≈316〜380、下段は y≈565〜640 なので、画像の下端（top + height）が
- * 棚の上面に乗る位置（上段 45.1% / 下段 77.4%）に合わせてある。
+ * 幅(%) = 画像の縦横比 × 高さ(%) × 0.625（800 / 1280）。
  */
 export const bookData = {
   id: "otukai",
   title: "おつかい",
   en: "The Errand",
   emoji: "🛒",
-  summary: "おみせの たなの たべものを タッチして、えいごの なまえを きいてみよう。",
+  summary: "バディが おみせまで ぎゅうにゅうを かいものに いく おはなし。",
   level: "pre-a1",
   pages: [
     {
       id: "page-1",
-      backgroundUrl: "/books/otukai/shelf.jpg",
+      backgroundUrl: "/books/otukai/room.jpg",
       audioUrl: "/audio/books/otukai/page-1.mp3",
-      englishText: "Can you find the milk? Tap the milk!",
-      japaneseText: "ぎゅうにゅうを さがして タッチしてね。",
-      prompt: "ぎゅうにゅうを タッチしてね！",
+      englishText: "Mom says, \"We need milk. Please go to the shop.\"",
+      japaneseText: "ママが「ぎゅうにゅうを かってきて」と いいます。",
+      prompt: "ドアを さわって、でかけよう！",
+      targetId: "door",
+      objects: [
+        {
+          id: "buddy",
+          word: "Buddy",
+          imageUrl: "/books/otukai/items/buddy.png",
+          left: 26,
+          top: 46,
+          width: 18.1,
+          height: 38,
+        },
+        {
+          id: "mom",
+          word: "Mom",
+          imageUrl: "/books/otukai/items/mom.png",
+          left: 46,
+          top: 40,
+          width: 13.17,
+          height: 44,
+        },
+        {
+          id: "door",
+          word: "Door",
+          imageUrl: "/books/otukai/items/door.png",
+          left: 67,
+          top: 22,
+          width: 22.37,
+          height: 56,
+        },
+      ],
+    },
+    {
+      id: "page-2",
+      backgroundUrl: "/books/otukai/street.jpg",
+      audioUrl: "/audio/books/otukai/page-2.mp3",
+      englishText: "Buddy walks down the street. He sees the shop.",
+      japaneseText: "バディが みちを あるくと、おみせが みえました。",
+      prompt: "かんばんを さわって、おみせに はいろう！",
+      targetId: "sign",
+      objects: [
+        {
+          id: "sign",
+          word: "Sign",
+          imageUrl: "/books/otukai/items/sign.png",
+          left: 4,
+          top: 64,
+          width: 16.9,
+          height: 30,
+        },
+        {
+          id: "buddy",
+          word: "Buddy",
+          imageUrl: "/books/otukai/items/buddy.png",
+          left: 56,
+          top: 56,
+          width: 17.15,
+          height: 36,
+        },
+        {
+          id: "bird",
+          word: "Bird",
+          imageUrl: "/books/otukai/items/bird.png",
+          left: 72,
+          top: 10,
+          width: 4.65,
+          height: 8,
+        },
+      ],
+    },
+    {
+      id: "page-3",
+      backgroundUrl: "/books/otukai/shelf.jpg",
+      audioUrl: "/audio/books/otukai/page-3.mp3",
+      englishText: "In the shop, Buddy sees many things. Can you find the milk?",
+      japaneseText: "おみせには いろいろな ものが あります。ぎゅうにゅうは どれかな？",
+      prompt: "ぎゅうにゅうを さわって！",
       targetId: "milk",
       objects: [
         {
@@ -99,6 +177,158 @@ export const bookData = {
           top: 54.88,
           width: 16.13,
           height: 22.5,
+        },
+      ],
+    },
+    {
+      id: "page-4",
+      backgroundUrl: "/books/otukai/counter.jpg",
+      audioUrl: "/audio/books/otukai/page-4.mp3",
+      englishText: "Buddy takes the milk. Now he pays the shopkeeper.",
+      japaneseText: "バディは ぎゅうにゅうを とりました。つぎは おかねを はらいます。",
+      prompt: "おかねを さわって、はらおう！",
+      targetId: "coin",
+      objects: [
+        {
+          id: "shopkeeper",
+          word: "Shopkeeper",
+          imageUrl: "/books/otukai/items/shopkeeper.png",
+          left: 43,
+          top: 29,
+          width: 21.29,
+          height: 45,
+        },
+        {
+          id: "milk",
+          word: "Milk",
+          imageUrl: "/books/otukai/items/milk.png",
+          left: 66,
+          top: 62,
+          width: 6,
+          height: 16,
+        },
+        {
+          id: "coin",
+          word: "Coin",
+          imageUrl: "/books/otukai/items/coin.png",
+          left: 76,
+          top: 69.35,
+          width: 9,
+          height: 8.65,
+        },
+      ],
+    },
+    {
+      id: "page-5",
+      backgroundUrl: "/books/otukai/counter.jpg",
+      audioUrl: "/audio/books/otukai/page-5.mp3",
+      englishText: "Buddy puts the milk in his bag. \"Thank you!\" he says.",
+      japaneseText: "バディは ぎゅうにゅうを バッグに いれます。「ありがとう！」",
+      prompt: "バッグを さわって、ぎゅうにゅうを いれよう！",
+      targetId: "bag",
+      objects: [
+        {
+          id: "shopkeeper",
+          word: "Shopkeeper",
+          imageUrl: "/books/otukai/items/shopkeeper.png",
+          left: 43,
+          top: 29,
+          width: 21.29,
+          height: 45,
+        },
+        {
+          id: "milk",
+          word: "Milk",
+          imageUrl: "/books/otukai/items/milk.png",
+          left: 66,
+          top: 62,
+          width: 6,
+          height: 16,
+        },
+        {
+          id: "bag",
+          word: "Bag",
+          imageUrl: "/books/otukai/items/bag.png",
+          left: 74,
+          top: 61,
+          width: 9.18,
+          height: 17,
+        },
+      ],
+    },
+    {
+      id: "page-6",
+      backgroundUrl: "/books/otukai/room.jpg",
+      audioUrl: "/audio/books/otukai/page-6.mp3",
+      englishText: "Buddy walks home with the milk.",
+      japaneseText: "バディは ぎゅうにゅうを もって おうちへ かえります。",
+      prompt: "おうちの ドアを さわって、ただいま！",
+      targetId: "door",
+      objects: [
+        {
+          id: "buddy",
+          word: "Buddy",
+          imageUrl: "/books/otukai/items/buddy.png",
+          left: 26,
+          top: 46,
+          width: 17.15,
+          height: 36,
+        },
+        {
+          id: "bag",
+          word: "Bag",
+          imageUrl: "/books/otukai/items/bag.png",
+          left: 46,
+          top: 68,
+          width: 8.64,
+          height: 16,
+        },
+        {
+          id: "door",
+          word: "Door",
+          imageUrl: "/books/otukai/items/door.png",
+          left: 67,
+          top: 22,
+          width: 22.37,
+          height: 56,
+        },
+      ],
+    },
+    {
+      id: "page-7",
+      backgroundUrl: "/books/otukai/room.jpg",
+      audioUrl: "/audio/books/otukai/page-7.mp3",
+      englishText: "Buddy gives the milk to Mom. \"Good job, Buddy!\" says Mom.",
+      japaneseText: "バディが ママに ぎゅうにゅうを わたすと、「よく できたね！」と いいます。",
+      prompt: "ママを さわって、おしまい！",
+      targetId: "mom",
+      objects: [
+        {
+          id: "buddy",
+          word: "Buddy",
+          imageUrl: "/books/otukai/items/buddy.png",
+          left: 24,
+          top: 48,
+          width: 18.1,
+          height: 38,
+        },
+        {
+          id: "mom",
+          word: "Mom",
+          imageUrl: "/books/otukai/items/mom.png",
+          left: 45,
+          top: 44,
+          width: 11.98,
+          height: 40,
+        },
+        {
+          id: "milk",
+          word: "Milk",
+          imageUrl: "/books/otukai/items/milk.png",
+          left: 8,
+          top: 74,
+          width: 4.125,
+          height: 11,
         },
       ],
     },
