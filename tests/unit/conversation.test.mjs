@@ -7,7 +7,7 @@ import {
   SCENES,
   TURNS_PER_SCENE,
 } from "../../src/lib/conversation.ts";
-import { GrammarChecker } from "../../src/lib/grammar/GrammarChecker.ts";
+import { validateSentence } from "../../src/lib/grammar/sentence-validation.ts";
 
 /**
  * 定型フレーズ／ミニ会話の生成 — issue #90
@@ -94,32 +94,56 @@ describe("conversation 生成 (issue #90)", () => {
     }
   });
 
+  /** テキストからカードを引く（生成タスクは WordItem の配列を持つ） */
+  function card(task, text) {
+    const found = task.words.find((word) => word.text === text);
+    assert.ok(found, `${task.id} に「${text}」のカードがない`);
+    return found;
+  }
+
+  function judge(task, texts) {
+    return validateSentence(texts.map((text) => card(task, text)), task);
+  }
+
   test("「I likes」は正解にならない（3 単現のダミー）", () => {
     const task = findTask(generateTasks(pool()), "classroom:0:like");
     assert.ok(task);
-    assert.ok(task.words.includes("likes"), "「likes」のダミーカードがある");
-    const checker = new GrammarChecker(task.patterns);
-    assert.equal(checker.check(["I", "likes", "book"]).ok, false);
+    assert.ok(task.words.some((word) => word.text === "likes"), "「likes」のダミーカードがある");
+    const noun = task.words.find((word) => word.role === "NOUN").text;
+    assert.equal(judge(task, ["I", "likes", noun]).isCorrect, false);
   });
 
   test("語彙スロットで複数の正解を許容する", () => {
     const task = findTask(generateTasks(pool()), "classroom:0:like");
-    const checker = new GrammarChecker(task.patterns);
-    assert.equal(checker.check(["I", "like", "book"]).ok, true);
-    assert.equal(checker.check(["I", "like", "pen"]).ok, true);
-    assert.equal(checker.check(["I", "like", "bed"]).ok, true);
+    const nouns = task.words.filter((word) => word.role === "NOUN").map((word) => word.text);
+    assert.ok(nouns.length >= 2, "名詞カードが複数ある");
+    for (const noun of nouns.slice(0, 3)) {
+      assert.equal(judge(task, ["I", "like", noun]).isCorrect, true, `I like ${noun}`);
+    }
   });
 
-  test("a / an の使い分けが文法エラーになる（#14 の GrammarChecker 再利用）", () => {
+  test("副詞 today は文頭でも文末でも正解（#170 の別語順）", () => {
+    const task = findTask(generateTasks(pool()), "classroom:0:like");
+    const noun = task.words.find((word) => word.role === "NOUN").text;
+    assert.equal(judge(task, ["I", "like", noun, "today"]).isCorrect, true);
+    assert.equal(judge(task, ["today", "I", "like", noun]).isCorrect, true);
+    assert.equal(judge(task, ["I", "like", "today", noun]).isCorrect, false);
+  });
+
+  test("a / an の使い分けが文法エラーになる", () => {
     const task = findTask(generateTasks(pool()), "restaurant:2:have");
-    const checker = new GrammarChecker(task.patterns);
+    const nouns = task.words.filter((word) => word.role === "NOUN").map((word) => word.text);
+    const vowelNoun = nouns.find((noun) => /^[aeiou]/i.test(noun));
+    const consonantNoun = nouns.find((noun) => !/^[aeiou]/i.test(noun));
+    assert.ok(vowelNoun && consonantNoun, "母音始まり・子音始まりの名詞カードがある");
 
-    const bad = checker.check(["I", "have", "a", "apple"]);
-    assert.equal(bad.ok, false);
-    assert.equal(bad.issue?.rule, "article");
+    const bad = judge(task, ["I", "have", "a", vowelNoun]);
+    assert.equal(bad.isCorrect, false);
+    assert.equal(bad.verdict, "grammar");
+    assert.match(bad.detail ?? "", /an/);
 
-    assert.equal(checker.check(["I", "have", "an", "apple"]).ok, true);
-    assert.equal(checker.check(["I", "have", "a", "cake"]).ok, true);
+    assert.equal(judge(task, ["I", "have", "an", vowelNoun]).isCorrect, true);
+    assert.equal(judge(task, ["I", "have", "a", consonantNoun]).isCorrect, true);
   });
 
   test("語彙を増やすと正解になりうる文が増える（コード変更なし）", () => {
@@ -129,9 +153,12 @@ describe("conversation 生成 (issue #90)", () => {
       "store:1:like",
     );
 
-    const smallNouns = small.patterns[0].slots.noun;
-    const largeNouns = large.patterns[0].slots.noun;
-    assert.ok(largeNouns.length > smallNouns.length);
-    assert.ok(largeNouns.includes("banana"));
+    assert.equal(small.words.some((word) => word.text === "banana"), false);
+    assert.ok(large.words.some((word) => word.text === "banana"));
+
+    const banana = large.words.find((word) => word.text === "banana");
+    const i = large.words.find((word) => word.text === "I");
+    const like = large.words.find((word) => word.text === "like");
+    assert.equal(validateSentence([i, like, banana], large).isCorrect, true);
   });
 });
