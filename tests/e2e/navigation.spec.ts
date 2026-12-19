@@ -18,7 +18,9 @@ import { expect, test } from "@playwright/test";
 test.describe("発音練習への導線", () => {
   test("ホームから入ると文書ごと読み込み直す (クライアント遷移ではない)", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator('a[href="/pronunciation"]').first()).toBeVisible();
+    /* iPhone ではヘッダーのナビが畳まれるので、見えているリンク (ホームのカード等) を使う */
+    const entry = page.locator('a[href="/pronunciation"]:visible').first();
+    await expect(entry).toBeVisible();
 
     const documentRequest = page.waitForRequest(
       (request) =>
@@ -28,7 +30,7 @@ test.describe("発音練習への導線", () => {
       { timeout: 10_000 },
     );
 
-    await page.locator('a[href="/pronunciation"]').first().click();
+    await entry.click();
     await documentRequest;
   });
 });
