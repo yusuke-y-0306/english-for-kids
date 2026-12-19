@@ -56,10 +56,14 @@ object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';
   `'unsafe-eval'` は CSP を大きく弱めるので、**許可するのはこの 2 経路だけ**に絞り、
   `npm run headers:check` でページ側と Worker 側の両方を固定している。
   エンジンを使う画面 (`WasmWarmup`) もこのページにだけ置く。
-- **クライアント遷移では文書の CSP は変わらない** (`next/link`)。遷移元のページに
-  `'unsafe-eval'` が無ければ、`/pronunciation` の文書も eval 不可のままになる。
-  いまはエンジンが文書コンテキストで eval を使わないので動いているが、使うように
-  なったらこの導線は full reload (`<a>`) にする必要がある。
+- **クライアント遷移では文書の CSP は変わらない** (`next/link`)。CSP は文書ごとに固定で、
+  `'unsafe-eval'` はレスポンスヘッダにしか付かない。遷移元のページに無ければ、
+  `/pronunciation` の文書も eval 不可のまま残り、**エンジンの初期化 (`new Function`) が
+  EvalError で落ちる** (2026-12-19 の実機報告 — 画面には「エンジンを かくにん中…」の
+  まま赤いエラー)。そのため発音練習へのリンクは `AppLink`
+  (`src/lib/security/navigation.ts`) が **full reload (`<a>`)** する。さらに保険として
+  `EvalGuard` が、eval 不可の文書に当たったとき同じ URL を 1 回だけ読み込み直す
+  (戻る/進む・bfcache 用。連続 reload しない)。
 - **`connect-src` が「音声もテキストも外部に送っていない」ことの機械的な証明**になる
   (issue #2 レビュー 高-3)。唯一の外部オリジンはモデル配信元で、しかも
   **モデルのディレクトリまで**絞ってある。値は `src/lib/speech/model-origin.ts` と

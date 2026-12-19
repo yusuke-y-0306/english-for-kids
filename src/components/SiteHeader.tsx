@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AppLink from "@/components/AppLink";
 import MobileMenu from "@/components/MobileMenu";
 import { PRIMARY_NAV } from "@/components/SiteNav";
 import UserChip from "@/components/UserChip";
@@ -33,7 +34,7 @@ export default function SiteHeader() {
 
           <nav className="ml-auto flex items-center gap-1 max-ipad:hidden" aria-label="メインメニュー">
             {PRIMARY_NAV.map((item) => (
-              <Link
+              <AppLink
                 key={item.href}
                 href={item.href}
                 className={cn(
@@ -42,7 +43,7 @@ export default function SiteHeader() {
                 )}
               >
                 {item.label}
-              </Link>
+              </AppLink>
             ))}
             <LinkButton href="/#menu" size="md" className="ml-1 shrink-0 whitespace-nowrap">
               あそぶ

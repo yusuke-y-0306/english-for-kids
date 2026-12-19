@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import AppLink from "@/components/AppLink";
 import { ALL_NAV } from "@/components/SiteNav";
 
 /**
@@ -63,12 +63,12 @@ export default function MobileMenu() {
             <ul className="grid grid-cols-2 gap-2">
               {ALL_NAV.map((item) => (
                 <li key={item.href}>
-                  <Link
+                  <AppLink
                     href={item.href}
                     className="flex min-h-14 items-center justify-center rounded-2xl bg-surface-muted px-2 text-center text-kid-label font-extrabold text-ink transition active:translate-y-0.5"
                   >
                     {item.label}
-                  </Link>
+                  </AppLink>
                 </li>
               ))}
             </ul>

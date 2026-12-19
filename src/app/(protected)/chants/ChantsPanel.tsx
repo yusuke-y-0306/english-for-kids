@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import AppLink from "@/components/AppLink";
 import { MuteToggle } from "@/components/audio/MuteToggle";
 import {
   pauseChantPlayback,
@@ -366,12 +367,12 @@ export default function ChantsPanel() {
                 </p>
 
                 {practice ? (
-                  <Link
+                  <AppLink
                     href={`/pronunciation?word=${encodeURIComponent(practice)}`}
                     className="mt-0.5 shrink-0 rounded-full border-2 border-[#ffc9d9] bg-[#ffeaf1] px-2.5 py-1.5 text-kid-caption font-extrabold whitespace-nowrap text-[#b03a63] transition hover:-translate-y-0.5"
                   >
                     🎤 いう
-                  </Link>
+                  </AppLink>
                 ) : null}
               </div>
               <p className="mt-1 pl-11 text-kid-label font-bold text-ink-muted">{line.ja}</p>
