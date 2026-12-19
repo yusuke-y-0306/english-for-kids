@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AppLink from "@/components/AppLink";
 import HeroScene from "@/components/HeroScene";
 import SiteHeader from "@/components/SiteHeader";
 import FeatureIcon, { type FeatureIconName } from "@/components/FeatureIcon";
@@ -311,12 +312,12 @@ export default async function Home() {
               return (
                 <li key={f.title} className="anim-pop" style={{ animationDelay: `${i * 70}ms` }}>
                   {f.href ? (
-                    <Link
+                    <AppLink
                       href={f.href}
                       className={`${base} hover:-translate-y-1.5 hover:shadow-[0_16px_30px_rgba(122,104,87,0.22)]`}
                     >
                       {inner}
-                    </Link>
+                    </AppLink>
                   ) : (
                     <div className={base}>{inner}</div>
                   )}
