@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: セキュリティ上の問題（公開 issue に書かない）
+    url: https://github.com/yusuke-y-0306/english-for-kids/security/advisories/new
+    about: 脆弱性・認証まわりの問題は、公開 issue ではなく管理者へ非公開で報告してください。
+  - name: コントリビュートの方針
+    url: https://github.com/yusuke-y-0306/english-for-kids/blob/main/CONTRIBUTING.md
+    about: 外部からの Pull Request は受け付けていません。Issue での報告は歓迎します。

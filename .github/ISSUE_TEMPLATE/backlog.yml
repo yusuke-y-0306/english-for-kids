@@ -1,0 +1,95 @@
+name: "Backlog（機能追加・改善タスク）"
+description: "新機能・改善の作業単位。着手できる粒度まで分解して書く"
+title: "[Backlog] "
+labels: ["backlog", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        1 Issue = 1 つの作業単位。「どこを、どう変えて、どうなったら完了か」が
+        第三者のエージェントでも読み取れる状態を目指します。
+
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景・課題
+      description: 誰が、どの場面で、何に困っているか。なぜ今やるのか。
+      placeholder: 例）子どもが単語を並べ替える問題で、曖昧な問いだと正解パターンが限定的すぎて納得感がない
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: やること
+      description: 箇条書き。変更する画面・ファイル・データが分かる粒度で。
+      placeholder: |
+        - 正解判定を「文法的に独立した複数パターン」で受け付ける
+        - 判定ロジックの単体テストを追加する
+        - 出題文を具体的な問いに差し替える
+    validations:
+      required: true
+
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: やらないこと（スコープ外）
+      description: 混ぜない方がよい関連作業を明記する。無ければ「なし」。
+      placeholder: 例）クイズの出題UIの刷新（別 Issue）
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 領域
+      options:
+        - UI（画面・部品・レイアウト）
+        - コンテンツ（語彙・サイトワード・フォニックス・チャンツ・えほん）
+        - コード（画面・API・判定ロジック）
+        - 認証・セキュリティ
+        - データ移行・互換性
+        - その他
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了条件
+      description: チェックリストで。検証可能な形で書く。
+      value: |
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: verify
+    attributes:
+      label: 検証方法
+      description: 実行するコマンド、確認する画面。内容によって変えてよい。
+      value: |
+        ```bash
+        npm run verify:fast
+        ```
+    validations:
+      required: true
+
+  - type: dropdown
+    id: size
+    attributes:
+      label: 見積もり規模
+      options:
+        - 小（〜半日）
+        - 中（1〜2日）
+        - 大（3日以上）
+        - 未定
+    validations:
+      required: true
+
+  - type: textarea
+    id: refs
+    attributes:
+      label: 関連 Issue・参考リンク
+      description: 元になった会話・PR・ドキュメント。
+      placeholder: 例）関連 #92 / docs/ui-system.md

@@ -1,0 +1,66 @@
+name: "Documentation（ドキュメント）"
+description: "docs/ や README の誤り・古い記述・不足を直す"
+title: "[Docs] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ドキュメントの Issue は「どこが」「実装とどうズレているか」が命です。
+        根拠のファイル・行・コミットを添えてください。
+
+  - type: input
+    id: target
+    attributes:
+      label: 対象ドキュメント
+      description: ファイルパス、またはセクション名。
+      placeholder: 例）docs/ui-system.md / README.md / docs/content-review.md
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 問題の種類
+      options:
+        - 誤り（内容が間違っている）
+        - 古い・実装と不一致
+        - 不足（書き足しが必要）
+        - 構成・読みにくさ
+        - リンク切れ・表記ゆれ
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 現状の問題
+      description: どこに何が書かれていて、何がどう違うか。根拠（ファイル・行・PR）を添える。
+      placeholder: 例）docs/ui-system.md のタップ領域の記述が 40px になっているが、実装と PR #160 の基準は 44px
+    validations:
+      required: true
+
+  - type: textarea
+    id: fix
+    attributes:
+      label: 修正内容
+      description: どう書き換えるか。案でよい。
+      placeholder: 例）「44px 以上」に統一し、例外があれば注記する
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了条件
+      value: |
+        - [ ] 実装/最新の運用と一致している
+        - [ ] 関連ドキュメントからのリンク切れがない
+    validations:
+      required: true
+
+  - type: textarea
+    id: refs
+    attributes:
+      label: 関連 Issue・PR・ファイル
+      placeholder: 例）#148 / src/components/Chip.tsx
