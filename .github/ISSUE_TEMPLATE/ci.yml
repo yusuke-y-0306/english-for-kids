@@ -1,0 +1,91 @@
+name: "CI/CD（ビルド・テスト・デプロイ）"
+description: "ワークフロー・テスト・デプロイ手順の不具合や改善"
+title: "[CI] "
+labels: ["ci", "backlog"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        CI/CD の変更は「開発者の手元」と「本番」の両方に影響します。
+        失敗時の影響と検証方法を必ず書いてください。
+
+  - type: dropdown
+    id: target
+    attributes:
+      label: 対象
+      options:
+        - CI（.github/workflows/ci.yml）
+        - デプロイ（.github/workflows/deploy.yml）
+        - サイト URL 通知（.github/workflows/site-url.yml）
+        - 外部 PR ガード（no-external-prs.yml）
+        - テスト（test:unit / test:api / test:e2e）
+        - ローカル検証（scripts/verify.mjs、verify:fast）
+        - ビルド・依存・セキュリティヘッダ
+        - その他
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 現状と問題
+      description: どのジョブ・ステップで、何が困っているか。ログや失敗例を添える。
+      placeholder: 例）e2e が 10 分超でタイムアウトし、PR が止まる
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待する挙動・改善内容
+      description: 変更後にどうなるべきか。
+      placeholder: 例）e2e を shard 分割して 4 分以内に収める
+    validations:
+      required: true
+
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: 緊急度
+      options:
+        - 本番・リリースに影響している
+        - 開発が止まる（マージできない）
+        - 改善要望（今は回避策あり）
+    validations:
+      required: true
+
+  - type: textarea
+    id: verify
+    attributes:
+      label: 検証方法
+      description: どう確認するか。手元で再現する手順、確認するワークフロー。
+      value: |
+        1.
+    validations:
+      required: true
+
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了条件
+      value: |
+        - [ ] 該当ワークフローが green
+        - [ ] 失敗時の挙動（通知・ロールバック）を確認した
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: 安全性の確認
+      options:
+        - label: 秘密情報（トークン・キー・パスワード）を本文に含めていない
+          required: true
+        - label: 本番影響がある場合、切り戻し手順を書いた
+          required: false
+
+  - type: textarea
+    id: refs
+    attributes:
+      label: 関連 Issue・PR・ログ
+      placeholder: 例）#160 / 失敗した run の URL

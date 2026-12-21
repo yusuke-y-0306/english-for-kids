@@ -1,0 +1,87 @@
+name: "Bug（不具合）"
+description: "期待と違う動き・エラー・表示崩れの報告"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        再現手順は「第三者がその手順だけで同じ結果になる」粒度で書いてください。
+        原因の見当がついていれば、最後の「調査メモ」に書くと着手が早くなります。
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 何が起きているか
+      description: 1〜3 行で。どの画面・機能で、何が起きたか。
+      placeholder: 例）単語クイズで「What is it like?」の判定が、正しい英文でも不正解になる
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      description: 上から順に。可能なら回数・入力値・選択肢まで具体的に。
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待する挙動
+      placeholder: 例）文法的に正しい答えなら正解になる
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 実際の挙動
+      description: エラーメッセージ、ログ、スクリーンショットがあれば貼る。
+      placeholder: 例）「What is it like?」のみ入力すると常に不正解。コンソールにエラーなし
+    validations:
+      required: true
+
+  - type: textarea
+    id: env
+    attributes:
+      label: 環境
+      description: 端末・OS・ブラウザ・確認した版（コミット SHA やデプロイ URL）。
+      placeholder: |
+        例）iPhone 15 / Safari / main@f5ff775（本番）
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 影響の大きさ
+      options:
+        - 学習が進められない（クイズ・発音などが完了できない）
+        - 一部の画面・操作で困る
+        - 見た目のみ（機能は使える）
+        - 稀なケース・回避策あり
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 調査メモ（任意）
+      description: 原因の見当、関連するファイル・PR・Issue。
+      placeholder: 例）src/lib/quiz/judge.ts の正解判定が固定候補のみ。関連 #174
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 確認したこと
+      options:
+        - label: 既存の Issue に同じものが無いか検索した
+          required: true
+        - label: 再現手順を一度、自分の手元でも試した
+          required: false
