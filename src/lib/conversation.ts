@@ -146,8 +146,10 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
   },
   {
     id: "where",
-    prompt: "Where is it?",
-    promptJa: "どこに ある？",
+    // 子供が組み立てるのは「Where is the ...?」という質問。
+    // 「Where is it?」と聞き返すだけでは答えにならないため、質問を促す形にする。
+    prompt: "Ask me where it is.",
+    promptJa: "どこに あるか きいてみて",
     hintJa: "Where is the ...? = ... は どこ？",
     cards: [
       { text: "Where", role: "WH", required: true },
@@ -156,10 +158,11 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
     ],
     vocab: { noun: "NOUN" },
     distractors: [{ text: "a", role: "ART_X" }],
+    referenceNoun: true,
     chunkRules: [{ pattern: "DET-NOUN", replaceWith: "NP" }],
     validSentenceRegex: "^WH-BE-NP$",
-    reply: "Found it!",
-    replyEmoji: "🔍",
+    reply: "Over there!",
+    replyEmoji: "👉",
   },
   {
     id: "describe",
