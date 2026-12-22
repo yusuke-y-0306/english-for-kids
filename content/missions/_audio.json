@@ -1,0 +1,65 @@
+{
+  "en": {
+    "voice": "en-US-JennyNeural",
+    "rate": "-15%",
+    "pitch": "+15Hz"
+  },
+  "ja": {
+    "voice": "ja-JP-NanamiNeural",
+    "rate": "-5%",
+    "pitch": "+10Hz"
+  },
+  "missions": {
+    "otukai": {
+      "steps": {
+        "step-1": {
+          "src": "/audio/missions/otukai/step-1.mp3",
+          "durationMs": 2523,
+          "text": "I'd like some milk, please."
+        },
+        "step-2": {
+          "src": "/audio/missions/otukai/step-2.mp3",
+          "durationMs": 2479,
+          "text": "Can I have some bread, please?"
+        },
+        "step-3": {
+          "src": "/audio/missions/otukai/step-3.mp3",
+          "durationMs": 2612,
+          "text": "I'd like some apples, please."
+        },
+        "step-4": {
+          "src": "/audio/missions/otukai/step-4.mp3",
+          "durationMs": 2656,
+          "text": "Can I have some bananas, please?"
+        }
+      },
+      "buddy": {
+        "intro": {
+          "src": "/audio/missions/otukai/buddy-intro.mp3",
+          "durationMs": 2226,
+          "text": "おみせの おてつだい しよう！"
+        },
+        "ask": {
+          "src": "/audio/missions/otukai/buddy-ask.mp3",
+          "durationMs": 1266,
+          "text": "どれ かな？"
+        },
+        "correct": {
+          "src": "/audio/missions/otukai/buddy-correct.mp3",
+          "durationMs": 1253,
+          "text": "やったね！"
+        },
+        "wrong": {
+          "src": "/audio/missions/otukai/buddy-wrong.mp3",
+          "durationMs": 2834,
+          "text": "おしい！ こっちだよ"
+        },
+        "end": {
+          "src": "/audio/missions/otukai/buddy-end.mp3",
+          "durationMs": 1397,
+          "text": "がんばったね！"
+        }
+      }
+    }
+  }
+}

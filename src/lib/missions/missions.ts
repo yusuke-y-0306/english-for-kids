@@ -1,0 +1,19 @@
+import { missionData as otukai } from "../../../content/missions/otukai.ts";
+import { buildMissions, type Mission, type MissionSource } from "./mission.ts";
+
+/**
+ * ミッションの一覧 — issue #177
+ *
+ * 追加したらこの配列に 1 行足すこと（`npm run missions:check` と
+ * `tests/unit/missions.test.mjs` がディレクトリとの一致を検査する）。
+ */
+export const missionSources: MissionSource[] = [
+  { path: "content/missions/otukai.ts", data: otukai },
+];
+
+export const missions: Mission[] = buildMissions(missionSources);
+
+/** ID からミッションを引く。無ければ null */
+export function findMission(id: string): Mission | null {
+  return missions.find((mission) => mission.id === id) ?? null;
+}
