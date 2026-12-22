@@ -148,9 +148,10 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
   {
     id: "where",
     // 子供が組み立てるのは「Where is the ...?」という質問。
-    // 何が見えているかを伝えると、自然に「どこ？」と聞き返す流れになる。
-    prompt: "I see the {noun}.",
-    promptJa: "{nounJa}が みえるよ",
+    // 「見えない／見つからない」と伝えると、自然に「どこ？」と聞き返す流れになる。
+    // （「見える」だと、見えているのに場所を聞くのは筋が通らない）
+    prompt: "I can't find the {noun}.",
+    promptJa: "{nounJa}が みつからないよ",
     hintJa: "Where is the ...? = ... は どこ？",
     cards: [
       { text: "Where", role: "WH", required: true },
