@@ -257,10 +257,10 @@ describe("where テンプレート (issue #174)", () => {
     return validateSentence(texts.map((text) => card(t, text)), t);
   }
 
-  test("「I can't find the ... .」と伝えると「Where is the ... ?」と聞き返す流れ", () => {
+  test("「Shall we look for the ... ?」と聞かれて「Where is the ... ?」と聞き返す流れ", () => {
     const t = task("classroom:2:where");
-    assert.equal(t.prompt, "I can't find the door.");
-    assert.equal(t.promptJa, "doorが みつからないよ");
+    assert.equal(t.prompt, "Shall we look for the door?");
+    assert.equal(t.promptJa, "doorを さがそうか？");
     assert.equal(t.promptEmoji, undefined);
   });
 

@@ -148,10 +148,10 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
   {
     id: "where",
     // 子供が組み立てるのは「Where is the ...?」という質問。
-    // 「見えない／見つからない」と伝えると、自然に「どこ？」と聞き返す流れになる。
-    // （「見える」だと、見えているのに場所を聞くのは筋が通らない）
-    prompt: "I can't find the {noun}.",
-    promptJa: "{nounJa}が みつからないよ",
+    // 相手の発言は「回答が必要だと明確な質問」にする（#174）。
+    // 「さがそうか？」と聞かれて「どこ？」と聞き返すのは自然な流れ。
+    prompt: "Shall we look for the {noun}?",
+    promptJa: "{nounJa}を さがそうか？",
     hintJa: "Where is the ...? = ... は どこ？",
     cards: [
       { text: "Where", role: "WH", required: true },
@@ -200,6 +200,8 @@ type Turn = {
   nouns: string[];
   /** 形容詞を引くカテゴリ id（describe 用） */
   adjectives?: string[];
+  /** 語彙スロットから外す英単語（さがしもの に ならない ことば など） */
+  exclude?: string[];
 };
 
 type Scene = {
@@ -269,10 +271,10 @@ export const SCENES: Scene[] = [
     speaker: "Lily",
     speakerEmoji: "🧒",
     turns: [
-      { template: "where", nouns: ["weather"] },
+      { template: "where", nouns: ["weather"], exclude: ["sky", "rain", "wind"] },
       { template: "like", nouns: ["weather"] },
       { template: "describe", nouns: ["weather"], adjectives: ["adjectives", "colors"] },
-      { template: "where", nouns: ["weather"] },
+      { template: "where", nouns: ["weather"], exclude: ["sky", "rain", "wind"] },
     ],
   },
   {
@@ -386,7 +388,10 @@ export function generateTasks(
       if (!template) throw new Error(`unknown template "${turn.template}"`);
 
       const globalIndex = sceneIndex * TURNS_PER_SCENE + turnIndex;
-      const nounPool = filterByCategories(nouns, turn.nouns);
+      const excluded = new Set((turn.exclude ?? []).map((en) => en.toLowerCase()));
+      const nounPool = filterByCategories(nouns, turn.nouns).filter(
+        (word) => !excluded.has(word.en.toLowerCase()),
+      );
       const adjPool = turn.adjectives
         ? filterByCategories(adjectives, turn.adjectives)
         : adjectives;
