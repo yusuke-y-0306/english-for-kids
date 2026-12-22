@@ -44,6 +44,12 @@ type PhraseTemplate = {
   vocab: { noun?: string; adj?: string };
   /** 正解には使わないダミーカード（役割を変えて文型に合わなくする） */
   distractors: CardSpec[];
+  /**
+   * 語彙スロットの先頭の名詞を「指しているもの」として扱う。
+   * 問いの絵文字（promptEmoji）に出し、その名詞カードを必須にする。
+   * 「What is this?」のように指示語で聞く質問に、指すものを添えるために使う。
+   */
+  referenceNoun?: boolean;
   /** role を "-" で連結した列に適用する句の圧縮ルール（定義順） */
   chunkRules: ChunkRule[];
   /** 圧縮後のタグ列にマッチさせる文型 */
@@ -63,6 +69,8 @@ export type GeneratedTask = {
   scene: string;
   /** 相手の発言（英語） */
   prompt: string;
+  /** 問いが指しているものの絵文字（describe の「What is this?」など） */
+  promptEmoji?: string;
   /** 相手の発言のやさしい日本語 */
   promptJa: string;
   /** ヒント（単語の意味など） */
@@ -138,8 +146,10 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
   },
   {
     id: "where",
-    prompt: "Where is it?",
-    promptJa: "どこに ある？",
+    // 子供が組み立てるのは「Where is the ...?」という質問。
+    // 「Where is it?」と聞き返すだけでは答えにならないため、質問を促す形にする。
+    prompt: "Ask me where it is.",
+    promptJa: "どこに あるか きいてみて",
     hintJa: "Where is the ...? = ... は どこ？",
     cards: [
       { text: "Where", role: "WH", required: true },
@@ -148,15 +158,16 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
     ],
     vocab: { noun: "NOUN" },
     distractors: [{ text: "a", role: "ART_X" }],
+    referenceNoun: true,
     chunkRules: [{ pattern: "DET-NOUN", replaceWith: "NP" }],
     validSentenceRegex: "^WH-BE-NP$",
-    reply: "Found it!",
-    replyEmoji: "🔍",
+    reply: "Over there!",
+    replyEmoji: "👉",
   },
   {
     id: "describe",
-    prompt: "What is it like?",
-    promptJa: "どんな かんじ？",
+    prompt: "What is this?",
+    promptJa: "これは なに？",
     hintJa: "This is a ... = これは ... です / an は 母音のまえ",
     cards: [
       { text: "This", role: "DEM", required: true },
@@ -166,7 +177,13 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
     ],
     vocab: { adj: "ADJ", noun: "NOUN" },
     distractors: [{ text: "the", role: "DET_X" }],
-    chunkRules: [{ pattern: "ART-ADJ-NOUN", replaceWith: "NP" }],
+    referenceNoun: true,
+    // 形容詞は 0〜2 個のどれでも正解（This is a school. / a big school. / a big red school.）
+    chunkRules: [
+      { pattern: "ART-ADJ-ADJ-NOUN", replaceWith: "NP" },
+      { pattern: "ART-ADJ-NOUN", replaceWith: "NP" },
+      { pattern: "ART-NOUN", replaceWith: "NP" },
+    ],
     validSentenceRegex: "^DEM-BE-NP$",
     reply: "Wow, I see!",
     replyEmoji: "✨",
@@ -376,6 +393,8 @@ export function generateTasks(
       const fillAdjs = takeRotating(adjPool, template.vocab.adj ? 2 : 0, globalIndex);
 
       const id = `${scene.id}:${turnIndex}:${template.id}`;
+      // 指示語の問いに指すものを添えるテンプレートでは、先頭の名詞を必須にする
+      const referenceNoun = template.referenceNoun ? fillNouns[0] : undefined;
 
       const cards: WordItem[] = [];
       const seen = new Set<string>();
@@ -387,7 +406,9 @@ export function generateTasks(
       };
 
       for (const card of template.cards) addCard(card.text, card.role, card.required ?? false);
-      for (const noun of fillNouns) addCard(noun.en, template.vocab.noun ?? "NOUN");
+      fillNouns.forEach((noun, index) => {
+        addCard(noun.en, template.vocab.noun ?? "NOUN", referenceNoun !== undefined && index === 0);
+      });
       for (const adj of fillAdjs) addCard(adj.en, template.vocab.adj ?? "ADJ");
       for (const distractor of template.distractors) addCard(distractor.text, distractor.role);
 
@@ -397,6 +418,7 @@ export function generateTasks(
         speaker: scene.speaker,
         scene: scene.emoji,
         prompt: template.prompt,
+        promptEmoji: referenceNoun?.emoji,
         promptJa: template.promptJa,
         hintJa: template.hintJa,
         words: cards,
