@@ -203,9 +203,19 @@ function TaskCard({
         {result?.verdict === "correct" && (
           <div className="mt-3 rounded-[22px] border-4 border-white bg-[#eef7e2] p-4 text-center shadow-[0_6px_16px_rgba(122,104,87,0.12)]">
             <p className="text-xl font-extrabold text-[#38702f]">✅ せいかい！</p>
-            <p className="mt-2 text-base font-bold text-ink">
-              {task.replyEmoji} {task.speaker}: “{task.reply}”
-            </p>
+            {task.buildQuestion ? (
+              /* 質問を作る問題は、質問 → 答え の順で会話が完成して見えるようにする */
+              <div className="mt-2 text-base font-bold text-ink">
+                <p>あなた: “{placed.map((i) => task.words[i].text).join(" ")}”</p>
+                <p className="mt-1">
+                  {task.emoji} {task.speaker}: “{task.prompt}”
+                </p>
+              </div>
+            ) : (
+              <p className="mt-2 text-base font-bold text-ink">
+                {task.replyEmoji} {task.speaker}: “{task.reply}”
+              </p>
+            )}
             {attempts === 0 && (
               <p className="mt-1 text-sm font-extrabold text-[#38702f]">
                 ⭐ ノーミス！
