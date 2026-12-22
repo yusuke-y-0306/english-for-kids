@@ -257,11 +257,11 @@ describe("where テンプレート (issue #174)", () => {
     return validateSentence(texts.map((text) => card(t, text)), t);
   }
 
-  test("質問を促す問い（Ask me where it is.）で、指しているものの絵文字が付く", () => {
+  test("「I see the ... .」と伝えると「Where is the ... ?」と聞き返す流れ", () => {
     const t = task("classroom:2:where");
-    assert.equal(t.prompt, "Ask me where it is.");
-    assert.equal(t.promptJa, "どこに あるか きいてみて");
-    assert.equal(t.promptEmoji, "🟦");
+    assert.equal(t.prompt, "I see the door.");
+    assert.equal(t.promptJa, "doorが みえるよ");
+    assert.equal(t.promptEmoji, undefined);
   });
 
   test("Where is the ...? が正解", () => {

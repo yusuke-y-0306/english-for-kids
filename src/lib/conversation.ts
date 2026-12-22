@@ -46,10 +46,11 @@ type PhraseTemplate = {
   distractors: CardSpec[];
   /**
    * 語彙スロットの先頭の名詞を「指しているもの」として扱う。
-   * 問いの絵文字（promptEmoji）に出し、その名詞カードを必須にする。
-   * 「What is this?」のように指示語で聞く質問に、指すものを添えるために使う。
+   * その名詞カードを必須にし、prompt / promptJa の `{noun}` / `{nounJa}` を置き換える。
    */
   referenceNoun?: boolean;
+  /** 指している名詞の絵文字を問い（promptEmoji）に出す */
+  showReferenceEmoji?: boolean;
   /** role を "-" で連結した列に適用する句の圧縮ルール（定義順） */
   chunkRules: ChunkRule[];
   /** 圧縮後のタグ列にマッチさせる文型 */
@@ -147,9 +148,9 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
   {
     id: "where",
     // 子供が組み立てるのは「Where is the ...?」という質問。
-    // 「Where is it?」と聞き返すだけでは答えにならないため、質問を促す形にする。
-    prompt: "Ask me where it is.",
-    promptJa: "どこに あるか きいてみて",
+    // 何が見えているかを伝えると、自然に「どこ？」と聞き返す流れになる。
+    prompt: "I see the {noun}.",
+    promptJa: "{nounJa}が みえるよ",
     hintJa: "Where is the ...? = ... は どこ？",
     cards: [
       { text: "Where", role: "WH", required: true },
@@ -178,6 +179,7 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
     vocab: { adj: "ADJ", noun: "NOUN" },
     distractors: [{ text: "the", role: "DET_X" }],
     referenceNoun: true,
+    showReferenceEmoji: true,
     // 形容詞は 0〜2 個のどれでも正解（This is a school. / a big school. / a big red school.）
     chunkRules: [
       { pattern: "ART-ADJ-ADJ-NOUN", replaceWith: "NP" },
@@ -395,6 +397,12 @@ export function generateTasks(
       const id = `${scene.id}:${turnIndex}:${template.id}`;
       // 指示語の問いに指すものを添えるテンプレートでは、先頭の名詞を必須にする
       const referenceNoun = template.referenceNoun ? fillNouns[0] : undefined;
+      const prompt = referenceNoun
+        ? template.prompt.replaceAll("{noun}", referenceNoun.en)
+        : template.prompt;
+      const promptJa = referenceNoun
+        ? template.promptJa.replaceAll("{nounJa}", referenceNoun.ja)
+        : template.promptJa;
 
       const cards: WordItem[] = [];
       const seen = new Set<string>();
@@ -417,9 +425,9 @@ export function generateTasks(
         emoji: scene.speakerEmoji,
         speaker: scene.speaker,
         scene: scene.emoji,
-        prompt: template.prompt,
-        promptEmoji: referenceNoun?.emoji,
-        promptJa: template.promptJa,
+        prompt,
+        promptEmoji: template.showReferenceEmoji ? referenceNoun?.emoji : undefined,
+        promptJa,
         hintJa: template.hintJa,
         words: cards,
         chunkRules: template.chunkRules,
