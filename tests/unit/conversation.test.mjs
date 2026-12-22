@@ -162,3 +162,60 @@ describe("conversation 生成 (issue #90)", () => {
     assert.equal(validateSentence([i, like, banana], large).isCorrect, true);
   });
 });
+
+describe("describe テンプレート (issue #174)", () => {
+  function task(id) {
+    const found = findTask(generateTasks(pool()), id);
+    assert.ok(found, `${id} がない`);
+    return found;
+  }
+
+  function card(t, text) {
+    const found = t.words.find((word) => word.text === text);
+    assert.ok(found, `${t.id} に「${text}」のカードがない`);
+    return found;
+  }
+
+  function judge(t, texts) {
+    return validateSentence(texts.map((text) => card(t, text)), t);
+  }
+
+  test("問いは答えの形（This is ...）に合った「What is this?」", () => {
+    const t = task("classroom:3:describe");
+    assert.equal(t.prompt, "What is this?");
+    assert.equal(t.promptJa, "これは なに？");
+  });
+
+  test("形容詞なし（This is a book.）と形容詞あり（This is a blue book.）が正解", () => {
+    const t = task("classroom:3:describe");
+    const noun = t.words.find((word) => word.role === "NOUN" && !/^[aeiou]/i.test(word.text));
+    const adj = t.words.find((word) => word.role === "ADJ");
+    assert.ok(noun && adj);
+    assert.equal(judge(t, ["This", "is", "a", noun.text]).isCorrect, true);
+    assert.equal(judge(t, ["This", "is", "a", adj.text, noun.text]).isCorrect, true);
+  });
+
+  test("形容詞を2つ使っても正解（This is a blue green book.）", () => {
+    const t = task("classroom:3:describe");
+    const noun = t.words.find((word) => word.role === "NOUN" && !/^[aeiou]/i.test(word.text));
+    const adjs = t.words.filter((word) => word.role === "ADJ");
+    assert.ok(noun && adjs.length >= 2);
+    assert.equal(judge(t, ["This", "is", "a", adjs[0].text, adjs[1].text, noun.text]).isCorrect, true);
+  });
+
+  test("母音のまえは an（This is an apple.）で、a は文法エラー", () => {
+    const t = task("restaurant:3:describe");
+    const vowelNoun = t.words.find((word) => word.role === "NOUN" && /^[aeiou]/i.test(word.text));
+    assert.ok(vowelNoun);
+    assert.equal(judge(t, ["This", "is", "an", vowelNoun.text]).isCorrect, true);
+    const bad = judge(t, ["This", "is", "a", vowelNoun.text]);
+    assert.equal(bad.isCorrect, false);
+    assert.equal(bad.verdict, "grammar");
+  });
+
+  test("冠詞のない This is book. は正解にしない", () => {
+    const t = task("classroom:3:describe");
+    const noun = t.words.find((word) => word.role === "NOUN");
+    assert.equal(judge(t, ["This", "is", noun.text]).isCorrect, false);
+  });
+});

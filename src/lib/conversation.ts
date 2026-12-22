@@ -155,8 +155,8 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
   },
   {
     id: "describe",
-    prompt: "What is it like?",
-    promptJa: "どんな かんじ？",
+    prompt: "What is this?",
+    promptJa: "これは なに？",
     hintJa: "This is a ... = これは ... です / an は 母音のまえ",
     cards: [
       { text: "This", role: "DEM", required: true },
@@ -166,7 +166,12 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
     ],
     vocab: { adj: "ADJ", noun: "NOUN" },
     distractors: [{ text: "the", role: "DET_X" }],
-    chunkRules: [{ pattern: "ART-ADJ-NOUN", replaceWith: "NP" }],
+    // 形容詞は 0〜2 個のどれでも正解（This is a school. / a big school. / a big red school.）
+    chunkRules: [
+      { pattern: "ART-ADJ-ADJ-NOUN", replaceWith: "NP" },
+      { pattern: "ART-ADJ-NOUN", replaceWith: "NP" },
+      { pattern: "ART-NOUN", replaceWith: "NP" },
+    ],
     validSentenceRegex: "^DEM-BE-NP$",
     reply: "Wow, I see!",
     replyEmoji: "✨",
