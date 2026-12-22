@@ -141,6 +141,9 @@ function TaskCard({
           <p className="mt-1 text-lg leading-snug font-extrabold text-ink">
             “{task.prompt}”
           </p>
+          {task.promptEmoji && (
+            <p className="mt-2 text-5xl leading-none">{task.promptEmoji}</p>
+          )}
           {showHint && (
             <p className="mt-2 text-sm font-bold text-[#a85f08]">
               {task.promptJa}
