@@ -55,6 +55,11 @@ type PhraseTemplate = {
   chunkRules: ChunkRule[];
   /** 圧縮後のタグ列にマッチさせる文型 */
   validSentenceRegex: string;
+  /**
+   * 子供が組み立てるのが「質問文」のテンプレート（#174）。
+   * prompt には**その質問に対する答え**を置き、答えから質問を組み立てさせる。
+   */
+  buildQuestion?: boolean;
   reply: string;
   replyEmoji: string;
 };
@@ -82,6 +87,8 @@ export type GeneratedTask = {
   chunkRules: ChunkRule[];
   /** 正しい文型（圧縮後のタグ列にマッチさせる） */
   validSentenceRegex: string;
+  /** 子供が組み立てるのが質問文なら true（prompt はその答え） */
+  buildQuestion: boolean;
   /** 正解したときのお返事 */
   reply: string;
   /** お返事の絵文字 */
@@ -147,12 +154,12 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
   },
   {
     id: "where",
-    // 子供が組み立てるのは「Where is the ...?」という質問。
-    // 相手の発言は「回答が必要だと明確な質問」にする（#174）。
-    // 「さがそうか？」と聞かれて「どこ？」と聞き返すのは自然な流れ。
-    prompt: "Shall we look for the {noun}?",
-    promptJa: "{nounJa}を さがそうか？",
-    hintJa: "Where is the ...? = ... は どこ？",
+    // 子供が組み立てるのは「Where is the ...?」という質問（#174）。
+    // 会話の返答にすると不自然なので、**答えを先に見せて質問を作らせる**。
+    // 「The cup is over there.」→「Where is the cup?」
+    prompt: "The {noun} is over there.",
+    promptJa: "{nounJa}は あちらだよ",
+    hintJa: "Where = どこ / is は Where の つぎ / the は ものの まえ",
     cards: [
       { text: "Where", role: "WH", required: true },
       { text: "is", role: "BE", required: true },
@@ -163,7 +170,8 @@ export const PHRASE_TEMPLATES: PhraseTemplate[] = [
     referenceNoun: true,
     chunkRules: [{ pattern: "DET-NOUN", replaceWith: "NP" }],
     validSentenceRegex: "^WH-BE-NP$",
-    reply: "Over there!",
+    buildQuestion: true,
+    reply: "That's right!",
     replyEmoji: "👉",
   },
   {
@@ -438,6 +446,7 @@ export function generateTasks(
         words: cards,
         chunkRules: template.chunkRules,
         validSentenceRegex: template.validSentenceRegex,
+        buildQuestion: template.buildQuestion ?? false,
         reply: template.reply,
         replyEmoji: template.replyEmoji,
       });

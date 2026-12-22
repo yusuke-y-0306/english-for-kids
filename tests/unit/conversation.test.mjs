@@ -257,11 +257,18 @@ describe("where テンプレート (issue #174)", () => {
     return validateSentence(texts.map((text) => card(t, text)), t);
   }
 
-  test("「Shall we look for the ... ?」と聞かれて「Where is the ... ?」と聞き返す流れ", () => {
+  test("答えを先に見せて、その答えに合う質問を作らせる（buildQuestion）", () => {
     const t = task("classroom:2:where");
-    assert.equal(t.prompt, "Shall we look for the door?");
-    assert.equal(t.promptJa, "doorを さがそうか？");
+    assert.equal(t.buildQuestion, true);
+    assert.equal(t.prompt, "The door is over there.");
+    assert.equal(t.promptJa, "doorは あちらだよ");
     assert.equal(t.promptEmoji, undefined);
+  });
+
+  test("質問を作らないテンプレートは buildQuestion が false", () => {
+    for (const id of ["classroom:0:like", "classroom:1:have", "classroom:3:describe"]) {
+      assert.equal(task(id).buildQuestion, false, `${id} は質問を作る問題ではない`);
+    }
   });
 
   test("Where is the ...? が正解", () => {

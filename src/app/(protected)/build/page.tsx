@@ -144,12 +144,21 @@ function TaskCard({
           {task.promptEmoji && (
             <p className="mt-2 text-5xl leading-none">{task.promptEmoji}</p>
           )}
-          {showHint && (
+          {/* 質問を作る問題は、答え（prompt）の意味を最初から見せる。
+              説明を足さずに「これに あう しつもんは？」と伝える。 */}
+          {task.buildQuestion && (
+            <p className="mt-2 inline-block rounded-full bg-[#eef2ff] px-3 py-1 text-xs font-extrabold text-[#3b4b8f]">
+              ❓ これに あう しつもんを つくろう
+            </p>
+          )}
+          {(showHint || task.buildQuestion) && (
             <p className="mt-2 text-sm font-bold text-[#a85f08]">
               {task.promptJa}
-              <span className="mt-1 block text-xs font-bold text-[#7a6857]">
-                {task.hintJa}
-              </span>
+              {showHint && (
+                <span className="mt-1 block text-xs font-bold text-[#7a6857]">
+                  {task.hintJa}
+                </span>
+              )}
             </p>
           )}
         </div>
