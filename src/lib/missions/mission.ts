@@ -1,0 +1,230 @@
+/**
+ * ミッションのスキーマと検証 — issue #177
+ *
+ * 「お客さんの英語を聞く → 3 枚の絵カードから選ぶ」を 4 回くりかえす 2 分ミッション。
+ * 置き場所は `content/missions/<id>.ts`。
+ *
+ * このファイルは **実行時の import を持たない** こと。
+ * Node の type stripping で直接 import して検証するため。
+ */
+
+export const MISSION_STEP_COUNT = 4;
+/** 1 問に出す絵カードの数（正解 1 + まちがい 2） */
+export const MISSION_CHOICE_COUNT = 3;
+
+export const BUDDY_LINE_IDS = ["intro", "ask", "correct", "wrong", "end"] as const;
+export type BuddyLineId = (typeof BUDDY_LINE_IDS)[number];
+
+export type MissionItem = {
+  id: string;
+  /** 表示・読み上げる英単語 */
+  word: string;
+  /** 日本語（かな）。「milk は ぎゅうにゅう だよ」に使う */
+  ja: string;
+  /** 絵カードの画像（背景が透明の PNG）。public パス */
+  imageUrl: string;
+  /** 単語の音声。public パス */
+  wordAudioUrl: string;
+};
+
+export type MissionStep = {
+  id: string;
+  /** 正解のアイテム id */
+  targetId: string;
+  /** お客さんのセリフ（英語） */
+  english: string;
+  audioUrl: string;
+};
+
+export type BuddyLine = {
+  /** かなだけの短い一言（画面に出し、同じ文を音声でも読み上げる） */
+  text: string;
+  audioUrl: string;
+};
+
+export type Mission = {
+  id: string;
+  title: string;
+  en: string;
+  items: MissionItem[];
+  steps: MissionStep[];
+  buddy: Record<BuddyLineId, BuddyLine>;
+};
+
+export type MissionSource = { path: string; data: unknown };
+
+/** お客さんのセリフの音声 (public パス) */
+export function missionStepAudioPath(missionId: string, stepNumber: number): string {
+  return `/audio/missions/${missionId}/step-${stepNumber}.mp3`;
+}
+
+/** バディの一言の音声 (public パス) */
+export function missionBuddyAudioPath(missionId: string, line: BuddyLineId): string {
+  return `/audio/missions/${missionId}/buddy-${line}.mp3`;
+}
+
+const MISSION_ID = /^[a-z][a-z0-9-]*$/;
+const ITEM_ID = /^[a-z][a-z0-9-]*$/;
+const SENTENCE_END = /[.!?]["'”’)\]]?$/;
+/** ひらがな・カタカナ・かな向けの句読点・全角記号・空白だけを許す（漢字・英字は弾く） */
+const KANA_ONLY = /^[぀-ヿ　-〿！？ ]+$/u;
+
+function fail(path: string, where: string, message: string): never {
+  throw new Error(`${path}: ${where} — ${message}`);
+}
+
+function asObject(value: unknown, path: string, where: string): Record<string, unknown> {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    fail(path, where, "オブジェクトではありません");
+  }
+  return value as Record<string, unknown>;
+}
+
+function asString(
+  value: unknown,
+  path: string,
+  where: string,
+  { max = 200 }: { max?: number } = {},
+): string {
+  if (typeof value !== "string" || value.trim() === "") {
+    fail(path, where, "空でない文字列が必要です");
+  }
+  if (value.length > max) fail(path, where, `${max} 文字を超えています (${value.length})`);
+  return value;
+}
+
+function asArray(value: unknown, path: string, where: string): unknown[] {
+  if (!Array.isArray(value)) fail(path, where, "配列ではありません");
+  return value;
+}
+
+function asKana(value: unknown, path: string, where: string, { max }: { max: number }): string {
+  const text = asString(value, path, where, { max });
+  if (!KANA_ONLY.test(text)) fail(path, where, "ひらがな・カタカナだけで書いてください");
+  return text;
+}
+
+function rejectUnknownKeys(
+  record: Record<string, unknown>,
+  allowed: readonly string[],
+  path: string,
+  where: string,
+): void {
+  const unknown = Object.keys(record).filter((key) => !allowed.includes(key));
+  if (unknown.length > 0) fail(path, where, `未知のフィールド: ${unknown.join(", ")}`);
+}
+
+const MISSION_KEYS = ["id", "title", "en", "items", "steps", "buddy"] as const;
+const ITEM_KEYS = ["id", "word", "ja", "imageUrl", "wordAudioUrl"] as const;
+const STEP_KEYS = ["id", "targetId", "english", "audioUrl"] as const;
+const BUDDY_KEYS = ["text", "audioUrl"] as const;
+
+/**
+ * 1 つのミッションを検証して返す。**1 か所でも壊れていたら例外**（黙って欠けさせない）。
+ */
+export function buildMission(source: MissionSource): Mission {
+  const { path, data } = source;
+  const root = asObject(data, path, "(root)");
+  rejectUnknownKeys(root, MISSION_KEYS, path, "(root)");
+
+  const id = asString(root.id, path, "id", { max: 40 });
+  if (!MISSION_ID.test(id)) fail(path, "id", `lower-kebab-case にしてください (${id})`);
+  if (path.split("/").pop() !== `${id}.ts`) {
+    fail(path, "id", `ファイル名と id が一致しません (${id}.ts)`);
+  }
+
+  const title = asString(root.title, path, "title", { max: 80 });
+  const en = asString(root.en, path, "en", { max: 60 });
+
+  const rawItems = asArray(root.items, path, "items");
+  if (rawItems.length < MISSION_CHOICE_COUNT) {
+    fail(path, "items", `${MISSION_CHOICE_COUNT} 個以上にしてください (${rawItems.length})`);
+  }
+  const items = rawItems.map((rawItem, index): MissionItem => {
+    const where = `items[${index}]`;
+    const item = asObject(rawItem, path, where);
+    rejectUnknownKeys(item, ITEM_KEYS, path, where);
+
+    const itemId = asString(item.id, path, `${where}.id`, { max: 24 });
+    if (!ITEM_ID.test(itemId)) {
+      fail(path, `${where}.id`, `lower-kebab-case にしてください (${itemId})`);
+    }
+    const imageUrl = asString(item.imageUrl, path, `${where}.imageUrl`, { max: 160 });
+    if (!imageUrl.startsWith("/books/") || !imageUrl.endsWith(".png")) {
+      fail(path, `${where}.imageUrl`, `public パス (/books/....png) にしてください (${imageUrl})`);
+    }
+    const wordAudioUrl = asString(item.wordAudioUrl, path, `${where}.wordAudioUrl`, { max: 160 });
+    if (!wordAudioUrl.startsWith("/audio/books/") || !wordAudioUrl.endsWith(".mp3")) {
+      fail(
+        path,
+        `${where}.wordAudioUrl`,
+        `public パス (/audio/books/....mp3) にしてください (${wordAudioUrl})`,
+      );
+    }
+    return {
+      id: itemId,
+      word: asString(item.word, path, `${where}.word`, { max: 40 }),
+      ja: asKana(item.ja, path, `${where}.ja`, { max: 20 }),
+      imageUrl,
+      wordAudioUrl,
+    };
+  });
+  if (new Set(items.map((item) => item.id)).size !== items.length) {
+    fail(path, "items", "id が重複しています");
+  }
+
+  const rawSteps = asArray(root.steps, path, "steps");
+  if (rawSteps.length !== MISSION_STEP_COUNT) {
+    fail(path, "steps", `${MISSION_STEP_COUNT} 問にしてください (${rawSteps.length})`);
+  }
+  const steps = rawSteps.map((rawStep, index): MissionStep => {
+    const where = `steps[${index}]`;
+    const step = asObject(rawStep, path, where);
+    rejectUnknownKeys(step, STEP_KEYS, path, where);
+
+    const stepId = `step-${index + 1}`;
+    if (asString(step.id, path, `${where}.id`, { max: 20 }) !== stepId) {
+      fail(path, `${where}.id`, `連番の id にしてください (${stepId})`);
+    }
+    const targetId = asString(step.targetId, path, `${where}.targetId`, { max: 24 });
+    if (!items.some((item) => item.id === targetId)) {
+      fail(path, `${where}.targetId`, `items にない id です (${targetId})`);
+    }
+    const english = asString(step.english, path, `${where}.english`, { max: 80 });
+    if (!SENTENCE_END.test(english.trim())) {
+      fail(path, `${where}.english`, ". ! ? のどれかで終えてください");
+    }
+    const audioUrl = asString(step.audioUrl, path, `${where}.audioUrl`, { max: 160 });
+    const expected = missionStepAudioPath(id, index + 1);
+    if (audioUrl !== expected) {
+      fail(path, `${where}.audioUrl`, `規約と違います (${audioUrl} / 期待 ${expected})`);
+    }
+    return { id: stepId, targetId, english, audioUrl };
+  });
+
+  const rawBuddy = asObject(root.buddy, path, "buddy");
+  rejectUnknownKeys(rawBuddy, BUDDY_LINE_IDS, path, "buddy");
+  const buddy = {} as Record<BuddyLineId, BuddyLine>;
+  for (const line of BUDDY_LINE_IDS) {
+    const where = `buddy.${line}`;
+    const entry = asObject(rawBuddy[line], path, where);
+    rejectUnknownKeys(entry, BUDDY_KEYS, path, where);
+    const audioUrl = asString(entry.audioUrl, path, `${where}.audioUrl`, { max: 160 });
+    const expected = missionBuddyAudioPath(id, line);
+    if (audioUrl !== expected) {
+      fail(path, `${where}.audioUrl`, `規約と違います (${audioUrl} / 期待 ${expected})`);
+    }
+    buddy[line] = { text: asKana(entry.text, path, `${where}.text`, { max: 40 }), audioUrl };
+  }
+
+  return { id, title, en, items, steps, buddy };
+}
+
+/** レジストリ全体を検証する。id の重複は 1 つずつでは見つからない */
+export function buildMissions(sources: readonly MissionSource[]): Mission[] {
+  const missions = sources.map(buildMission);
+  if (new Set(missions.map((mission) => mission.id)).size !== missions.length) {
+    throw new Error("content/missions: 同じ id のミッションが 2 つ以上あります");
+  }
+  return missions;
+}

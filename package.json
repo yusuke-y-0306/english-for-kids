@@ -27,7 +27,7 @@
     "books:generate": "node scripts/generate-books.mjs",
     "books:check": "node scripts/books-check.mjs",
     "art:check": "node scripts/art-check.mjs",
-    "content:check": "npm run vocabulary:check && npm run audio:check && npm run chants:check && npm run books:check && npm run art:check",
+    "content:check": "npm run vocabulary:check && npm run audio:check && npm run chants:check && npm run books:check && npm run art:check && npm run missions:check",
     "bench:asr:words": "node scripts/asr-bench/words.mjs",
     "bench:asr:moonshine": "node scripts/asr-bench/moonshine.mjs",
     "bench:asr:report": "node scripts/asr-bench/report.mjs",
@@ -39,7 +39,9 @@
     "verify:fast": "node scripts/verify.mjs --fast",
     "test:e2e": "node scripts/e2e/prepare.mjs && playwright test",
     "books:generate:interactive": "node scripts/generate-interactive-books.mjs",
-    "books:generate:touch-talk": "node scripts/generate-touch-talk-books.mjs"
+    "books:generate:touch-talk": "node scripts/generate-touch-talk-books.mjs",
+    "missions:generate": "node scripts/generate-missions.mjs",
+    "missions:check": "node scripts/missions-check.mjs"
   },
   "dependencies": {
     "@moonshine-ai/moonshine-wasm": "^0.1.6",

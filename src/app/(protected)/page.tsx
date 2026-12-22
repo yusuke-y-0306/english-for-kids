@@ -198,6 +198,13 @@ export default async function Home() {
               </Link>
             )}
 
+            <Link
+              href="/missions/otukai"
+              className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#f0d59a] bg-[#fff3d6] px-3 py-2 text-xs font-extrabold text-[#a85f08] transition hover:-translate-y-0.5 hover:border-[#e0b21c]"
+            >
+              ミッション「おみせやさん」
+            </Link>
+
             <div className="flex items-center gap-3 rounded-2xl bg-[#fff8e1] px-3 py-2">
               <span aria-hidden className="text-2xl">
                 {daily.word.emoji}
