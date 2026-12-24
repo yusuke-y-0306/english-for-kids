@@ -41,7 +41,9 @@
     "books:generate:interactive": "node scripts/generate-interactive-books.mjs",
     "books:generate:touch-talk": "node scripts/generate-touch-talk-books.mjs",
     "missions:generate": "node scripts/generate-missions.mjs",
-    "missions:check": "node scripts/missions-check.mjs"
+    "missions:check": "node scripts/missions-check.mjs",
+    "test:coverage:missions": "node --test --experimental-test-coverage --test-coverage-include=src/lib/missions/** --test-coverage-include=content/missions/** --test-coverage-lines=90 --test-coverage-functions=90 --test-coverage-branches=90 tests/unit/missions*.test.mjs",
+    "test:e2e:coverage:missions": "node scripts/e2e/mission-coverage.mjs"
   },
   "dependencies": {
     "@moonshine-ai/moonshine-wasm": "^0.1.6",
@@ -59,6 +61,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.3.0",
+    "monocart-coverage-reports": "^3.3.2",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

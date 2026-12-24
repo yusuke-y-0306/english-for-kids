@@ -26,6 +26,7 @@ const PAGES: ReadonlyArray<{ path: string; name: string }> = [
   { path: "/sight-words", name: "サイトワード" },
   { path: "/build", name: "ぶんを つくる" },
   { path: "/progress", name: "きろく" },
+  { path: "/missions", name: "ミッション" },
 ];
 
 /**

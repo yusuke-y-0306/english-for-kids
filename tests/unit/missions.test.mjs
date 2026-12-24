@@ -6,6 +6,7 @@ import test, { describe } from "node:test";
 import {
   BUDDY_LINE_IDS,
   buildMission,
+  buildMissions,
   missionBuddyAudioPath,
   missionStepAudioPath,
 } from "../../src/lib/missions/mission.ts";
@@ -39,6 +40,7 @@ function item(id, word, ja, overrides = {}) {
     ja,
     imageUrl: `/books/otukai/items/${id}.png`,
     wordAudioUrl: `/audio/books/otukai/words/${id}.mp3`,
+    vocab: { list: "starters" },
     ...overrides,
   };
 }
@@ -54,6 +56,8 @@ function fixture(overrides = {}) {
       id: ID,
       title: "テスト",
       en: "Test",
+      coverUrl: "/books/otukai/items/milk.png",
+      summary: "テストだよ",
       items,
       steps: [1, 2, 3, 4].map((n) => ({
         id: `step-${n}`,
@@ -272,5 +276,70 @@ describe("実コンテンツ（おみせやさん）", () => {
     for (const line of BUDDY_LINE_IDS) {
       assert.equal(manifest.missions.otukai.buddy[line].text, mission.buddy[line].text.trim());
     }
+  });
+});
+
+describe("単語の区分 (#184)", () => {
+  const withVocab = (vocab) => {
+    const source = fixture();
+    source.data.items[0] = item("milk", "Milk", "ぎゅうにゅう", { vocab });
+    return buildMission(source);
+  };
+
+  test("starters / movers / 理由つきの例外を受け付ける", () => {
+    for (const vocab of [{ list: "starters" }, { list: "movers" }, { list: "exception", reason: "カタカナ語" }]) {
+      assert.deepEqual(withVocab(vocab).items[0].vocab, vocab);
+    }
+  });
+
+  test("区分が無い・知らない区分・理由の無い例外は拒む", () => {
+    assert.throws(() => withVocab(undefined), /vocab/);
+    assert.throws(() => withVocab({ list: "flyers" }), /starters \/ movers \/ exception/);
+    assert.throws(() => withVocab({ list: "exception" }), /reason/);
+    assert.throws(() => withVocab({ list: "starters", reason: "不要" }), /未知のフィールド/);
+  });
+
+  test("表紙の絵は public パス", () => {
+    const source = fixture();
+    source.data.coverUrl = "milk.png";
+    assert.throws(() => buildMission(source), /coverUrl/);
+  });
+
+  test("実コンテンツの全単語に区分があり、表紙の絵がある", async () => {
+    for (const mission of missionSources.map((source) => buildMission(source))) {
+      for (const entry of mission.items) assert.ok(entry.vocab.list, `${mission.id}/${entry.id}`);
+      const info = await stat(path.join("public", mission.coverUrl));
+      assert.ok(info.size > 0);
+    }
+  });
+});
+
+describe("壊れた定義は 1 か所ずつ拒む", () => {
+  const cases = [
+    ["品物の id の書き方", (d) => (d.items[0].id = "Milk"), /lower-kebab-case/],
+    ["絵の置き場所", (d) => (d.items[0].imageUrl = "/x/milk.png"), /books/],
+    ["単語の音声の置き場所", (d) => (d.items[0].wordAudioUrl = "/x/milk.mp3"), /audio\/books/],
+    ["品物の id の重複", (d) => (d.items[1].id = d.items[0].id), /重複/],
+    ["問題の id の連番", (d) => (d.steps[0].id = "step-9"), /連番/],
+    ["問題の答えが品物にない", (d) => (d.steps[0].targetId = "egg"), /items にない/],
+    ["英文の終わり", (d) => (d.steps[0].english = "Milk please"), /終えてください/],
+    ["問題の音声の規約", (d) => (d.steps[0].audioUrl = "/x.mp3"), /規約と違います/],
+    ["バディの音声の規約", (d) => (d.buddy.intro.audioUrl = "/x.mp3"), /規約と違います/],
+    ["ミッションの id の書き方", (d) => (d.id = "Test"), /lower-kebab-case/],
+  ];
+  for (const [name, breakIt, message] of cases) {
+    test(name, () => {
+      const source = fixture();
+      breakIt(source.data);
+      assert.throws(() => buildMission(source), message);
+    });
+  }
+
+  test("同じ id のミッションは 2 つ置けない", () => {
+    assert.throws(() => buildMissions([fixture(), fixture()]), /同じ id/);
+  });
+
+  test("知らない ID を引くと null", () => {
+    assert.equal(findMission("nothing"), null);
   });
 });
