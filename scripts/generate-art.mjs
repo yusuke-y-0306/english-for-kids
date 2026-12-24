@@ -44,7 +44,10 @@ for (const name of names) {
   form.append("height", String(spec.height));
   for (const [i, ref] of (spec.refs ?? []).entries()) {
     // 参照画像は 512px 未満にする必要がある
-    const small = await sharp(ref).resize(511, 511, { fit: "inside" }).png().toBuffer();
+    let image = sharp(ref);
+    // 透過 PNG の参照は、抜きやすい単色の背景に乗せる
+    if (spec.flatten) image = image.flatten({ background: spec.flatten });
+    const small = await image.resize(511, 511, { fit: "inside" }).png().toBuffer();
     form.append(`input_image_${i}`, new Blob([small], { type: "image/png" }), `ref${i}.png`);
   }
 

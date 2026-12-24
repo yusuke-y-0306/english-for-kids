@@ -15,14 +15,17 @@ import styles from "./game.module.css";
  * - 正解は「せいかい！」、まちがいは「おしい！」。まちがいは責めずに、正解を見せる
  * - 終わりの画面のボタンは 2 つだけ（やめる / もういちど）
  *
- * 絵は `scripts/generate-art.mjs` + `scripts/cutout-art.mjs` で作る。
+ * 背景と表情違いは `scripts/generate-art.mjs` + `scripts/cutout-art.mjs` で作る。
  */
 
 const ART = "/missions/otukai";
 const MOODS: BuddyMood[] = ["normal", "happy", "sad"];
 
+/* ふつうの顔と品物は、えほん「おつかい」の絵をそのまま使う。表情違いだけを作り足した */
+const BOOK_ART = { bear: "buddy", bunny: "mom" } as const;
+
 const artFor = (who: "bear" | "bunny", mood: BuddyMood) =>
-  `${ART}/${who}${mood === "normal" ? "" : `-${mood}`}.webp`;
+  mood === "normal" ? `/books/otukai/items/${BOOK_ART[who]}.png` : `${ART}/${who}-${mood}.webp`;
 
 function Character({ who, mood, alt }: { who: "bear" | "bunny"; mood: BuddyMood; alt: string }) {
   return (
@@ -160,7 +163,7 @@ export default function GameSkin({ view }: { view: MissionView }) {
                       className={styles.card}
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す */}
-                      <img src={`${ART}/item-${item.id}.webp`} alt="" draggable={false} />
+                      <img src={item.imageUrl} alt="" draggable={false} />
                     </button>
                     <button
                       type="button"
@@ -174,9 +177,9 @@ export default function GameSkin({ view }: { view: MissionView }) {
                     {answered && (isTarget || chosen) && (
                       <svg viewBox="0 0 100 100" aria-hidden className={cn(styles.mark, styles.pop)}>
                         {isTarget ? (
-                          <circle cx="50" cy="50" r="44" stroke="#ff8a0c" strokeWidth="9" />
+                          <circle cx="50" cy="50" r="44" stroke="#f27d1c" strokeWidth="9" />
                         ) : (
-                          <path d="m22 22 56 56M78 22 22 78" stroke="#2a86e8" strokeWidth="11" />
+                          <path d="m22 22 56 56M78 22 22 78" stroke="#3688c6" strokeWidth="11" />
                         )}
                       </svg>
                     )}
