@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 /**
- * art-raw/ の原画の背景（単色のマゼンタ / シアン）を抜いて public/missions/otukai/ に出す — issue #177
+ * art-raw/ の原画の背景（単色のマゼンタ / シアン）を抜いて public/missions/<id>/ に出す — issue #177
+ * 出力先は scripts/art/mission-art.json の `out`（省略時は otukai）。名前が `-bg` のものは背景。
  *
- * 使い方: node scripts/cutout-art.mjs
+ * 使い方: node scripts/cutout-art.mjs [name]...（省略時は art-raw/ の全部）
  */
-import { mkdir, readdir } from "node:fs/promises";
+import { mkdir, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const OUT = "public/missions/otukai";
+const { images } = JSON.parse(await readFile("scripts/art/mission-art.json", "utf8"));
+const only = process.argv.slice(2);
 /** 背景の濃さ（0 = 原画のまま、1 = いちばん濃い） */
 const BG_DEPTH = 0.8;
 
@@ -21,11 +23,14 @@ function hueSat(r, g, b) {
   return [h * 60, d / max];
 }
 
-await mkdir(OUT, { recursive: true });
 for (const name of await readdir("art-raw")) {
+  const id = name.replace(/\.png$/, "");
+  if (only.length && !only.includes(id)) continue;
+  const out = images[id]?.out ?? "public/missions/otukai";
+  await mkdir(out, { recursive: true });
   const source = path.join("art-raw", name);
-  const target = path.join(OUT, name.replace(/\.png$/, ".webp"));
-  if (name === "shop-bg.png") {
+  const target = path.join(out, `${id}.webp`);
+  if (id.endsWith("-bg")) {
     // 水彩のままだと淡いので、濃いところほど濃くして線を立てる（白はほぼそのまま）
     const bg = await sharp(source).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     for (let i = 0; i < bg.data.length; i++) {

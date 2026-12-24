@@ -34,7 +34,7 @@ export default function PlainSkin({ view }: { view: MissionView }) {
           <div className="flex flex-col items-center gap-4 py-6 text-center">
             <p className="text-kid-title font-extrabold text-primary-ink">{view.buddyText}</p>
             <p className="text-kid-label font-bold text-ink-muted">
-              おきゃくさんの えいごを きいて、ただしい ものを えらんでね。4 もん あるよ。
+              えいごを きいて、ただしい ものを えらんでね。4 もん あるよ。
             </p>
             <Button size="lg" onClick={view.onStart}>
               はじめる
@@ -133,6 +133,10 @@ export default function PlainSkin({ view }: { view: MissionView }) {
               {state.score} / {view.total}
             </p>
             <p className="text-kid-body font-extrabold text-ink">{view.resultText}</p>
+            {mission.dish && (
+              // eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す
+              <img src={mission.dish.resultUrl} alt={mission.dish.name} className="h-40 object-contain" />
+            )}
             <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
               <LinkButton href="/missions" variant="secondary" size="lg">
                 やめる

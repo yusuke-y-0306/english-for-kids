@@ -58,6 +58,7 @@ function fixture(overrides = {}) {
       en: "Test",
       coverUrl: "/books/otukai/items/milk.png",
       summary: "テストだよ",
+      backgroundUrl: "/missions/otukai/shop-bg.webp",
       items,
       steps: [1, 2, 3, 4].map((n) => ({
         id: `step-${n}`,
@@ -242,6 +243,50 @@ describe("文言", () => {
 
   test("jaLine は「milk は ぎゅうにゅう だよ」の形", () => {
     assert.equal(jaLine({ word: "Milk", ja: "ぎゅうにゅう" }), "milk は ぎゅうにゅう だよ");
+  });
+});
+
+describe("料理 (#186)", () => {
+  const dish = { potUrl: "/missions/x/pot.webp", resultUrl: "/missions/x/curry.webp", name: "カレー" };
+  const withDish = (value) => {
+    const source = fixture();
+    source.data.dish = value;
+    return buildMission(source);
+  };
+
+  test("料理は任意。あれば絵と名前がそろっている", () => {
+    assert.equal(build().dish, undefined);
+    assert.deepEqual(withDish(dish).dish, dish);
+    assert.throws(() => withDish({ ...dish, potUrl: "pot.webp" }), /dish.potUrl/);
+    assert.throws(() => withDish({ ...dish, extra: 1 }), /未知のフィールド/);
+  });
+
+  test("レストランは 4 つの材料を使い、選択肢は全部 Starters", () => {
+    const mission = findMission("restaurant");
+    assert.equal(mission.dish.name, "カレー");
+    assert.equal(new Set(mission.steps.map((step) => step.targetId)).size, 4);
+    for (const entry of mission.items) assert.equal(entry.vocab.list, "starters", entry.id);
+  });
+
+  test("レストランの絵と音声がそろっていて、記録した文が本文と一致する", async () => {
+    const mission = findMission("restaurant");
+    const manifest = JSON.parse(await readFile(path.join("content", "missions", "_audio.json"), "utf8"));
+    const paths = [
+      mission.backgroundUrl,
+      mission.coverUrl,
+      mission.dish.potUrl,
+      mission.dish.resultUrl,
+      ...mission.items.flatMap((it) => [it.imageUrl, it.wordAudioUrl]),
+      ...mission.steps.map((step) => step.audioUrl),
+      ...BUDDY_LINE_IDS.map((line) => mission.buddy[line].audioUrl),
+    ];
+    for (const publicPath of paths) {
+      const info = await stat(path.join("public", publicPath)).catch(() => null);
+      assert.ok(info && info.size > 0, `${publicPath} がありません`);
+    }
+    for (const step of mission.steps) {
+      assert.equal(manifest.missions.restaurant.steps[step.id].text, step.english);
+    }
   });
 });
 

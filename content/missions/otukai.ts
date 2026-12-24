@@ -11,6 +11,7 @@ export const missionData = {
   en: "At the Shop",
   coverUrl: "/books/otukai/items/shopkeeper.png",
   summary: "おきゃくさんの ちゅうもんを きこう",
+  backgroundUrl: "/missions/otukai/shop-bg.webp",
   items: [
     {
       id: "milk",

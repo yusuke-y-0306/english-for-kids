@@ -11,6 +11,7 @@
   },
   "missions": {
     "otukai": {
+      "words": {},
       "steps": {
         "step-1": {
           "src": "/audio/missions/otukai/step-1.mp3",
@@ -58,6 +59,89 @@
           "src": "/audio/missions/otukai/buddy-end.mp3",
           "durationMs": 1397,
           "text": "がんばったね！"
+        }
+      }
+    },
+    "restaurant": {
+      "words": {
+        "potatoes": {
+          "src": "/audio/missions/restaurant/words/potatoes.mp3",
+          "durationMs": 1479,
+          "text": "Potatoes"
+        },
+        "carrot": {
+          "src": "/audio/missions/restaurant/words/carrot.mp3",
+          "durationMs": 1141,
+          "text": "Carrot"
+        },
+        "onion": {
+          "src": "/audio/missions/restaurant/words/onion.mp3",
+          "durationMs": 1097,
+          "text": "Onion"
+        },
+        "meat": {
+          "src": "/audio/missions/restaurant/words/meat.mp3",
+          "durationMs": 1097,
+          "text": "Meat"
+        },
+        "tomato": {
+          "src": "/audio/missions/restaurant/words/tomato.mp3",
+          "durationMs": 1347,
+          "text": "Tomato"
+        },
+        "eggs": {
+          "src": "/audio/missions/restaurant/words/eggs.mp3",
+          "durationMs": 1141,
+          "text": "Eggs"
+        }
+      },
+      "steps": {
+        "step-1": {
+          "src": "/audio/missions/restaurant/step-1.mp3",
+          "durationMs": 2759,
+          "text": "I need some potatoes, please."
+        },
+        "step-2": {
+          "src": "/audio/missions/restaurant/step-2.mp3",
+          "durationMs": 2362,
+          "text": "Can I have a carrot, please?"
+        },
+        "step-3": {
+          "src": "/audio/missions/restaurant/step-3.mp3",
+          "durationMs": 2391,
+          "text": "I need an onion, please."
+        },
+        "step-4": {
+          "src": "/audio/missions/restaurant/step-4.mp3",
+          "durationMs": 2391,
+          "text": "Can I have some meat, please?"
+        }
+      },
+      "buddy": {
+        "intro": {
+          "src": "/audio/missions/restaurant/buddy-intro.mp3",
+          "durationMs": 2568,
+          "text": "カレーを つくる おてつだい しよう！"
+        },
+        "ask": {
+          "src": "/audio/missions/restaurant/buddy-ask.mp3",
+          "durationMs": 1266,
+          "text": "どれ かな？"
+        },
+        "correct": {
+          "src": "/audio/missions/restaurant/buddy-correct.mp3",
+          "durationMs": 1253,
+          "text": "やったね！"
+        },
+        "wrong": {
+          "src": "/audio/missions/restaurant/buddy-wrong.mp3",
+          "durationMs": 2834,
+          "text": "おしい！ こっちだよ"
+        },
+        "end": {
+          "src": "/audio/missions/restaurant/buddy-end.mp3",
+          "durationMs": 1818,
+          "text": "カレーの できあがり！"
         }
       }
     }

@@ -51,12 +51,17 @@ async function checkAssets(manifest) {
     }
 
     /* ゲーム画面の絵 (scripts/cutout-art.mjs の出力) */
+    /* 表情違いは全ミッション共通 (otukai)。背景と料理はミッションごと */
     const art = [
-      "shop-bg",
-      ...["bear", "bunny"].flatMap((who) => [`${who}-happy`, `${who}-sad`]),
+      mission.backgroundUrl,
+      mission.coverUrl,
+      ...(mission.dish ? [mission.dish.potUrl, mission.dish.resultUrl] : []),
+      ...["bear", "bunny"].flatMap((who) => [
+        `/missions/otukai/${who}-happy.webp`,
+        `/missions/otukai/${who}-sad.webp`,
+      ]),
     ];
-    for (const name of art) {
-      const src = `/missions/${mission.id}/${name}.webp`;
+    for (const src of art) {
       if ((await fileSize(src)) === 0) report(`${mission.id}: ${src} がありません`);
     }
 
@@ -67,6 +72,9 @@ async function checkAssets(manifest) {
     }
 
     const wanted = [
+      ...mission.items
+        .filter((item) => item.wordAudioUrl.startsWith("/audio/missions/"))
+        .map((item) => ({ group: "words", key: item.id, text: item.word, src: item.wordAudioUrl })),
       ...mission.steps.map((step) => ({
         group: "steps",
         key: step.id,
