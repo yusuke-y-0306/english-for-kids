@@ -144,6 +144,74 @@
           "text": "カレーの できあがり！"
         }
       }
+    },
+    "hamburger": {
+      "words": {
+        "bread": {
+          "src": "/audio/missions/hamburger/words/bread.mp3",
+          "durationMs": 1053,
+          "text": "Bread"
+        },
+        "meat": {
+          "src": "/audio/missions/hamburger/words/meat.mp3",
+          "durationMs": 1097,
+          "text": "Meat"
+        },
+        "lettuce": {
+          "src": "/audio/missions/hamburger/words/lettuce.mp3",
+          "durationMs": 1303,
+          "text": "Lettuce"
+        }
+      },
+      "steps": {
+        "step-1": {
+          "src": "/audio/missions/hamburger/step-1.mp3",
+          "durationMs": 2479,
+          "text": "Can I have some bread, please?"
+        },
+        "step-2": {
+          "src": "/audio/missions/hamburger/step-2.mp3",
+          "durationMs": 2479,
+          "text": "I'd like some meat, please."
+        },
+        "step-3": {
+          "src": "/audio/missions/hamburger/step-3.mp3",
+          "durationMs": 2538,
+          "text": "Can I have some cheese, please?"
+        },
+        "step-4": {
+          "src": "/audio/missions/hamburger/step-4.mp3",
+          "durationMs": 2626,
+          "text": "I'd like some lettuce, please."
+        }
+      },
+      "buddy": {
+        "intro": {
+          "src": "/audio/missions/hamburger/buddy-intro.mp3",
+          "durationMs": 2897,
+          "text": "ハンバーガーを つくる おてつだい しよう！"
+        },
+        "ask": {
+          "src": "/audio/missions/hamburger/buddy-ask.mp3",
+          "durationMs": 1266,
+          "text": "どれ かな？"
+        },
+        "correct": {
+          "src": "/audio/missions/hamburger/buddy-correct.mp3",
+          "durationMs": 1253,
+          "text": "やったね！"
+        },
+        "wrong": {
+          "src": "/audio/missions/hamburger/buddy-wrong.mp3",
+          "durationMs": 2834,
+          "text": "おしい！ こっちだよ"
+        },
+        "end": {
+          "src": "/audio/missions/hamburger/buddy-end.mp3",
+          "durationMs": 2134,
+          "text": "ハンバーガーの できあがり！"
+        }
+      }
     }
   }
 }

@@ -55,7 +55,7 @@ async function checkAssets(manifest) {
     const art = [
       mission.backgroundUrl,
       mission.coverUrl,
-      ...(mission.dish ? [mission.dish.potUrl, mission.dish.resultUrl] : []),
+      ...[mission.dish?.potUrl, mission.dish?.resultUrl].filter(Boolean),
       ...["bear", "bunny"].flatMap((who) => [
         `/missions/otukai/${who}-happy.webp`,
         `/missions/otukai/${who}-sad.webp`,
@@ -73,7 +73,7 @@ async function checkAssets(manifest) {
 
     const wanted = [
       ...mission.items
-        .filter((item) => item.wordAudioUrl.startsWith("/audio/missions/"))
+        .filter((item) => item.wordAudioUrl.startsWith(`/audio/missions/${mission.id}/`))
         .map((item) => ({ group: "words", key: item.id, text: item.word, src: item.wordAudioUrl })),
       ...mission.steps.map((step) => ({
         group: "steps",

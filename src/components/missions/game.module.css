@@ -415,9 +415,10 @@
   .potBox {
     width: min(82vw, 36dvh);
   }
+  /* 背の高い絵（ハンバーガー）がボタンに重ならないよう、高さも決める */
   .dishResult {
     width: min(82vw, 36dvh);
-    height: auto;
+    height: 27dvh;
   }
 }
 

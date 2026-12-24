@@ -135,6 +135,56 @@
         "public/books/otukai/items/apples.png"
       ],
       "prompt": "A plate of Japanese curry and rice with visible pieces of potato, carrot and meat, a spoon beside it, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "burger-bg": {
+      "width": 1536,
+      "height": 704,
+      "out": "public/missions/hamburger",
+      "refs": [
+        "public/books/otukai/shelf.jpg",
+        "public/books/otukai/counter.jpg"
+      ],
+      "prompt": "Background scene inside a small friendly hamburger shop in the same style as the reference images: yellow and red striped awning across the whole top, wooden shelves on the left with ketchup bottles, cups and plates, a window with blue sky on the right, a wide empty wooden counter across the bottom third. No characters, no people, no animals, no food on the counter, no signs."
+    },
+    "bun": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A round hamburger bun cut in two halves, golden top with sesame seeds, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "patty": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A single cooked round hamburger meat patty, brown with grill marks, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "lettuce": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A fresh head of green leaf lettuce, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "burger": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A tall tasty hamburger on a white plate: sesame bun, meat patty, yellow cheese slice and green lettuce clearly visible, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
     }
   }
 }

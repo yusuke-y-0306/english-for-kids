@@ -55,8 +55,8 @@ export type BuddyLine = {
 
 /** 料理のように、正解を渡すごとに出来上がっていくもの — issue #186 */
 export type MissionDish = {
-  /** 材料がたまる入れ物（なべ）の絵 */
-  potUrl: string;
+  /** 材料がたまる入れ物（なべ）の絵。無ければ、出来上がりだけを最後に見せる */
+  potUrl?: string;
   /** 全部そろったら出てくる絵（カレー） */
   resultUrl: string;
   /** 出来上がりの名前（かな）。絵の代替テキストにも使う */
@@ -174,7 +174,7 @@ function asDish(value: unknown, path: string): MissionDish {
   const dish = asObject(value, path, "dish");
   rejectUnknownKeys(dish, ["potUrl", "resultUrl", "name"], path, "dish");
   return {
-    potUrl: asPublicPath(dish.potUrl, path, "dish.potUrl"),
+    potUrl: dish.potUrl === undefined ? undefined : asPublicPath(dish.potUrl, path, "dish.potUrl"),
     resultUrl: asPublicPath(dish.resultUrl, path, "dish.resultUrl"),
     name: asKana(dish.name, path, "dish.name", { max: 20 }),
   };

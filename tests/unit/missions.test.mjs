@@ -268,25 +268,35 @@ describe("料理 (#186)", () => {
     for (const entry of mission.items) assert.equal(entry.vocab.list, "starters", entry.id);
   });
 
-  test("レストランの絵と音声がそろっていて、記録した文が本文と一致する", async () => {
-    const mission = findMission("restaurant");
+  test("全ミッションの絵と音声がそろっていて、記録した文が本文と一致する", async () => {
     const manifest = JSON.parse(await readFile(path.join("content", "missions", "_audio.json"), "utf8"));
-    const paths = [
-      mission.backgroundUrl,
-      mission.coverUrl,
-      mission.dish.potUrl,
-      mission.dish.resultUrl,
-      ...mission.items.flatMap((it) => [it.imageUrl, it.wordAudioUrl]),
-      ...mission.steps.map((step) => step.audioUrl),
-      ...BUDDY_LINE_IDS.map((line) => mission.buddy[line].audioUrl),
-    ];
-    for (const publicPath of paths) {
-      const info = await stat(path.join("public", publicPath)).catch(() => null);
-      assert.ok(info && info.size > 0, `${publicPath} がありません`);
+    for (const mission of missionSources.map((source) => buildMission(source))) {
+      const paths = [
+        mission.backgroundUrl,
+        mission.coverUrl,
+        mission.dish?.potUrl,
+        mission.dish?.resultUrl,
+        ...mission.items.flatMap((it) => [it.imageUrl, it.wordAudioUrl]),
+        ...mission.steps.map((step) => step.audioUrl),
+        ...BUDDY_LINE_IDS.map((line) => mission.buddy[line].audioUrl),
+      ].filter(Boolean);
+      for (const publicPath of paths) {
+        const info = await stat(path.join("public", publicPath)).catch(() => null);
+        assert.ok(info && info.size > 0, `${publicPath} がありません`);
+      }
+      for (const step of mission.steps) {
+        assert.equal(manifest.missions[mission.id].steps[step.id].text, step.english);
+      }
     }
-    for (const step of mission.steps) {
-      assert.equal(manifest.missions.restaurant.steps[step.id].text, step.english);
-    }
+  });
+
+  test("ハンバーガーはなべ無しで、例外は理由つきの lettuce だけ", () => {
+    const mission = findMission("hamburger");
+    assert.equal(mission.dish.potUrl, undefined);
+    assert.equal(mission.dish.name, "ハンバーガー");
+    const exceptions = mission.items.filter((entry) => entry.vocab.list === "exception");
+    assert.deepEqual(exceptions.map((entry) => entry.id), ["lettuce"]);
+    assert.ok(exceptions[0].vocab.reason);
   });
 });
 
