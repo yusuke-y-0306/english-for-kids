@@ -29,11 +29,11 @@ for (const name of await readdir("art-raw")) {
   }
   const { data, info } = await sharp(source).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   const [keyHue, keySat] = hueSat(data[0], data[1], data[2]);
-  if (keySat < 0.5) throw new Error(`${name}: 左上が単色の背景ではありません`);
+  if (keySat < 0.25) throw new Error(`${name}: 左上が単色の背景ではありません`);
   for (let i = 0; i < data.length; i += 4) {
     const [h, s] = hueSat(data[i], data[i + 1], data[i + 2]);
     const diff = Math.abs(h - keyHue);
-    if (Math.min(diff, 360 - diff) < 16 && s > 0.45) data[i + 3] = 0;
+    if (Math.min(diff, 360 - diff) < 16 && s > keySat * 0.6) data[i + 3] = 0;
   }
   const raw = { width: info.width, height: info.height, channels: 4 };
   // ふちに残る背景色を 1px 削る

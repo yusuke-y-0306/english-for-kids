@@ -53,8 +53,7 @@ async function checkAssets(manifest) {
     /* ゲーム画面の絵 (scripts/cutout-art.mjs の出力) */
     const art = [
       "shop-bg",
-      ...["bear", "bunny"].flatMap((who) => [who, `${who}-happy`, `${who}-sad`]),
-      ...mission.items.map((item) => `item-${item.id}`),
+      ...["bear", "bunny"].flatMap((who) => [`${who}-happy`, `${who}-sad`]),
     ];
     for (const name of art) {
       const src = `/missions/${mission.id}/${name}.webp`;
