@@ -9,6 +9,8 @@ import path from "node:path";
 import sharp from "sharp";
 
 const OUT = "public/missions/otukai";
+/** 背景の濃さ（0 = 原画のまま、1 = いちばん濃い） */
+const BG_DEPTH = 0.8;
 
 /** 色相（0-360）と彩度（0-1） */
 function hueSat(r, g, b) {
@@ -24,7 +26,12 @@ for (const name of await readdir("art-raw")) {
   const source = path.join("art-raw", name);
   const target = path.join(OUT, name.replace(/\.png$/, ".webp"));
   if (name === "shop-bg.png") {
-    await sharp(source).webp({ quality: 82 }).toFile(target);
+    // 水彩のままだと淡いので、濃いところほど濃くして線を立てる（白はほぼそのまま）
+    const bg = await sharp(source).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    for (let i = 0; i < bg.data.length; i++) {
+      bg.data[i] = Math.round(bg.data[i] * (1 - BG_DEPTH + (BG_DEPTH * bg.data[i]) / 255));
+    }
+    await sharp(bg.data, { raw: bg.info }).modulate({ saturation: 1.25 }).webp({ quality: 82 }).toFile(target);
     continue;
   }
   const { data, info } = await sharp(source).ensureAlpha().raw().toBuffer({ resolveWithObject: true });

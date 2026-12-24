@@ -177,9 +177,9 @@ export default function GameSkin({ view }: { view: MissionView }) {
                     {answered && (isTarget || chosen) && (
                       <svg viewBox="0 0 100 100" aria-hidden className={cn(styles.mark, styles.pop)}>
                         {isTarget ? (
-                          <circle cx="50" cy="50" r="44" stroke="#e0803f" strokeWidth="9" />
+                          <circle cx="50" cy="50" r="44" stroke="#f27d1c" strokeWidth="9" />
                         ) : (
-                          <path d="m22 22 56 56M78 22 22 78" stroke="#5b8fb5" strokeWidth="11" />
+                          <path d="m22 22 56 56M78 22 22 78" stroke="#3688c6" strokeWidth="11" />
                         )}
                       </svg>
                     )}
