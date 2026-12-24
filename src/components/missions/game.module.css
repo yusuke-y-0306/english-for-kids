@@ -221,28 +221,45 @@
   flex-shrink: 0;
   flex-direction: column;
   align-items: center;
-  margin-top: -6dvh;
+  margin-top: -2dvh;
   position: relative;
 }
-/* 入れた材料は、丸い札に載せてなべの上に並べる（小さくても見分けられるように） */
-.added {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  min-height: min(7vw, 11dvh);
+/* なべの絵と同じ縦横比の箱。材料はこの箱の割合で、なべの口の内側に置く */
+.potBox {
   position: relative;
-  z-index: 1;
-  margin-bottom: -10px;
+  width: min(100%, clamp(100px, 37dvh, 320px) * 640 / 498);
+  aspect-ratio: 640 / 498;
+}
+.added {
+  position: absolute;
+  inset: 0;
 }
 .added li {
-  display: flex;
+  position: absolute;
+}
+.added li:nth-child(1) {
+  left: 18%;
+  top: 17%;
+  width: 32%;
+  height: 31%;
+}
+.added li:nth-child(2) {
+  left: 52%;
+  top: 13%;
+  width: 29%;
+  height: 35%;
+}
+.added li:nth-child(3) {
+  left: 29%;
+  top: 29%;
   width: 25%;
-  max-width: 96px;
-  aspect-ratio: 1;
-  padding: 3px;
-  border: 2px solid var(--line);
-  border-radius: 999px;
-  background: #fffaf0;
+  height: 28%;
+}
+.added li:nth-child(4) {
+  left: 50%;
+  top: 31%;
+  width: 29%;
+  height: 26%;
 }
 .added img,
 .pot,
@@ -251,9 +268,6 @@
   height: 100%;
   object-fit: contain;
   filter: var(--vivid) drop-shadow(0 4px 3px rgb(74 42 24 / 35%));
-}
-.pot {
-  height: clamp(100px, 37dvh, 320px);
 }
 .dishResult {
   height: clamp(120px, 45dvh, 380px);
@@ -357,23 +371,48 @@
   .character {
     max-height: 30dvh;
   }
+  /* たて向きは、大きななべを 2 人の後ろに置く（重なるところは 2 人が前） */
   .kitchen {
     grid-template-columns: 3fr 2fr;
+    position: relative;
   }
-  .cook .character {
-    max-height: 15dvh;
+  .kitchen .play {
+    position: relative;
+    z-index: 3;
+  }
+  .cook .character,
+  .kitchen .buddy {
+    position: relative;
+    z-index: 2;
+  }
+  .cook .character,
+  .kitchen .buddy .character {
+    max-height: 18dvh;
+  }
+  /* 吹き出しは小さめにして耳の近くまで下げ、なべの中身を隠さない */
+  .kitchen .buddy .say {
+    position: relative;
+    z-index: 1;
+    margin-bottom: -16px;
+    padding: 3px 8px;
+    font-size: 0.85rem;
+    line-height: 1.3;
   }
   .dish {
-    margin-top: -2dvh;
+    position: absolute;
+    right: 0;
+    bottom: 11dvh;
+    left: 0;
+    z-index: 1;
+    margin: 0;
+    pointer-events: none;
   }
-  .added {
-    min-height: 13vw;
-  }
-  .pot {
-    height: 17dvh;
+  .potBox {
+    width: min(82vw, 36dvh);
   }
   .dishResult {
-    height: 21dvh;
+    width: min(82vw, 36dvh);
+    height: auto;
   }
 }
 

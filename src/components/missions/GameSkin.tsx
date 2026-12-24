@@ -70,7 +70,9 @@ function Dish({ view }: { view: MissionView }) {
         // eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す
         <img src={dish.resultUrl} alt={dish.name} className={cn(styles.dishResult, styles.pop)} />
       ) : (
-        <>
+        <div className={styles.potBox}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す */}
+          <img src={dish.potUrl} alt="なべ" className={styles.pot} />
           <ul className={styles.added} aria-label="いれた ざいりょう">
             {added.map((item) => (
               <li key={item.id} className={styles.pop}>
@@ -79,9 +81,7 @@ function Dish({ view }: { view: MissionView }) {
               </li>
             ))}
           </ul>
-          {/* eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す */}
-          <img src={dish.potUrl} alt="なべ" className={styles.pot} />
-        </>
+        </div>
       )}
     </div>
   );
