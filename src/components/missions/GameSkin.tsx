@@ -145,7 +145,7 @@ export default function GameSkin({ view }: { view: MissionView }) {
         </div>
       </header>
 
-      <main className={styles.scene}>
+      <main className={cn(styles.scene, mission.dish && styles.kitchen)}>
         <div className={cn(styles.customer, mission.dish && styles.cook)}>
           <Character who="bunny" mood={mood} alt={mission.dish ? "コックのウサギ" : "お客さんのウサギ"} />
           <Dish view={view} />

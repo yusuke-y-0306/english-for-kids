@@ -204,9 +204,16 @@
   text-underline-offset: 5px;
 }
 
-/* ---- 料理: ウサギの手前に、なべと入れた材料 (issue #186) ---- */
+/* ---- 料理: ウサギの手前に、大きななべと入れた材料 (issue #186) ---- */
+/* なべが主役なので、ウサギの側の列を広げる */
+.kitchen {
+  grid-template-columns: 31vw minmax(0, 1fr) 18vw;
+}
+.cook {
+  gap: 0;
+}
 .cook .character {
-  max-height: 52dvh;
+  max-height: 40dvh;
 }
 .dish {
   display: flex;
@@ -222,15 +229,15 @@
   display: flex;
   justify-content: center;
   width: 100%;
-  min-height: min(5.2vw, 7dvh);
+  min-height: min(7vw, 11dvh);
   position: relative;
   z-index: 1;
-  margin-bottom: -6px;
+  margin-bottom: -10px;
 }
 .added li {
   display: flex;
   width: 25%;
-  max-width: 76px;
+  max-width: 96px;
   aspect-ratio: 1;
   padding: 3px;
   border: 2px solid var(--line);
@@ -246,10 +253,10 @@
   filter: var(--vivid) drop-shadow(0 4px 3px rgb(74 42 24 / 35%));
 }
 .pot {
-  height: clamp(60px, 18dvh, 150px);
+  height: clamp(100px, 37dvh, 320px);
 }
 .dishResult {
-  height: clamp(90px, 27dvh, 220px);
+  height: clamp(120px, 45dvh, 380px);
 }
 
 /* ---- 絵カード ---- */
@@ -350,29 +357,23 @@
   .character {
     max-height: 30dvh;
   }
+  .kitchen {
+    grid-template-columns: 3fr 2fr;
+  }
   .cook .character {
-    max-height: 21dvh;
+    max-height: 15dvh;
   }
   .dish {
-    margin-top: -3dvh;
+    margin-top: -2dvh;
   }
   .added {
-    min-height: 11.5vw;
+    min-height: 13vw;
   }
   .pot {
-    height: 9dvh;
+    height: 17dvh;
   }
   .dishResult {
-    height: 13dvh;
-  }
-  .choice {
-    width: 29%;
-  }
-  .order {
-    font-size: clamp(1.2rem, 6vw, 2.1rem);
-  }
-  .shout {
-    font-size: clamp(2.6rem, 15vw, 4.6rem);
+    height: 21dvh;
   }
 }
 
