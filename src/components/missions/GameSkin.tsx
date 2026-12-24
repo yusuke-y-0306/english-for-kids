@@ -48,6 +48,45 @@ function Star({ className }: { className?: string }) {
   );
 }
 
+/** 材料がたまっていくなべ。全部そろったら料理に変わる — issue #186 */
+function Dish({ view }: { view: MissionView }) {
+  const { mission, state } = view;
+  const { dish } = mission;
+  if (!dish) return null;
+  const done = state.phase === "finished";
+  /* 答えたら（まちがいでも正解を見せて）その材料を入れる。責めずに、必ず完成する */
+  const count = done
+    ? mission.steps.length
+    : state.phase === "intro"
+      ? 0
+      : state.stepIndex + (state.phase === "answered" ? 1 : 0);
+  const added = mission.steps
+    .slice(0, count)
+    .map((step) => mission.items.find((item) => item.id === step.targetId)!);
+
+  return (
+    <div className={styles.dish} data-dish={done ? "done" : added.length}>
+      {done ? (
+        // eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す
+        <img src={dish.resultUrl} alt={dish.name} className={cn(styles.dishResult, styles.pop)} />
+      ) : (
+        <>
+          <ul className={styles.added} aria-label="いれた ざいりょう">
+            {added.map((item) => (
+              <li key={item.id} className={styles.pop}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す */}
+                <img src={item.imageUrl} alt={item.word} />
+              </li>
+            ))}
+          </ul>
+          {/* eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す */}
+          <img src={dish.potUrl} alt="なべ" className={styles.pot} />
+        </>
+      )}
+    </div>
+  );
+}
+
 /** 答えのあとに、お客さんのセリフの中の「答えの語」に下線を引く */
 function underlineTarget(sentence: string, word: string) {
   const index = sentence.toLowerCase().indexOf(word.toLowerCase());
@@ -70,7 +109,11 @@ export default function GameSkin({ view }: { view: MissionView }) {
   const playing = asking || answered;
 
   return (
-    <div data-skin="game" className={styles.stage}>
+    <div
+      data-skin="game"
+      className={styles.stage}
+      style={{ "--scene": `url("${mission.backgroundUrl}")` } as React.CSSProperties}
+    >
       <header className={styles.header}>
         {playing || finished ? (
           <ol
@@ -103,8 +146,9 @@ export default function GameSkin({ view }: { view: MissionView }) {
       </header>
 
       <main className={styles.scene}>
-        <div className={styles.customer}>
-          <Character who="bunny" mood={mood} alt="お客さんのウサギ" />
+        <div className={cn(styles.customer, mission.dish && styles.cook)}>
+          <Character who="bunny" mood={mood} alt={mission.dish ? "コックのウサギ" : "お客さんのウサギ"} />
+          <Dish view={view} />
         </div>
 
         <section className={cn(styles.play, !playing && styles.center)}>

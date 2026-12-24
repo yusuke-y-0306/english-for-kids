@@ -21,7 +21,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: url("/missions/otukai/shop-bg.webp") center / cover no-repeat;
+  background: var(--scene) center / cover no-repeat;
 }
 
 /* ---- うえの バー ---- */
@@ -204,6 +204,54 @@
   text-underline-offset: 5px;
 }
 
+/* ---- 料理: ウサギの手前に、なべと入れた材料 (issue #186) ---- */
+.cook .character {
+  max-height: 52dvh;
+}
+.dish {
+  display: flex;
+  width: 100%;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -6dvh;
+  position: relative;
+}
+/* 入れた材料は、丸い札に載せてなべの上に並べる（小さくても見分けられるように） */
+.added {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: min(5.2vw, 7dvh);
+  position: relative;
+  z-index: 1;
+  margin-bottom: -6px;
+}
+.added li {
+  display: flex;
+  width: 25%;
+  max-width: 76px;
+  aspect-ratio: 1;
+  padding: 3px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: #fffaf0;
+}
+.added img,
+.pot,
+.dishResult {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: var(--vivid) drop-shadow(0 4px 3px rgb(74 42 24 / 35%));
+}
+.pot {
+  height: clamp(60px, 18dvh, 150px);
+}
+.dishResult {
+  height: clamp(90px, 27dvh, 220px);
+}
+
 /* ---- 絵カード ---- */
 .cards {
   display: flex;
@@ -301,6 +349,21 @@
   }
   .character {
     max-height: 30dvh;
+  }
+  .cook .character {
+    max-height: 21dvh;
+  }
+  .dish {
+    margin-top: -3dvh;
+  }
+  .added {
+    min-height: 11.5vw;
+  }
+  .pot {
+    height: 9dvh;
+  }
+  .dishResult {
+    height: 13dvh;
   }
   .choice {
     width: 29%;

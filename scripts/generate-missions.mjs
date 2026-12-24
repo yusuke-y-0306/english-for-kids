@@ -5,7 +5,7 @@
  * 2 種類の音声を作る:
  *  - お客さんのセリフ: `steps[].english` を英語の声で 1 本ずつ
  *  - バディの一言: `buddy.<line>.text` を日本語の声で 1 本ずつ
- * 単語の音声は絵本「おつかい」のものを使うので、ここでは作らない。
+ *  - 単語: `wordAudioUrl` が /audio/missions/ の品物だけ（絵本の音声を使う品物は作らない）
  *
  * TTS は絵本と同じ実装 (`scripts/chant-tts.py` = edge-tts)。読み上げた文は
  * `content/missions/_audio.json` に残すので、本文を直して音声を作り直し忘れると
@@ -88,8 +88,17 @@ async function main() {
   const next = { en: EN_VOICE, ja: JA_VOICE, missions: {} };
 
   for (const mission of missions) {
-    const entries = { steps: {}, buddy: {} };
+    const entries = { words: {}, steps: {}, buddy: {} };
     const wanted = [
+      ...mission.items
+        .filter((item) => item.wordAudioUrl.startsWith("/audio/missions/"))
+        .map((item) => ({
+          group: "words",
+          key: item.id,
+          text: item.word,
+          src: item.wordAudioUrl,
+          tts: EN_VOICE,
+        })),
       ...mission.steps.map((step) => ({
         group: "steps",
         key: step.id,
@@ -162,7 +171,7 @@ async function main() {
 
   /* 未生成が残っていないか（既存ファイルも含めて確認） */
   for (const mission of missions) {
-    for (const group of ["steps", "buddy"]) {
+    for (const group of ["words", "steps", "buddy"]) {
       for (const [key, entry] of Object.entries(next.missions[mission.id][group])) {
         if (!entry) throw new Error(`${mission.id} ${key}: 音声情報がありません`);
         if (!(await exists(path.join("public", entry.src)))) {

@@ -45,6 +45,96 @@
         "public/books/otukai/items/mom.png"
       ],
       "prompt": "Exactly the same character as the reference image: same face shape, same body proportions, same colors, same clothes, same size in frame, full body. Keep a plain flat solid cyan background, no shadow. Change only the expression and pose: puzzled, head slightly tilted, small mouth, one paw at the chin. Not crying."
+    },
+    "kitchen-bg": {
+      "width": 1536,
+      "height": 704,
+      "out": "public/missions/restaurant",
+      "refs": [
+        "public/books/otukai/shelf.jpg",
+        "public/books/otukai/counter.jpg"
+      ],
+      "prompt": "Background scene inside a cozy home kitchen in the same style as the reference images: wooden cupboards and shelves with jars and pans on the left, a window with blue sky and a small curtain on the right, tiled wall, a wide empty wooden kitchen table across the bottom third. No characters, no people, no animals, no food on the table."
+    },
+    "potato": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/restaurant",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "Two whole brown potatoes, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "carrot": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/restaurant",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "One whole orange carrot with green leaves, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "onion": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/restaurant",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "One whole golden-brown onion, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "meat": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/restaurant",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A piece of raw red meat, a thick steak with white fat edge, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "tomato": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/restaurant",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "One whole ripe red tomato with a green stem, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "egg": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/restaurant",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "Two whole cream-white eggs, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "pot": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/restaurant",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A large round red cooking pot with two handles, open with no lid, empty, seen slightly from above, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "curry": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/restaurant",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A plate of Japanese curry and rice with visible pieces of potato, carrot and meat, a spoon beside it, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
     }
   }
 }
