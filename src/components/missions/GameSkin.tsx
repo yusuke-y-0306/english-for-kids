@@ -70,7 +70,9 @@ function Dish({ view }: { view: MissionView }) {
         // eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す
         <img src={dish.resultUrl} alt={dish.name} className={cn(styles.dishResult, styles.pop)} />
       ) : (
-        <>
+        <div className={styles.potBox}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す */}
+          <img src={dish.potUrl} alt="なべ" className={styles.pot} />
           <ul className={styles.added} aria-label="いれた ざいりょう">
             {added.map((item) => (
               <li key={item.id} className={styles.pop}>
@@ -79,9 +81,7 @@ function Dish({ view }: { view: MissionView }) {
               </li>
             ))}
           </ul>
-          {/* eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す */}
-          <img src={dish.potUrl} alt="なべ" className={styles.pot} />
-        </>
+        </div>
       )}
     </div>
   );
@@ -145,7 +145,7 @@ export default function GameSkin({ view }: { view: MissionView }) {
         </div>
       </header>
 
-      <main className={styles.scene}>
+      <main className={cn(styles.scene, mission.dish && styles.kitchen)}>
         <div className={cn(styles.customer, mission.dish && styles.cook)}>
           <Character who="bunny" mood={mood} alt={mission.dish ? "コックのウサギ" : "お客さんのウサギ"} />
           <Dish view={view} />
