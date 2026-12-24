@@ -11,8 +11,14 @@
  */
 
 import { categories, playCategories, type Word } from "./words";
+import { createRng, shuffleWith } from "./quiz/floating";
 
-export type QuizLevelId = "listening" | "beginner" | "intermediate" | "advanced";
+export type QuizLevelId =
+  | "listening"
+  | "floating"
+  | "beginner"
+  | "intermediate"
+  | "advanced";
 
 export type QuizQuestion = {
   id: string;
@@ -66,6 +72,15 @@ export const quizLevels: QuizLevel[] = [
     ink: "#1f5f8b",
   },
   {
+    id: "floating",
+    label: "うごく ことばさがし",
+    en: "Floating",
+    emoji: "🎈",
+    desc: "おとを きいて、うごく ことばを さがそう。",
+    color: "#f1ecff",
+    ink: "#5b3f9e",
+  },
+  {
     id: "beginner",
     label: "はじめて",
     en: "Beginner",
@@ -107,12 +122,7 @@ export function isQuizLevelId(value: unknown): value is QuizLevelId {
  * ------------------------------------------------------------------ */
 
 export function shuffle<T>(arr: readonly T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
+  return shuffleWith(arr, Math.random);
 }
 
 function uniqueByEn<T extends { en: string }>(words: T[]): T[] {
@@ -212,6 +222,100 @@ function buildListeningQuestions(count: number): QuizQuestion[] {
       explanation: `“${word.en}” は「${word.ja}」だよ。`,
     };
   });
+}
+
+/* ------------------------------------------------------------------ *
+ * うごく ことばさがし — 音をきいて 動く 単語を さがす（#172）
+ * ------------------------------------------------------------------ */
+
+/**
+ * 1 問に 出す ダミーの数。正解 1 + ダミー 6 = 7 語（画面あたり 7 語以内）。
+ * 狭い画面では 画面側が 4 語に 絞る（`visibleIndexes`）。
+ */
+export const FLOATING_DECOY_COUNT = 6;
+
+/** うごく ことばさがし で 使える単語（#85 と 同じ 具体名詞だけ） */
+function floatingPool(): Word[] {
+  return uniqueByEn(listeningWords());
+}
+
+/**
+ * うごく ことばさがし の 1 問。
+ *
+ * - 音 → 文字 で 答えるので、`pictures`（絵文字）は **持たせない**（#172）
+ * - ダミーは #85 と同じ規則（同じカテゴリ優先・語も絵も重複させない）
+ * - `rng` を 渡すと 出題も 決定的になる（テスト用）。`usedIds` は 直近に出した語
+ */
+export function buildFloatingQuestion(
+  rng: () => number,
+  usedIds: readonly string[] = [],
+): QuizQuestion {
+  const pool = floatingPool();
+  /* 直近と 同じ語を 続けて 出さない。全員 出し切ったら 最初から */
+  const fresh = pool.filter((w) => !usedIds.includes(w.id));
+  const source = fresh.length > 0 ? fresh : pool;
+  const word = shuffleWith(source, rng)[0];
+
+  const categoryId = word.id.split("/")[0];
+  const candidates = pool.filter(
+    (w) => w.id !== word.id && w.ja !== word.ja && w.en !== word.en,
+  );
+  const sameCategory = candidates.filter((w) => w.id.startsWith(`${categoryId}/`));
+
+  /* 1 周目: 語も 絵も 重ならない（#85 と同じ条件）。2 周目: 文字が 重ならなければ OK。
+     画面には 文字しか 出ないので、絵の重なりは 見た目に 影響しない */
+  const ordered = [
+    ...shuffleWith(sameCategory, rng),
+    ...shuffleWith(candidates, rng),
+  ];
+  const distractors: Word[] = [];
+  const usedEn = new Set([word.en]);
+  const usedEmoji = new Set([word.emoji]);
+  const add = (candidate: Word) => {
+    if (distractors.length >= FLOATING_DECOY_COUNT) return;
+    if (usedEn.has(candidate.en) || distractors.some((d) => d.id === candidate.id)) return;
+    usedEn.add(candidate.en);
+    usedEmoji.add(candidate.emoji);
+    distractors.push(candidate);
+  };
+  for (const candidate of ordered) {
+    if (usedEmoji.has(candidate.emoji)) continue;
+    add(candidate);
+  }
+  for (const candidate of ordered) add(candidate);
+
+  if (distractors.length < FLOATING_DECOY_COUNT) {
+    throw new Error(`floating quiz: ダミーが足りません (${word.id})`);
+  }
+
+  const options = shuffleWith([word, ...distractors], rng);
+
+  return {
+    id: `floating-${word.id}`,
+    // 進捗キーはコンテンツ側の不変 ID (#83)。`en` から組み立てない。
+    wordId: word.id,
+    promptJa: "おとを きいて、ことばを さがそう。",
+    choices: options.map((w) => w.en),
+    answer: options.indexOf(word),
+    explanation: `“${word.en}” は「${word.ja}」だよ。`,
+  };
+}
+
+/**
+ * `buildRound("floating")` 用。1 ラウンド = 8 問（同じ語は 続けて 出さない）。
+ * 画面は これを使わず 1 問ずつ 作る（ラウンドに 終わりがないため #172）。
+ */
+function buildFloatingQuestions(count: number): QuizQuestion[] {
+  /* 他の レベルと同じく、呼ぶたびに 違う 出題（シードは 乱数から） */
+  const rng = createRng(Math.floor(Math.random() * 4294967296));
+  const used: string[] = [];
+  const questions: QuizQuestion[] = [];
+  for (let i = 0; i < count; i++) {
+    const question = buildFloatingQuestion(rng, used);
+    if (question.wordId) used.push(question.wordId);
+    questions.push({ ...question, id: `floating-${i}-${question.wordId}` });
+  }
+  return questions;
 }
 
 /* ------------------------------------------------------------------ *
@@ -514,6 +618,8 @@ export function buildRound(
   switch (level) {
     case "listening":
       return buildListeningQuestions(count);
+    case "floating":
+      return buildFloatingQuestions(count);
     case "beginner":
       return buildBeginnerQuestions(count);
     case "intermediate":

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties }
 import Link from "next/link";
 import { MuteToggle } from "@/components/audio/MuteToggle";
 import { SpeakButton } from "@/components/audio/SpeakButton";
+import { FloatingWordSearch } from "@/components/quiz/FloatingWordSearch";
 import { playPraise, playWordAudio, stopWordAudio } from "@/lib/audio/play";
 import { useAudioMuted } from "@/lib/audio/use-audio-muted";
 import { newClientId } from "@/lib/client-id";
@@ -78,7 +79,7 @@ function subscribeStore(onChange: () => void) {
   };
 }
 
-type Screen = "title" | "playing" | "result";
+type Screen = "title" | "playing" | "floating" | "result";
 
 type RoundResult = { answerId: string; wordId: string | null; correct: boolean };
 
@@ -260,10 +261,7 @@ export default function QuizPage() {
   }, [screen, isListening, question, answerWord]);
 
   function start(l: QuizLevel) {
-    roundRef.current = { id: newClientId(), results: [] };
     setLevel(l);
-    setQuestions(buildRound(l.id));
-    setIndex(0);
     setSelected(null);
     setScore(0);
     setCorrectCount(0);
@@ -272,6 +270,18 @@ export default function QuizPage() {
     setNewRecord(false);
     setShake(0);
     setAudioHint("none");
+
+    /* うごく ことばさがし (#172) は ラウンドの 終わりが ない 専用の 画面 */
+    if (l.id === "floating") {
+      setQuestions([]);
+      setIndex(0);
+      setScreen("floating");
+      return;
+    }
+
+    roundRef.current = { id: newClientId(), results: [] };
+    setQuestions(buildRound(l.id));
+    setIndex(0);
     setScreen("playing");
   }
 
@@ -383,18 +393,20 @@ export default function QuizPage() {
   const stars = starsFor(correctCount, total);
 
   return (
-    <main className="app-shell app-shell--practice app-main flex flex-col">
+    <main
+      className={`app-shell ${screen === "floating" ? "" : "app-shell--practice"} app-main flex flex-col`}
+    >
       {burst > 0 && <Confetti burstKey={burst} />}
 
       {/* ヘッダー */}
       <header className="flex items-center justify-between gap-3 rounded-full border-2 border-white bg-white/85 px-3 py-2.5 shadow-[0_5px_16px_rgba(122,104,87,0.12)] sm:px-4">
-        {screen === "playing" ? (
+        {screen === "playing" || screen === "floating" ? (
           <button
             onClick={() => {
               stopWordAudio();
               setScreen("title");
             }}
-            className="rounded-full px-3 py-1.5 text-sm font-extrabold text-[#5b4a3c] transition hover:bg-[#fff6e3] hover:text-ink"
+            className="shrink-0 rounded-full px-3 py-1.5 text-sm font-extrabold whitespace-nowrap text-[#5b4a3c] transition hover:bg-[#fff6e3] hover:text-ink"
           >
             ← レベル
           </button>
@@ -407,11 +419,11 @@ export default function QuizPage() {
           </Link>
         )}
 
-        <h1 className="text-lg font-extrabold text-ink">
+        <h1 className="min-w-0 text-base font-extrabold whitespace-nowrap text-ink ipad:text-lg">
           {screen === "title" ? "クイズ・ゲーム" : `${level.emoji} ${level.label}`}
         </h1>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           {screen === "playing" && (
             <span className="rounded-full bg-[#fff3d6] px-3 py-1.5 text-xs font-extrabold text-[#a85f08]">
               ⭐ {score}
@@ -429,7 +441,7 @@ export default function QuizPage() {
           <div className="anim-pop rounded-[32px] border-4 border-white bg-white/85 px-5 py-8 text-center shadow-[0_12px_30px_rgba(122,104,87,0.14)]">
             <div className="anim-bob text-6xl leading-none">🎮</div>
             <h2 className="mt-4 text-kid-title leading-tight font-extrabold text-ink">
-              4たくクイズに
+              クイズに
               <br className="ipad:hidden" />
               ちょうせん！
             </h2>
@@ -477,9 +489,11 @@ export default function QuizPage() {
                       {l.desc}
                     </span>
                     <span className="mt-1 block text-[0.7rem] font-extrabold text-[#7a6857]">
-                      {best[l.id]
-                        ? `🏅 ベスト ${best[l.id]} てん`
-                        : "まだ あそんだことがない"}
+                      {l.id === "floating"
+                        ? "なんかいでも あそべるよ"
+                        : best[l.id]
+                          ? `🏅 ベスト ${best[l.id]} てん`
+                          : "まだ あそんだことがない"}
                     </span>
                   </span>
                   <span
@@ -495,6 +509,11 @@ export default function QuizPage() {
           </ul>
         </div>
       )}
+
+      {/* ---------------------------------------------------------------- *
+       * うごく ことばさがし (#172)
+       * ---------------------------------------------------------------- */}
+      {screen === "floating" && <FloatingWordSearch />}
 
       {/* ---------------------------------------------------------------- *
        * プレイ中
