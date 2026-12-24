@@ -20,10 +20,10 @@ export default function PlainSkin({ view }: { view: MissionView }) {
     <main className="app-shell app-shell--practice app-main flex flex-col gap-4" data-skin="plain">
       <header className="flex items-center justify-between gap-2 rounded-full border-2 border-white bg-white/85 px-3 py-2 shadow-card sm:px-4">
         <Link
-          href="/"
+          href="/missions"
           className="rounded-full px-2 py-1.5 text-kid-label font-extrabold whitespace-nowrap text-ink-muted transition hover:bg-surface-muted hover:text-ink"
         >
-          ← ホーム
+          ← もどる
         </Link>
         <h1 className="truncate text-base font-extrabold text-ink">{mission.title}</h1>
         <MuteToggle />
@@ -134,7 +134,7 @@ export default function PlainSkin({ view }: { view: MissionView }) {
             </p>
             <p className="text-kid-body font-extrabold text-ink">{view.resultText}</p>
             <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
-              <LinkButton href="/" variant="secondary" size="lg">
+              <LinkButton href="/missions" variant="secondary" size="lg">
                 やめる
               </LinkButton>
               <Button size="lg" onClick={view.onRestart}>

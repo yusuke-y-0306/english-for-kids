@@ -96,7 +96,7 @@ export default function GameSkin({ view }: { view: MissionView }) {
             みため：ゲーム → ふつう
           </Link>
           <MuteToggle />
-          <Link href="/" aria-label="やめる" className={cn(styles.round, styles.quit)}>
+          <Link href="/missions" aria-label="やめる" className={cn(styles.round, styles.quit)}>
             <CloseIcon />
           </Link>
         </div>
@@ -205,7 +205,7 @@ export default function GameSkin({ view }: { view: MissionView }) {
               </p>
               <p className={cn(styles.bubble, styles.say)}>{view.resultText}</p>
               <div className={styles.buttons}>
-                <Link href="/" className={cn(styles.btn, styles.blue)}>
+                <Link href="/missions" className={cn(styles.btn, styles.blue)}>
                   やめる
                 </Link>
                 <button

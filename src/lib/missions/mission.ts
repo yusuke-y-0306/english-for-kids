@@ -15,8 +15,19 @@ export const MISSION_CHOICE_COUNT = 3;
 export const BUDDY_LINE_IDS = ["intro", "ask", "correct", "wrong", "end"] as const;
 export type BuddyLineId = (typeof BUDDY_LINE_IDS)[number];
 
+/**
+ * 単語の区分 — issue #184 の条件。
+ * 選択肢の単語は Cambridge Pre A1 Starters / A1 Movers のもの。それ以外は、
+ * 日本でカタカナ語として定着している身近な物の名前に限り、理由を書いて例外にする。
+ * リスト全体はリポジトリに持たない (再利用条件が未確認のため)。
+ */
+export type MissionVocab =
+  | { list: "starters" | "movers" }
+  | { list: "exception"; reason: string };
+
 export type MissionItem = {
   id: string;
+  vocab: MissionVocab;
   /** 表示・読み上げる英単語 */
   word: string;
   /** 日本語（かな）。「milk は ぎゅうにゅう だよ」に使う */
@@ -46,6 +57,10 @@ export type Mission = {
   id: string;
   title: string;
   en: string;
+  /** ミッション一覧に出す絵。public パス */
+  coverUrl: string;
+  /** ミッション一覧の一言（かな） */
+  summary: string;
   items: MissionItem[];
   steps: MissionStep[];
   buddy: Record<BuddyLineId, BuddyLine>;
@@ -114,10 +129,23 @@ function rejectUnknownKeys(
   if (unknown.length > 0) fail(path, where, `未知のフィールド: ${unknown.join(", ")}`);
 }
 
-const MISSION_KEYS = ["id", "title", "en", "items", "steps", "buddy"] as const;
-const ITEM_KEYS = ["id", "word", "ja", "imageUrl", "wordAudioUrl"] as const;
+const MISSION_KEYS = ["id", "title", "en", "coverUrl", "summary", "items", "steps", "buddy"] as const;
+const ITEM_KEYS = ["id", "word", "ja", "imageUrl", "wordAudioUrl", "vocab"] as const;
 const STEP_KEYS = ["id", "targetId", "english", "audioUrl"] as const;
 const BUDDY_KEYS = ["text", "audioUrl"] as const;
+
+function asVocab(value: unknown, path: string, where: string): MissionVocab {
+  const vocab = asObject(value, path, where);
+  if (vocab.list === "starters" || vocab.list === "movers") {
+    rejectUnknownKeys(vocab, ["list"], path, where);
+    return { list: vocab.list };
+  }
+  if (vocab.list !== "exception") {
+    fail(path, `${where}.list`, "starters / movers / exception のいずれかにしてください");
+  }
+  rejectUnknownKeys(vocab, ["list", "reason"], path, where);
+  return { list: "exception", reason: asString(vocab.reason, path, `${where}.reason`, { max: 80 }) };
+}
 
 /**
  * 1 つのミッションを検証して返す。**1 か所でも壊れていたら例外**（黙って欠けさせない）。
@@ -135,6 +163,10 @@ export function buildMission(source: MissionSource): Mission {
 
   const title = asString(root.title, path, "title", { max: 80 });
   const en = asString(root.en, path, "en", { max: 60 });
+
+  const coverUrl = asString(root.coverUrl, path, "coverUrl", { max: 160 });
+  if (!coverUrl.startsWith("/")) fail(path, "coverUrl", "public パスにしてください");
+  const summary = asKana(root.summary, path, "summary", { max: 40 });
 
   const rawItems = asArray(root.items, path, "items");
   if (rawItems.length < MISSION_CHOICE_COUNT) {
@@ -167,6 +199,7 @@ export function buildMission(source: MissionSource): Mission {
       ja: asKana(item.ja, path, `${where}.ja`, { max: 20 }),
       imageUrl,
       wordAudioUrl,
+      vocab: asVocab(item.vocab, path, `${where}.vocab`),
     };
   });
   if (new Set(items.map((item) => item.id)).size !== items.length) {
@@ -217,7 +250,7 @@ export function buildMission(source: MissionSource): Mission {
     buddy[line] = { text: asKana(entry.text, path, `${where}.text`, { max: 40 }), audioUrl };
   }
 
-  return { id, title, en, items, steps, buddy };
+  return { id, title, en, coverUrl, summary, items, steps, buddy };
 }
 
 /** レジストリ全体を検証する。id の重複は 1 つずつでは見つからない */

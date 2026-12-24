@@ -9,6 +9,8 @@ export const missionData = {
   id: "otukai",
   title: "おみせやさん",
   en: "At the Shop",
+  coverUrl: "/books/otukai/items/shopkeeper.png",
+  summary: "おきゃくさんの ちゅうもんを きこう",
   items: [
     {
       id: "milk",
@@ -16,6 +18,7 @@ export const missionData = {
       ja: "ぎゅうにゅう",
       imageUrl: "/books/otukai/items/milk.png",
       wordAudioUrl: "/audio/books/otukai/words/milk.mp3",
+      vocab: { list: "starters" },
     },
     {
       id: "bread",
@@ -23,6 +26,7 @@ export const missionData = {
       ja: "パン",
       imageUrl: "/books/otukai/items/bread.png",
       wordAudioUrl: "/audio/books/otukai/words/bread.mp3",
+      vocab: { list: "starters" },
     },
     {
       id: "apples",
@@ -30,6 +34,7 @@ export const missionData = {
       ja: "りんご",
       imageUrl: "/books/otukai/items/apples.png",
       wordAudioUrl: "/audio/books/otukai/words/apples.mp3",
+      vocab: { list: "starters" },
     },
     {
       id: "bananas",
@@ -37,6 +42,7 @@ export const missionData = {
       ja: "バナナ",
       imageUrl: "/books/otukai/items/bananas.png",
       wordAudioUrl: "/audio/books/otukai/words/bananas.mp3",
+      vocab: { list: "starters" },
     },
     {
       id: "cheese",
@@ -44,6 +50,7 @@ export const missionData = {
       ja: "チーズ",
       imageUrl: "/books/otukai/items/cheese.png",
       wordAudioUrl: "/audio/books/otukai/words/cheese.mp3",
+      vocab: { list: "movers" },
     },
     {
       id: "cereal",
@@ -51,6 +58,7 @@ export const missionData = {
       ja: "シリアル",
       imageUrl: "/books/otukai/items/cereal.png",
       wordAudioUrl: "/audio/books/otukai/words/cereal.mp3",
+      vocab: { list: "exception", reason: "カタカナ語「シリアル」(Flyers)" },
     },
     {
       id: "jam",
@@ -58,6 +66,7 @@ export const missionData = {
       ja: "いちごジャム",
       imageUrl: "/books/otukai/items/jam.png",
       wordAudioUrl: "/audio/books/otukai/words/jam.mp3",
+      vocab: { list: "exception", reason: "カタカナ語「ジャム」「ストロベリー」(Flyers)" },
     },
     {
       id: "orange-juice",
@@ -65,6 +74,7 @@ export const missionData = {
       ja: "オレンジジュース",
       imageUrl: "/books/otukai/items/orange-juice.png",
       wordAudioUrl: "/audio/books/otukai/words/orange-juice.mp3",
+      vocab: { list: "starters" },
     },
   ],
   steps: [
