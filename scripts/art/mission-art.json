@@ -1,0 +1,92 @@
+{
+  "style": "Original character art for a Japanese preschool mobile game. Cel-shaded 2D cartoon, thick clean dark-brown outlines, bright saturated cheerful colors, soft glossy highlights, high quality, no text, no letters, no watermark.",
+  "images": {
+    "bear": {
+      "width": 768,
+      "height": 1024,
+      "prompt": "A cute chubby little brown bear shopkeeper with big sparkly eyes, rosy cheeks, cream muzzle, green apron and red neckerchief, standing, waving, happy smile. Full body, centered, isolated on a plain flat solid magenta background, no shadow."
+    },
+    "bunny": {
+      "width": 768,
+      "height": 1024,
+      "prompt": "A cute little white bunny customer with long ears, big sparkly eyes, rosy cheeks, yellow dress, holding an empty wicker shopping basket, standing, friendly smile. Full body, centered, isolated on a plain flat solid cyan background, no shadow."
+    },
+    "shop-bg": {
+      "width": 1536,
+      "height": 704,
+      "prompt": "Background scene: cozy colorful grocery shop interior, red and white striped awning at the top, wooden shelves with fruit, bread and jars at the back, large window with blue sky, wide empty wooden counter across the bottom third, open empty space in the middle. No characters, no people, no animals."
+    },
+    "bear-happy": {
+      "width": 768,
+      "height": 1024,
+      "refs": [
+        "art-raw/bear.png"
+      ],
+      "prompt": "Exactly the same character, same clothes, same colors, same proportions and same framing as the reference image, full body, isolated on a plain flat solid magenta background, no shadow. Change only the expression and pose: joyful laughing with closed curved eyes, both paws raised high in celebration."
+    },
+    "bear-sad": {
+      "width": 768,
+      "height": 1024,
+      "refs": [
+        "art-raw/bear.png"
+      ],
+      "prompt": "Exactly the same character, same clothes, same colors, same proportions and same framing as the reference image, full body, isolated on a plain flat solid magenta background, no shadow. Change only the expression and pose: gentle worried encouraging look, slightly lowered eyebrows, small mouth, one paw on the cheek. Not crying."
+    },
+    "bunny-happy": {
+      "width": 768,
+      "height": 1024,
+      "refs": [
+        "art-raw/bunny.png"
+      ],
+      "prompt": "Exactly the same character, same clothes, same colors, same proportions and same framing as the reference image, full body, isolated on a plain flat solid cyan background, no shadow. Change only the expression and pose: delighted, closed curved happy eyes, open smiling mouth, one arm raised in joy, still holding the basket."
+    },
+    "bunny-sad": {
+      "width": 768,
+      "height": 1024,
+      "refs": [
+        "art-raw/bunny.png"
+      ],
+      "prompt": "Exactly the same character, same clothes, same colors, same proportions and same framing as the reference image, full body, isolated on a plain flat solid cyan background, no shadow. Change only the expression and pose: puzzled, head slightly tilted, small round mouth, one paw at the chin, still holding the basket. Not crying."
+    },
+    "item-milk": {
+      "width": 768,
+      "height": 768,
+      "prompt": "A single milk carton with a cute cow face picture, game item icon, big and centered, no face, isolated on a plain flat solid magenta background, no shadow."
+    },
+    "item-bread": {
+      "width": 768,
+      "height": 768,
+      "prompt": "A single fluffy loaf of sliced white bread, game item icon, big and centered, no face, isolated on a plain flat solid magenta background, no shadow."
+    },
+    "item-apples": {
+      "width": 768,
+      "height": 768,
+      "prompt": "A single wicker basket full of red apples, game item icon, big and centered, no face, isolated on a plain flat solid cyan background, no shadow."
+    },
+    "item-bananas": {
+      "width": 768,
+      "height": 768,
+      "prompt": "A single bunch of yellow bananas, game item icon, big and centered, no face, isolated on a plain flat solid magenta background, no shadow."
+    },
+    "item-cheese": {
+      "width": 768,
+      "height": 768,
+      "prompt": "A single wedge of yellow cheese with holes, game item icon, big and centered, no face, isolated on a plain flat solid magenta background, no shadow."
+    },
+    "item-cereal": {
+      "width": 768,
+      "height": 768,
+      "prompt": "A single box of breakfast cereal with a bowl picture, game item icon, big and centered, no face, isolated on a plain flat solid magenta background, no shadow."
+    },
+    "item-jam": {
+      "width": 768,
+      "height": 768,
+      "prompt": "A single glass jar of bright red strawberry jam with a checkered cloth lid and a big white label with one large red strawberry picture, game item icon, big and centered, no face, isolated on a plain flat solid cyan background, no shadow."
+    },
+    "item-orange-juice": {
+      "width": 768,
+      "height": 768,
+      "prompt": "A single glass bottle of orange juice with an orange picture label, game item icon, big and centered, no face, isolated on a plain flat solid cyan background, no shadow."
+    }
+  }
+}
