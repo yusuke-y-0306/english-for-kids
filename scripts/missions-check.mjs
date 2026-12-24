@@ -50,6 +50,17 @@ async function checkAssets(manifest) {
       }
     }
 
+    /* ゲーム画面の絵 (scripts/cutout-art.mjs の出力) */
+    const art = [
+      "shop-bg",
+      ...["bear", "bunny"].flatMap((who) => [who, `${who}-happy`, `${who}-sad`]),
+      ...mission.items.map((item) => `item-${item.id}`),
+    ];
+    for (const name of art) {
+      const src = `/missions/${mission.id}/${name}.webp`;
+      if ((await fileSize(src)) === 0) report(`${mission.id}: ${src} がありません`);
+    }
+
     const recorded = manifest.missions?.[mission.id];
     if (!recorded) {
       report(`${mission.id}: ${MANIFEST} に記録がありません（npm run missions:generate）`);
