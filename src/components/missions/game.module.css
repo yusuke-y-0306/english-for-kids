@@ -233,33 +233,38 @@
 .added {
   position: absolute;
   inset: 0;
+  /* なべの口の手前の縁より下は、なべに隠れて見えるようにする */
+  clip-path: polygon(0 0, 100% 0, 100% 10%, 87% 28%, 81% 44%, 67% 56%, 50% 59%, 34% 56%, 22% 48%, 12% 27%, 0 10%);
 }
 .added li {
   position: absolute;
 }
 .added li:nth-child(1) {
-  left: 18%;
-  top: 17%;
-  width: 32%;
-  height: 31%;
+  left: 13%;
+  top: 8%;
+  width: 48%;
+  height: 46%;
 }
 .added li:nth-child(2) {
-  left: 52%;
-  top: 13%;
-  width: 29%;
-  height: 35%;
+  left: 43%;
+  top: 3%;
+  width: 43%;
+  height: 52%;
+  /* 細いので、手前に傾けて置かないと後ろの材料に隠れる */
+  z-index: 1;
+  rotate: 28deg;
 }
 .added li:nth-child(3) {
-  left: 29%;
-  top: 29%;
-  width: 25%;
-  height: 28%;
+  left: 24%;
+  top: 20%;
+  width: 37%;
+  height: 42%;
 }
 .added li:nth-child(4) {
-  left: 50%;
-  top: 31%;
-  width: 29%;
-  height: 26%;
+  left: 44%;
+  top: 23%;
+  width: 43%;
+  height: 39%;
 }
 .added img,
 .pot,
