@@ -41,6 +41,8 @@ export type MissionItem = {
 };
 
 export type MissionStep = {
+  /** この問いが終わると、お客さんが着替える絵（背景が透明）— issue #188 */
+  wearUrl?: string;
   id: string;
   /** 正解のアイテム id */
   targetId: string;
@@ -147,7 +149,7 @@ function rejectUnknownKeys(
 
 const MISSION_KEYS = ["id", "title", "en", "coverUrl", "summary", "backgroundUrl", "dish", "items", "steps", "buddy"] as const;
 const ITEM_KEYS = ["id", "word", "ja", "imageUrl", "wordAudioUrl", "vocab", "group"] as const;
-const STEP_KEYS = ["id", "targetId", "english", "audioUrl"] as const;
+const STEP_KEYS = ["id", "targetId", "english", "audioUrl", "wearUrl"] as const;
 const BUDDY_KEYS = ["text", "audioUrl"] as const;
 
 function asVocab(value: unknown, path: string, where: string): MissionVocab {
@@ -269,7 +271,9 @@ export function buildMission(source: MissionSource): Mission {
     if (audioUrl !== expected) {
       fail(path, `${where}.audioUrl`, `規約と違います (${audioUrl} / 期待 ${expected})`);
     }
-    return { id: stepId, targetId, english, audioUrl };
+    const wearUrl =
+      step.wearUrl === undefined ? undefined : asPublicPath(step.wearUrl, path, `${where}.wearUrl`);
+    return { id: stepId, targetId, english, audioUrl, wearUrl };
   });
 
   const rawBuddy = asObject(root.buddy, path, "buddy");

@@ -56,6 +56,7 @@ async function checkAssets(manifest) {
       mission.backgroundUrl,
       mission.coverUrl,
       ...(mission.dish ? [mission.dish.potUrl, mission.dish.resultUrl] : []),
+      ...mission.steps.flatMap((step) => step.wearUrl ?? []),
       ...["bear", "bunny"].flatMap((who) => [
         `/missions/otukai/${who}-happy.webp`,
         `/missions/otukai/${who}-sad.webp`,

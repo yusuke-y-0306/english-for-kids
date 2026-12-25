@@ -235,6 +235,156 @@
         "public/books/otukai/items/apples.png"
       ],
       "prompt": "An ice cream cone with one pink scoop and one white scoop, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "entrance-bg": {
+      "width": 1536,
+      "height": 704,
+      "out": "public/missions/odekake",
+      "refs": [
+        "public/books/otukai/shelf.jpg",
+        "public/books/otukai/counter.jpg"
+      ],
+      "prompt": "Background scene of the entrance hall inside a cozy home, in the same art style as the reference images: a wooden front door, a large window in the middle showing a snowy winter garden outside, coat hooks and a small wooden shelf, a warm rug and wooden floor across the bottom third. No characters, no people, no animals, no text."
+    },
+    "sun": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A big bright orange-yellow sun with rays, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "rain": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A grey rain cloud with many blue rain drops falling, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "snow": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A small light grey cloud with a few very big bold deep-blue six-pointed snowflakes falling below it, the snowflakes are much larger than raindrops and clearly visible, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "cloud": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "One fluffy white cloud with grey shading, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "coat": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A warm long red winter coat with buttons, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "hat": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A yellow knitted winter hat with a pompom, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "boots": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A pair of green rubber boots, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "shirt": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A blue short-sleeved collared shirt, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "skirt": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A purple pleated skirt, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "dress": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A pink one-piece dress, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "jacket": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A brown zip-up jacket, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "wear-coat": {
+      "width": 768,
+      "height": 1024,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/mom.png"
+      ],
+      "prompt": "Exactly the same rabbit character as the reference image: same face, same body proportions, same size in frame, full body, standing, front view, gentle smile. Keep a plain flat solid cyan background, no shadow. Change only the clothes: the rabbit now wears a warm long red winter coat with buttons."
+    },
+    "wear-hat": {
+      "width": 768,
+      "height": 1024,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "art-raw/wear-coat.png"
+      ],
+      "prompt": "Exactly the same rabbit character as the reference image: same face, same body proportions, same size in frame, full body, standing, front view, gentle smile. Keep a plain flat solid cyan background, no shadow. Keep the red coat. Add a yellow knitted winter hat with a pompom on the head, the long ears coming out of the hat."
+    },
+    "wear-boots": {
+      "width": 768,
+      "height": 1024,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "art-raw/wear-hat.png"
+      ],
+      "prompt": "Exactly the same rabbit character as the reference image: same face, same body proportions, same size in frame, full body, standing, front view, gentle smile. Keep a plain flat solid cyan background, no shadow. Keep the red coat and the yellow hat. Add green rubber boots on both feet."
     }
   }
 }

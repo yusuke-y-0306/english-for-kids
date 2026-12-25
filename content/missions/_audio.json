@@ -242,6 +242,114 @@
           "text": "がんばったね！"
         }
       }
+    },
+    "odekake": {
+      "words": {
+        "sun": {
+          "src": "/audio/missions/odekake/words/sun.mp3",
+          "durationMs": 1141,
+          "text": "Sun"
+        },
+        "rain": {
+          "src": "/audio/missions/odekake/words/rain.mp3",
+          "durationMs": 1068,
+          "text": "Rain"
+        },
+        "snow": {
+          "src": "/audio/missions/odekake/words/snow.mp3",
+          "durationMs": 1200,
+          "text": "Snow"
+        },
+        "cloud": {
+          "src": "/audio/missions/odekake/words/cloud.mp3",
+          "durationMs": 1141,
+          "text": "Cloud"
+        },
+        "coat": {
+          "src": "/audio/missions/odekake/words/coat.mp3",
+          "durationMs": 1053,
+          "text": "Coat"
+        },
+        "hat": {
+          "src": "/audio/missions/odekake/words/hat.mp3",
+          "durationMs": 1126,
+          "text": "Hat"
+        },
+        "boots": {
+          "src": "/audio/missions/odekake/words/boots.mp3",
+          "durationMs": 1156,
+          "text": "Boots"
+        },
+        "shirt": {
+          "src": "/audio/missions/odekake/words/shirt.mp3",
+          "durationMs": 1141,
+          "text": "Shirt"
+        },
+        "skirt": {
+          "src": "/audio/missions/odekake/words/skirt.mp3",
+          "durationMs": 1185,
+          "text": "Skirt"
+        },
+        "dress": {
+          "src": "/audio/missions/odekake/words/dress.mp3",
+          "durationMs": 1200,
+          "text": "Dress"
+        },
+        "jacket": {
+          "src": "/audio/missions/odekake/words/jacket.mp3",
+          "durationMs": 1244,
+          "text": "Jacket"
+        }
+      },
+      "steps": {
+        "step-1": {
+          "src": "/audio/missions/odekake/step-1.mp3",
+          "durationMs": 3356,
+          "text": "Look! I can see snow."
+        },
+        "step-2": {
+          "src": "/audio/missions/odekake/step-2.mp3",
+          "durationMs": 3547,
+          "text": "It's cold. I need my coat."
+        },
+        "step-3": {
+          "src": "/audio/missions/odekake/step-3.mp3",
+          "durationMs": 2347,
+          "text": "Can I have my hat, please?"
+        },
+        "step-4": {
+          "src": "/audio/missions/odekake/step-4.mp3",
+          "durationMs": 2421,
+          "text": "I need my boots, please."
+        }
+      },
+      "buddy": {
+        "intro": {
+          "src": "/audio/missions/odekake/buddy-intro.mp3",
+          "durationMs": 2489,
+          "text": "おでかけの じゅんびを てつだおう！"
+        },
+        "ask": {
+          "src": "/audio/missions/odekake/buddy-ask.mp3",
+          "durationMs": 1266,
+          "text": "どれ かな？"
+        },
+        "correct": {
+          "src": "/audio/missions/odekake/buddy-correct.mp3",
+          "durationMs": 1253,
+          "text": "やったね！"
+        },
+        "wrong": {
+          "src": "/audio/missions/odekake/buddy-wrong.mp3",
+          "durationMs": 2834,
+          "text": "おしい！ こっちだよ"
+        },
+        "end": {
+          "src": "/audio/missions/odekake/buddy-end.mp3",
+          "durationMs": 3295,
+          "text": "じゅんび できた！ いってきます！"
+        }
+      }
     }
   }
 }
