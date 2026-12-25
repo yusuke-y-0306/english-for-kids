@@ -91,7 +91,11 @@
   .list {
     margin-top: 4px;
   }
+  .list {
+    gap: 14px;
+  }
   .card {
+    width: 240px;
     gap: 2px;
     padding: 8px 16px;
   }

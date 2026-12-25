@@ -135,6 +135,106 @@
         "public/books/otukai/items/apples.png"
       ],
       "prompt": "A plate of Japanese curry and rice with visible pieces of potato, carrot and meat, a spoon beside it, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "burger-bg": {
+      "width": 1536,
+      "height": 704,
+      "out": "public/missions/hamburger",
+      "refs": [
+        "public/books/otukai/shelf.jpg",
+        "public/books/otukai/counter.jpg"
+      ],
+      "prompt": "Background scene of the order counter of a modern fast food hamburger restaurant, front view, in the same art style as the reference images: a row of large lit menu boards hanging above showing only small pictures of burgers, fries and drinks, behind the counter a bright kitchen with stainless steel fryers, a warming shelf and a drink dispenser machine, a wide empty service counter with a red front panel across the bottom third, two cash registers at the far left and far right ends, a few empty trays. No characters, no people, no animals. No logos, no brand names, no letters, no numbers anywhere."
+    },
+    "burger": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A simple plain hamburger: sesame bun and one brown meat patty only, no cheese, no vegetables, no plate, side view, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "burger-cheese": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "art-raw/burger.png"
+      ],
+      "prompt": "The same hamburger as in the reference image, same size and angle, but with a thick bright yellow cheese slice with corners hanging down over the sides added on top of the patty, very large and clearly visible, sticking out of the bun, same art style as the reference. Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "burger-tomato": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "art-raw/burger.png"
+      ],
+      "prompt": "The same hamburger as in the reference image, same size and angle, but with two thick bright red tomato slices added on top of the patty, very large and clearly visible, sticking out of the bun, same art style as the reference. Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "burger-egg": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "art-raw/burger.png"
+      ],
+      "prompt": "The same hamburger as in the reference image, same size and angle, but with a big fried egg with white edge and yellow yolk added on top of the patty, very large and clearly visible, sticking out of the bun, same art style as the reference. Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "fries": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A red paper carton full of golden french fries, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "nuggets": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "Five golden chicken nuggets in a small paper tray, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "salad": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A bowl of fresh green salad with lettuce, cucumber and small tomatoes, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "coffee": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A white cup of hot brown coffee on a saucer with a little steam, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "ice-cream": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "An ice cream cone with one pink scoop and one white scoop, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
     }
   }
 }

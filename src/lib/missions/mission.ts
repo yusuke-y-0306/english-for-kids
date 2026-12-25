@@ -28,6 +28,8 @@ export type MissionVocab =
 export type MissionItem = {
   id: string;
   vocab: MissionVocab;
+  /** 似た品物のまとまり（ハンバーガーの具ちがいなど）。まちがいの候補を、同じまとまりから先に出す */
+  group?: string;
   /** 表示・読み上げる英単語 */
   word: string;
   /** 日本語（かな）。「milk は ぎゅうにゅう だよ」に使う */
@@ -144,7 +146,7 @@ function rejectUnknownKeys(
 }
 
 const MISSION_KEYS = ["id", "title", "en", "coverUrl", "summary", "backgroundUrl", "dish", "items", "steps", "buddy"] as const;
-const ITEM_KEYS = ["id", "word", "ja", "imageUrl", "wordAudioUrl", "vocab"] as const;
+const ITEM_KEYS = ["id", "word", "ja", "imageUrl", "wordAudioUrl", "vocab", "group"] as const;
 const STEP_KEYS = ["id", "targetId", "english", "audioUrl"] as const;
 const BUDDY_KEYS = ["text", "audioUrl"] as const;
 
@@ -234,6 +236,7 @@ export function buildMission(source: MissionSource): Mission {
       imageUrl,
       wordAudioUrl,
       vocab: asVocab(item.vocab, path, `${where}.vocab`),
+      group: item.group === undefined ? undefined : asString(item.group, path, `${where}.group`, { max: 20 }),
     };
   });
   if (new Set(items.map((item) => item.id)).size !== items.length) {
