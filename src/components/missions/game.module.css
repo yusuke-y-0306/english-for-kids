@@ -376,6 +376,27 @@
   .character {
     max-height: 30dvh;
   }
+  .choice {
+    width: 29%;
+  }
+  .order {
+    font-size: clamp(1.2rem, 6vw, 2.1rem);
+  }
+  .shout {
+    font-size: clamp(2.6rem, 15vw, 4.6rem);
+  }
+  /* 答えの画面は吹き出しが 2 行ずつになるので詰める（上のボタンに重ならないように） */
+  .verdict {
+    gap: 2px;
+  }
+  .verdict .shout {
+    font-size: clamp(2.2rem, 12vw, 3.6rem);
+  }
+  .verdict .bubble {
+    padding: 1px 10px;
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
   /* たて向きは、大きななべを 2 人の後ろに置く（重なるところは 2 人が前） */
   .kitchen {
     grid-template-columns: 3fr 2fr;
@@ -415,10 +436,9 @@
   .potBox {
     width: min(82vw, 36dvh);
   }
-  /* 背の高い絵（ハンバーガー）がボタンに重ならないよう、高さも決める */
   .dishResult {
     width: min(82vw, 36dvh);
-    height: 27dvh;
+    height: auto;
   }
 }
 

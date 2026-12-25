@@ -28,6 +28,8 @@ export type MissionVocab =
 export type MissionItem = {
   id: string;
   vocab: MissionVocab;
+  /** 似た品物のまとまり（ハンバーガーの具ちがいなど）。まちがいの候補を、同じまとまりから先に出す */
+  group?: string;
   /** 表示・読み上げる英単語 */
   word: string;
   /** 日本語（かな）。「milk は ぎゅうにゅう だよ」に使う */
@@ -55,8 +57,8 @@ export type BuddyLine = {
 
 /** 料理のように、正解を渡すごとに出来上がっていくもの — issue #186 */
 export type MissionDish = {
-  /** 材料がたまる入れ物（なべ）の絵。無ければ、出来上がりだけを最後に見せる */
-  potUrl?: string;
+  /** 材料がたまる入れ物（なべ）の絵 */
+  potUrl: string;
   /** 全部そろったら出てくる絵（カレー） */
   resultUrl: string;
   /** 出来上がりの名前（かな）。絵の代替テキストにも使う */
@@ -144,7 +146,7 @@ function rejectUnknownKeys(
 }
 
 const MISSION_KEYS = ["id", "title", "en", "coverUrl", "summary", "backgroundUrl", "dish", "items", "steps", "buddy"] as const;
-const ITEM_KEYS = ["id", "word", "ja", "imageUrl", "wordAudioUrl", "vocab"] as const;
+const ITEM_KEYS = ["id", "word", "ja", "imageUrl", "wordAudioUrl", "vocab", "group"] as const;
 const STEP_KEYS = ["id", "targetId", "english", "audioUrl"] as const;
 const BUDDY_KEYS = ["text", "audioUrl"] as const;
 
@@ -174,7 +176,7 @@ function asDish(value: unknown, path: string): MissionDish {
   const dish = asObject(value, path, "dish");
   rejectUnknownKeys(dish, ["potUrl", "resultUrl", "name"], path, "dish");
   return {
-    potUrl: dish.potUrl === undefined ? undefined : asPublicPath(dish.potUrl, path, "dish.potUrl"),
+    potUrl: asPublicPath(dish.potUrl, path, "dish.potUrl"),
     resultUrl: asPublicPath(dish.resultUrl, path, "dish.resultUrl"),
     name: asKana(dish.name, path, "dish.name", { max: 20 }),
   };
@@ -234,6 +236,7 @@ export function buildMission(source: MissionSource): Mission {
       imageUrl,
       wordAudioUrl,
       vocab: asVocab(item.vocab, path, `${where}.vocab`),
+      group: item.group === undefined ? undefined : asString(item.group, path, `${where}.group`, { max: 20 }),
     };
   });
   if (new Set(items.map((item) => item.id)).size !== items.length) {

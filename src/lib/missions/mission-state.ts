@@ -28,7 +28,7 @@ export function mulberry32(seed: number): () => number {
  * 返すのは重複のない 3 つの id（正解の位置は seed で変わる）。
  */
 export function pickChoices(
-  items: readonly Pick<MissionItem, "id">[],
+  items: readonly Pick<MissionItem, "id" | "group">[],
   targetId: string,
   rng: () => number,
   count = 3,
@@ -40,7 +40,13 @@ export function pickChoices(
     const j = Math.floor(rng() * (i + 1));
     [others[i], others[j]] = [others[j], others[i]];
   }
-  const choices = others.slice(0, count - 1);
+  /* 答えにまとまりがあれば、同じまとまりを先に（"with cheese" まで聞かないと選べないように） */
+  const group = items.find((item) => item.id === targetId)?.group;
+  const near = new Set(group ? items.filter((item) => item.group === group).map((item) => item.id) : []);
+  const choices = [...others.filter((id) => near.has(id)), ...others.filter((id) => !near.has(id))].slice(
+    0,
+    count - 1,
+  );
   const position = Math.floor(rng() * count);
   choices.splice(position, 0, targetId);
   return choices;

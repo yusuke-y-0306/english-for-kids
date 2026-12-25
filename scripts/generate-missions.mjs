@@ -5,7 +5,7 @@
  * 2 種類の音声を作る:
  *  - お客さんのセリフ: `steps[].english` を英語の声で 1 本ずつ
  *  - バディの一言: `buddy.<line>.text` を日本語の声で 1 本ずつ
- *  - 単語: `wordAudioUrl` がそのミッションの /audio/missions/<id>/ の品物だけ（ほかから借りる音声は作らない）
+ *  - 単語: `wordAudioUrl` が /audio/missions/ の品物だけ（絵本の音声を使う品物は作らない）
  *
  * TTS は絵本と同じ実装 (`scripts/chant-tts.py` = edge-tts)。読み上げた文は
  * `content/missions/_audio.json` に残すので、本文を直して音声を作り直し忘れると
@@ -91,7 +91,7 @@ async function main() {
     const entries = { words: {}, steps: {}, buddy: {} };
     const wanted = [
       ...mission.items
-        .filter((item) => item.wordAudioUrl.startsWith(`/audio/missions/${mission.id}/`))
+        .filter((item) => item.wordAudioUrl.startsWith("/audio/missions/"))
         .map((item) => ({
           group: "words",
           key: item.id,

@@ -54,8 +54,6 @@ function Dish({ view }: { view: MissionView }) {
   const { dish } = mission;
   if (!dish) return null;
   const done = state.phase === "finished";
-  /* なべの無いミッション（ハンバーガー）は、出来上がりだけを最後に見せる */
-  if (!done && !dish.potUrl) return null;
   /* 答えたら（まちがいでも正解を見せて）その材料を入れる。責めずに、必ず完成する */
   const count = done
     ? mission.steps.length
@@ -109,8 +107,6 @@ export default function GameSkin({ view }: { view: MissionView }) {
   const answered = state.phase === "answered";
   const finished = state.phase === "finished";
   const playing = asking || answered;
-  /* なべがある間と、出来上がりを見せる間は、ウサギの側を広げる */
-  const cooking = Boolean(mission.dish && (mission.dish.potUrl || finished));
 
   return (
     <div
@@ -149,9 +145,9 @@ export default function GameSkin({ view }: { view: MissionView }) {
         </div>
       </header>
 
-      <main className={cn(styles.scene, cooking && styles.kitchen)}>
-        <div className={cn(styles.customer, cooking && styles.cook)}>
-          <Character who="bunny" mood={mood} alt={mission.dish?.potUrl ? "コックのウサギ" : "お客さんのウサギ"} />
+      <main className={cn(styles.scene, mission.dish && styles.kitchen)}>
+        <div className={cn(styles.customer, mission.dish && styles.cook)}>
+          <Character who="bunny" mood={mood} alt={mission.dish ? "コックのウサギ" : "お客さんのウサギ"} />
           <Dish view={view} />
         </div>
 

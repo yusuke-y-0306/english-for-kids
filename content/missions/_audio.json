@@ -147,49 +147,79 @@
     },
     "hamburger": {
       "words": {
-        "bread": {
-          "src": "/audio/missions/hamburger/words/bread.mp3",
-          "durationMs": 1053,
-          "text": "Bread"
+        "burger": {
+          "src": "/audio/missions/hamburger/words/burger.mp3",
+          "durationMs": 1171,
+          "text": "Burger"
         },
-        "meat": {
-          "src": "/audio/missions/hamburger/words/meat.mp3",
-          "durationMs": 1097,
-          "text": "Meat"
+        "burger-cheese": {
+          "src": "/audio/missions/hamburger/words/burger-cheese.mp3",
+          "durationMs": 1832,
+          "text": "Burger with cheese"
         },
-        "lettuce": {
-          "src": "/audio/missions/hamburger/words/lettuce.mp3",
-          "durationMs": 1303,
-          "text": "Lettuce"
+        "burger-tomato": {
+          "src": "/audio/missions/hamburger/words/burger-tomato.mp3",
+          "durationMs": 1847,
+          "text": "Burger with tomato"
+        },
+        "burger-egg": {
+          "src": "/audio/missions/hamburger/words/burger-egg.mp3",
+          "durationMs": 1641,
+          "text": "Burger with egg"
+        },
+        "fries": {
+          "src": "/audio/missions/hamburger/words/fries.mp3",
+          "durationMs": 1347,
+          "text": "Fries"
+        },
+        "nuggets": {
+          "src": "/audio/missions/hamburger/words/nuggets.mp3",
+          "durationMs": 1685,
+          "text": "Chicken nuggets"
+        },
+        "salad": {
+          "src": "/audio/missions/hamburger/words/salad.mp3",
+          "durationMs": 1215,
+          "text": "Salad"
+        },
+        "coffee": {
+          "src": "/audio/missions/hamburger/words/coffee.mp3",
+          "durationMs": 1185,
+          "text": "Coffee"
+        },
+        "ice-cream": {
+          "src": "/audio/missions/hamburger/words/ice-cream.mp3",
+          "durationMs": 1391,
+          "text": "Ice cream"
         }
       },
       "steps": {
         "step-1": {
           "src": "/audio/missions/hamburger/step-1.mp3",
-          "durationMs": 2479,
-          "text": "Can I have some bread, please?"
+          "durationMs": 2744,
+          "text": "A burger with cheese, please."
         },
         "step-2": {
           "src": "/audio/missions/hamburger/step-2.mp3",
-          "durationMs": 2479,
-          "text": "I'd like some meat, please."
+          "durationMs": 2597,
+          "text": "Can I have some fries, please?"
         },
         "step-3": {
           "src": "/audio/missions/hamburger/step-3.mp3",
-          "durationMs": 2538,
-          "text": "Can I have some cheese, please?"
+          "durationMs": 3112,
+          "text": "I'd like a burger with tomato, please."
         },
         "step-4": {
           "src": "/audio/missions/hamburger/step-4.mp3",
-          "durationMs": 2626,
-          "text": "I'd like some lettuce, please."
+          "durationMs": 2568,
+          "text": "Can I have an ice cream, please?"
         }
       },
       "buddy": {
         "intro": {
           "src": "/audio/missions/hamburger/buddy-intro.mp3",
-          "durationMs": 2897,
-          "text": "ハンバーガーを つくる おてつだい しよう！"
+          "durationMs": 2924,
+          "text": "ハンバーガーやさんの おてつだい しよう！"
         },
         "ask": {
           "src": "/audio/missions/hamburger/buddy-ask.mp3",
@@ -208,8 +238,8 @@
         },
         "end": {
           "src": "/audio/missions/hamburger/buddy-end.mp3",
-          "durationMs": 2134,
-          "text": "ハンバーガーの できあがり！"
+          "durationMs": 1397,
+          "text": "がんばったね！"
         }
       }
     }
