@@ -6,6 +6,7 @@ import { Button, LinkButton } from "@/components/ui";
 import { cn } from "@/components/ui/cn";
 import { SpeakerIcon } from "./icons";
 import type { MissionView } from "./skin-types";
+import { TidyRoom } from "./TidySpot";
 
 /**
  * 見た目 A: 今のアプリの見た目（カード・ボタン・ヘッダー）に、ミッションの流れだけを足したもの。
@@ -136,6 +137,11 @@ export default function PlainSkin({ view }: { view: MissionView }) {
             {mission.steps.at(-1)?.wearUrl && (
               // eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す
               <img src={mission.steps.at(-1)!.wearUrl} alt="したくが できた ウサギ" className="h-40 object-contain" />
+            )}
+            {mission.steps.some((step) => step.place) && (
+              <div className="w-64">
+                <TidyRoom mission={mission} />
+              </div>
             )}
             {mission.dish && (
               // eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す

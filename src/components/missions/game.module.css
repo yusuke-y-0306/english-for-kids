@@ -278,6 +278,54 @@
   height: clamp(120px, 45dvh, 380px);
 }
 
+/* ---- 片づけ: 家具の on / under / in に物を置く (issue #189) ---- */
+.tidy {
+  width: min(100%, 46dvh);
+}
+/* ウサギは家具の後ろに立たせる（浮いて見えないように） */
+.dish.tidy {
+  margin-top: -17dvh;
+}
+.spot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+.furniture,
+.tidied {
+  position: absolute;
+  object-fit: contain;
+  object-position: bottom;
+  filter: var(--vivid) drop-shadow(0 4px 3px rgb(74 42 24 / 35%));
+}
+.furniture {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 68%;
+}
+.tidied {
+  left: 30%;
+  width: 40%;
+  height: 36%;
+}
+.on {
+  bottom: 57%;
+}
+.under {
+  bottom: 1%;
+  height: 32%;
+}
+.in {
+  bottom: 40%;
+}
+.room {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+
 /* ---- 絵カード ---- */
 .cards {
   display: flex;
@@ -432,6 +480,27 @@
     z-index: 1;
     margin: 0;
     pointer-events: none;
+  }
+  /* 片づけ場所は、2 人の頭より上に置く（下に置いた物が隠れないように） */
+  .bedroom {
+    grid-template-rows: minmax(0, 11fr) minmax(0, 9fr);
+  }
+  .bedroom .customer .character,
+  .bedroom .buddy .character {
+    max-height: 15dvh;
+  }
+  .bedroom .buddy .say {
+    white-space: nowrap;
+  }
+  .dish.tidy {
+    margin: 0;
+  }
+  .tidy {
+    right: auto;
+    bottom: 16dvh;
+    left: 50%;
+    width: min(60vw, 25dvh);
+    translate: -50% 0;
   }
   .potBox {
     width: min(82vw, 36dvh);

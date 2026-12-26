@@ -1,4 +1,5 @@
 import { missionData as restaurant } from "../../../content/missions/restaurant.ts";
+import { missionData as tidy } from "../../../content/missions/tidy.ts";
 import { missionData as hamburger } from "../../../content/missions/hamburger.ts";
 import { missionData as odekake } from "../../../content/missions/odekake.ts";
 import { missionData as otukai } from "../../../content/missions/otukai.ts";
@@ -15,6 +16,7 @@ export const missionSources: MissionSource[] = [
   { path: "content/missions/restaurant.ts", data: restaurant },
   { path: "content/missions/hamburger.ts", data: hamburger },
   { path: "content/missions/odekake.ts", data: odekake },
+  { path: "content/missions/tidy.ts", data: tidy },
 ];
 
 export const missions: Mission[] = buildMissions(missionSources);

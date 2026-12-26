@@ -350,6 +350,99 @@
           "text": "じゅんび できた！ いってきます！"
         }
       }
+    },
+    "tidy": {
+      "words": {
+        "book": {
+          "src": "/audio/missions/tidy/words/book.mp3",
+          "durationMs": 1082,
+          "text": "Book"
+        },
+        "ball": {
+          "src": "/audio/missions/tidy/words/ball.mp3",
+          "durationMs": 1068,
+          "text": "Ball"
+        },
+        "shoes": {
+          "src": "/audio/missions/tidy/words/shoes.mp3",
+          "durationMs": 1200,
+          "text": "Shoes"
+        },
+        "doll": {
+          "src": "/audio/missions/tidy/words/doll.mp3",
+          "durationMs": 1068,
+          "text": "Doll"
+        },
+        "cup": {
+          "src": "/audio/missions/tidy/words/cup.mp3",
+          "durationMs": 1009,
+          "text": "Cup"
+        },
+        "pencil": {
+          "src": "/audio/missions/tidy/words/pencil.mp3",
+          "durationMs": 1259,
+          "text": "Pencil"
+        },
+        "robot": {
+          "src": "/audio/missions/tidy/words/robot.mp3",
+          "durationMs": 1244,
+          "text": "Robot"
+        },
+        "kite": {
+          "src": "/audio/missions/tidy/words/kite.mp3",
+          "durationMs": 1112,
+          "text": "Kite"
+        }
+      },
+      "steps": {
+        "step-1": {
+          "src": "/audio/missions/tidy/step-1.mp3",
+          "durationMs": 2112,
+          "text": "Put the book on the desk."
+        },
+        "step-2": {
+          "src": "/audio/missions/tidy/step-2.mp3",
+          "durationMs": 2200,
+          "text": "Put the ball under the table."
+        },
+        "step-3": {
+          "src": "/audio/missions/tidy/step-3.mp3",
+          "durationMs": 2068,
+          "text": "Put the shoes under the bed."
+        },
+        "step-4": {
+          "src": "/audio/missions/tidy/step-4.mp3",
+          "durationMs": 2082,
+          "text": "Put the doll in the box."
+        }
+      },
+      "buddy": {
+        "intro": {
+          "src": "/audio/missions/tidy/buddy-intro.mp3",
+          "durationMs": 2068,
+          "text": "おへやを かたづけよう！"
+        },
+        "ask": {
+          "src": "/audio/missions/tidy/buddy-ask.mp3",
+          "durationMs": 1266,
+          "text": "どれ かな？"
+        },
+        "correct": {
+          "src": "/audio/missions/tidy/buddy-correct.mp3",
+          "durationMs": 1253,
+          "text": "やったね！"
+        },
+        "wrong": {
+          "src": "/audio/missions/tidy/buddy-wrong.mp3",
+          "durationMs": 2834,
+          "text": "おしい！ こっちだよ"
+        },
+        "end": {
+          "src": "/audio/missions/tidy/buddy-end.mp3",
+          "durationMs": 1832,
+          "text": "ぴかぴかに なったね！"
+        }
+      }
     }
   }
 }

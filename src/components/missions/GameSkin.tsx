@@ -6,6 +6,7 @@ import { cn } from "@/components/ui/cn";
 import { wearingOf } from "@/lib/missions/mission-state";
 import { CloseIcon, SpeakerIcon } from "./icons";
 import type { BuddyMood, MissionView } from "./skin-types";
+import { TidyRoom, TidySpot } from "./TidySpot";
 import styles from "./game.module.css";
 
 /**
@@ -110,12 +111,30 @@ function underlineTarget(sentence: string, word: string) {
   );
 }
 
+/** いまの問いの片づけ場所。終わったら、片づいた場所を全部見せる — issue #189 */
+function Tidy({ view }: { view: MissionView }) {
+  const { mission, state, step } = view;
+  if (!step.place || state.phase === "intro") return null;
+  return (
+    <div className={cn(styles.dish, styles.tidy)}>
+      {state.phase === "finished" ? (
+        <TidyRoom mission={mission} />
+      ) : (
+        <TidySpot key={step.id} mission={mission} step={step} placed={state.phase === "answered"} />
+      )}
+    </div>
+  );
+}
+
 export default function GameSkin({ view }: { view: MissionView }) {
   const { state, mission, mood } = view;
   const asking = state.phase === "asking";
   const answered = state.phase === "answered";
   const finished = state.phase === "finished";
   const playing = asking || answered;
+  /* なべや片づけ場所があるミッションは、ウサギの側を広げる */
+  const tidying = mission.steps.some((step) => step.place);
+  const wide = Boolean(mission.dish) || tidying;
 
   return (
     <div
@@ -154,8 +173,8 @@ export default function GameSkin({ view }: { view: MissionView }) {
         </div>
       </header>
 
-      <main className={cn(styles.scene, mission.dish && styles.kitchen)}>
-        <div className={cn(styles.customer, mission.dish && styles.cook)}>
+      <main className={cn(styles.scene, wide && styles.kitchen, tidying && styles.bedroom)}>
+        <div className={cn(styles.customer, wide && styles.cook)}>
           <Character
             who="bunny"
             mood={mood}
@@ -163,6 +182,7 @@ export default function GameSkin({ view }: { view: MissionView }) {
             alt={mission.dish ? "コックのウサギ" : "お客さんのウサギ"}
           />
           <Dish view={view} />
+          <Tidy view={view} />
         </div>
 
         <section className={cn(styles.play, !playing && styles.center)}>
@@ -290,7 +310,7 @@ export default function GameSkin({ view }: { view: MissionView }) {
       <div hidden>
         {[
           ...MOODS.flatMap((m) => [artFor("bear", m), artFor("bunny", m)]),
-          ...mission.steps.flatMap((step) => step.wearUrl ?? []),
+          ...mission.steps.flatMap((step) => [step.wearUrl, step.place?.furnitureUrl].filter((url) => url !== undefined)),
         ].map((src) => (
           // eslint-disable-next-line @next/next/no-img-element -- 先読みだけ
           <img key={src} src={src} alt="" />
