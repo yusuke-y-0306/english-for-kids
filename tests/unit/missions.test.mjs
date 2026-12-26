@@ -384,6 +384,38 @@ describe("おでかけの じゅんび (#188)", () => {
   });
 });
 
+describe("おへやの おかたづけ (#189)", () => {
+  const mission = findMission("tidy");
+
+  test("問いごとに場所があり、on / under / in を全部使い、英文と合っている", () => {
+    assert.deepEqual(new Set(mission.steps.map((step) => step.place.position)), new Set(["on", "under", "in"]));
+    for (const step of mission.steps) {
+      assert.ok(step.english.includes(` ${step.place.position} the `), step.english);
+    }
+  });
+
+  test("場所の位置は on / under / in だけ", () => {
+    const source = fixture();
+    source.data.steps[0].place = { furnitureUrl: "/x.webp", position: "behind", name: "つくえ" };
+    assert.throws(() => buildMission(source), /on \/ under \/ in/);
+  });
+
+  test("絵と音声がそろっていて、例外の単語は無い", async () => {
+    const paths = [
+      mission.backgroundUrl,
+      mission.coverUrl,
+      ...mission.items.flatMap((entry) => [entry.imageUrl, entry.wordAudioUrl]),
+      ...mission.steps.flatMap((step) => [step.audioUrl, step.place.furnitureUrl]),
+      ...BUDDY_LINE_IDS.map((line) => mission.buddy[line].audioUrl),
+    ];
+    for (const publicPath of paths) {
+      const info = await stat(path.join("public", publicPath)).catch(() => null);
+      assert.ok(info && info.size > 0, `${publicPath} がありません`);
+    }
+    for (const entry of mission.items) assert.notEqual(entry.vocab.list, "exception", entry.id);
+  });
+});
+
 describe("実コンテンツ（おみせやさん）", () => {
   test("レジストリは content/missions/*.ts と一致する", async () => {
     const files = (await readdir(path.join("content", "missions")))

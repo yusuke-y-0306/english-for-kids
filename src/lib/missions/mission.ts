@@ -40,7 +40,17 @@ export type MissionItem = {
   wordAudioUrl: string;
 };
 
+/** 片づけのように、選んだ物を置く場所 — issue #189 */
+export type MissionPlace = {
+  /** 家具の絵（背景が透明） */
+  furnitureUrl: string;
+  position: "on" | "under" | "in";
+  /** 家具の名前（かな）。絵の代替テキストに使う */
+  name: string;
+};
+
 export type MissionStep = {
+  place?: MissionPlace;
   /** この問いが終わると、お客さんが着替える絵（背景が透明）— issue #188 */
   wearUrl?: string;
   id: string;
@@ -149,7 +159,7 @@ function rejectUnknownKeys(
 
 const MISSION_KEYS = ["id", "title", "en", "coverUrl", "summary", "backgroundUrl", "dish", "items", "steps", "buddy"] as const;
 const ITEM_KEYS = ["id", "word", "ja", "imageUrl", "wordAudioUrl", "vocab", "group"] as const;
-const STEP_KEYS = ["id", "targetId", "english", "audioUrl", "wearUrl"] as const;
+const STEP_KEYS = ["id", "targetId", "english", "audioUrl", "wearUrl", "place"] as const;
 const BUDDY_KEYS = ["text", "audioUrl"] as const;
 
 function asVocab(value: unknown, path: string, where: string): MissionVocab {
@@ -181,6 +191,20 @@ function asDish(value: unknown, path: string): MissionDish {
     potUrl: asPublicPath(dish.potUrl, path, "dish.potUrl"),
     resultUrl: asPublicPath(dish.resultUrl, path, "dish.resultUrl"),
     name: asKana(dish.name, path, "dish.name", { max: 20 }),
+  };
+}
+
+function asPlace(value: unknown, path: string, where: string): MissionPlace {
+  const place = asObject(value, path, where);
+  rejectUnknownKeys(place, ["furnitureUrl", "position", "name"], path, where);
+  const { position } = place;
+  if (position !== "on" && position !== "under" && position !== "in") {
+    fail(path, `${where}.position`, "on / under / in のいずれかにしてください");
+  }
+  return {
+    furnitureUrl: asPublicPath(place.furnitureUrl, path, `${where}.furnitureUrl`),
+    position,
+    name: asKana(place.name, path, `${where}.name`, { max: 20 }),
   };
 }
 
@@ -273,7 +297,8 @@ export function buildMission(source: MissionSource): Mission {
     }
     const wearUrl =
       step.wearUrl === undefined ? undefined : asPublicPath(step.wearUrl, path, `${where}.wearUrl`);
-    return { id: stepId, targetId, english, audioUrl, wearUrl };
+    const place = step.place === undefined ? undefined : asPlace(step.place, path, `${where}.place`);
+    return { id: stepId, targetId, english, audioUrl, wearUrl, place };
   });
 
   const rawBuddy = asObject(root.buddy, path, "buddy");

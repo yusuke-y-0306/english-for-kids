@@ -385,6 +385,136 @@
         "art-raw/wear-hat.png"
       ],
       "prompt": "Exactly the same rabbit character as the reference image: same face, same body proportions, same size in frame, full body, standing, front view, gentle smile. Keep a plain flat solid cyan background, no shadow. Keep the red coat and the yellow hat. Add green rubber boots on both feet."
+    },
+    "room-bg": {
+      "width": 1536,
+      "height": 704,
+      "out": "public/missions/tidy",
+      "refs": [
+        "public/books/otukai/shelf.jpg",
+        "public/books/otukai/counter.jpg"
+      ],
+      "prompt": "Background scene of a cozy child's bedroom in the same art style as the reference images: a window with curtains, pale wallpaper, a few framed drawings without text on the wall, a small empty wall shelf, a soft rug and wooden floor across the bottom third. No furniture in the middle, no toys on the floor, no characters, no people, no animals."
+    },
+    "book": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A closed thick red picture book, slightly angled, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "ball": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00ff00",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A round rubber ball with red, yellow and blue stripes, drawn in the same art style as the reference image (but do not draw apples). Strong saturated colors. Single centered object, large in frame, plain flat solid bright green background, no shadow, no face, no text."
+    },
+    "doll": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00ff00",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A cute cloth rag doll girl toy with a smiling face with two dot eyes, brown yarn hair and a red dress, sitting, drawn in the same art style as the reference image (but do not draw apples). Strong saturated colors. Single centered object, large in frame, perfectly uniform flat solid pure bright green #00ff00 studio backdrop with no paint texture, no floor line, no shadow, no text."
+    },
+    "shoes": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A pair of brown children's shoes, side by side, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "cup": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#ff00ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A deep blue drinking mug with one handle, drawn in the same art style as the reference image (but do not draw apples). Strong saturated colors. Single centered object, large in frame, plain flat solid bright magenta background, no shadow, no face, no text."
+    },
+    "pencil": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "One long yellow pencil, diagonal, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "robot": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A small toy robot made of grey and orange metal, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "kite": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00ff00",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A diamond-shaped kite with red and yellow panels and a red tail, drawn in the same art style as the reference image (but do not draw apples). Strong saturated colors. Single centered object, large in frame, plain flat solid bright green background, no shadow, no face, no text."
+    },
+    "desk": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A brown wooden school study desk seen from the front: a flat completely empty top, a column of three drawers with round red knobs on the right side, two legs on the left, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "table": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A low round-cornered wooden table seen straight from the front: a flat completely empty top, two legs at the far sides and a large empty open space underneath, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "bed": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00ff00",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A child's bed seen straight from the side, with a red blanket and a cream pillow, raised high on tall wooden legs with a large empty open space underneath, drawn in the same art style as the reference image (but do not draw apples). Strong saturated colors. Single centered object, large in frame, plain flat solid bright green background, no shadow, no face, no text."
+    },
+    "box": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00ff00",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "An open empty brown cardboard toy box with no lid, flaps folded down, seen from the front and slightly above, drawn in the same art style as the reference image (but do not draw apples). Strong saturated colors. Single centered object, large in frame, plain flat solid bright green background, no shadow, no face, no text."
     }
   }
 }
