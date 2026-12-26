@@ -145,6 +145,23 @@ export function missionReducer(
   }
 }
 
+/**
+ * いま着ている服の絵。終わった問いのうち、いちばん新しい `wearUrl` を返す。まだ着ていなければ null。
+ * まちがえても正解を見せて着せる（責めずに、必ず支度が終わる）— issue #188
+ */
+export function wearingOf(
+  steps: readonly { wearUrl?: string }[],
+  state: Pick<MissionState, "phase" | "stepIndex">,
+): string | null {
+  const done =
+    state.phase === "finished"
+      ? steps.length
+      : state.phase === "intro"
+        ? 0
+        : state.stepIndex + (state.phase === "answered" ? 1 : 0);
+  return steps.slice(0, done).findLast((step) => step.wearUrl)?.wearUrl ?? null;
+}
+
 /** 結果のひとこと。0 問でも責めない */
 export function resultLine(score: number, total: number): string {
   if (score >= total) return "ぜんぶ せいかい！ すごいね！";

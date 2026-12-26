@@ -17,6 +17,7 @@ import {
   mulberry32,
   pickChoices,
   resultLine,
+  wearingOf,
 } from "../../src/lib/missions/mission-state.ts";
 import { findMission, missionSources, missions } from "../../src/lib/missions/missions.ts";
 
@@ -333,6 +334,53 @@ describe("ハンバーガーショップ (#187)", () => {
     for (const step of mission.steps) {
       assert.equal(manifest.missions.hamburger.steps[step.id].text, step.english);
     }
+  });
+});
+
+describe("おでかけの じゅんび (#188)", () => {
+  const mission = findMission("odekake");
+  const wear = mission.steps.map((step) => step.wearUrl);
+
+  test("終わった問いの分だけ着ている", () => {
+    const at = (phase, stepIndex) => wearingOf(mission.steps, { phase, stepIndex });
+    assert.equal(at("intro", 0), null);
+    assert.equal(at("answered", 0), null, "天気の問いでは着替えない");
+    assert.equal(at("asking", 1), null);
+    assert.equal(at("answered", 1), wear[1]);
+    assert.equal(at("asking", 3), wear[2]);
+    assert.equal(at("finished", 3), wear[3]);
+  });
+
+  test("天気の問いは天気から、服の問いは服から選ぶ", () => {
+    const groupOf = (id) => mission.items.find((entry) => entry.id === id).group;
+    for (const step of mission.steps) {
+      for (let seed = 1; seed <= 30; seed += 1) {
+        const choices = pickChoices(mission.items, step.targetId, mulberry32(seed));
+        assert.deepEqual(new Set(choices.map(groupOf)), new Set([groupOf(step.targetId)]));
+      }
+    }
+  });
+
+  test("着替えの絵は public パス", () => {
+    const source = fixture();
+    source.data.steps[0].wearUrl = "coat.webp";
+    assert.throws(() => buildMission(source), /wearUrl/);
+  });
+
+  test("絵と音声がそろっていて、例外の単語は無い", async () => {
+    const paths = [
+      mission.backgroundUrl,
+      mission.coverUrl,
+      ...wear.filter(Boolean),
+      ...mission.items.flatMap((entry) => [entry.imageUrl, entry.wordAudioUrl]),
+      ...mission.steps.map((step) => step.audioUrl),
+      ...BUDDY_LINE_IDS.map((line) => mission.buddy[line].audioUrl),
+    ];
+    for (const publicPath of paths) {
+      const info = await stat(path.join("public", publicPath)).catch(() => null);
+      assert.ok(info && info.size > 0, `${publicPath} がありません`);
+    }
+    for (const entry of mission.items) assert.notEqual(entry.vocab.list, "exception", entry.id);
   });
 });
 

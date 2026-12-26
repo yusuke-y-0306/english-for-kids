@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { MuteToggle } from "@/components/audio/MuteToggle";
 import { cn } from "@/components/ui/cn";
+import { wearingOf } from "@/lib/missions/mission-state";
 import { CloseIcon, SpeakerIcon } from "./icons";
 import type { BuddyMood, MissionView } from "./skin-types";
 import styles from "./game.module.css";
@@ -27,11 +28,19 @@ const BOOK_ART = { bear: "buddy", bunny: "mom" } as const;
 const artFor = (who: "bear" | "bunny", mood: BuddyMood) =>
   mood === "normal" ? `/books/otukai/items/${BOOK_ART[who]}.png` : `${ART}/${who}-${mood}.webp`;
 
-function Character({ who, mood, alt }: { who: "bear" | "bunny"; mood: BuddyMood; alt: string }) {
+type CharacterProps = {
+  who: "bear" | "bunny";
+  mood: BuddyMood;
+  alt: string;
+  /** 着替えた絵。あるときは、表情の絵のかわりにこれを出す */
+  wear?: string | null;
+};
+
+function Character({ who, mood, alt, wear }: CharacterProps) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す
     <img
-      src={artFor(who, mood)}
+      src={wear ?? artFor(who, mood)}
       alt={alt}
       data-mood={mood}
       draggable={false}
@@ -147,7 +156,12 @@ export default function GameSkin({ view }: { view: MissionView }) {
 
       <main className={cn(styles.scene, mission.dish && styles.kitchen)}>
         <div className={cn(styles.customer, mission.dish && styles.cook)}>
-          <Character who="bunny" mood={mood} alt={mission.dish ? "コックのウサギ" : "お客さんのウサギ"} />
+          <Character
+            who="bunny"
+            mood={mood}
+            wear={wearingOf(mission.steps, state)}
+            alt={mission.dish ? "コックのウサギ" : "お客さんのウサギ"}
+          />
           <Dish view={view} />
         </div>
 
@@ -274,7 +288,10 @@ export default function GameSkin({ view }: { view: MissionView }) {
 
       {/* 表情の絵は先に読み込んで、切り替えでちらつかないようにする */}
       <div hidden>
-        {MOODS.flatMap((m) => [artFor("bear", m), artFor("bunny", m)]).map((src) => (
+        {[
+          ...MOODS.flatMap((m) => [artFor("bear", m), artFor("bunny", m)]),
+          ...mission.steps.flatMap((step) => step.wearUrl ?? []),
+        ].map((src) => (
           // eslint-disable-next-line @next/next/no-img-element -- 先読みだけ
           <img key={src} src={src} alt="" />
         ))}

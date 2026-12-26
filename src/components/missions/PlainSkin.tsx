@@ -133,6 +133,10 @@ export default function PlainSkin({ view }: { view: MissionView }) {
               {state.score} / {view.total}
             </p>
             <p className="text-kid-body font-extrabold text-ink">{view.resultText}</p>
+            {mission.steps.at(-1)?.wearUrl && (
+              // eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す
+              <img src={mission.steps.at(-1)!.wearUrl} alt="したくが できた ウサギ" className="h-40 object-contain" />
+            )}
             {mission.dish && (
               // eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す
               <img src={mission.dish.resultUrl} alt={mission.dish.name} className="h-40 object-contain" />
