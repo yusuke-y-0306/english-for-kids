@@ -9,8 +9,10 @@ import {
   useState,
   useSyncExternalStore,
   type PointerEvent as ReactPointerEvent,
+  type CSSProperties,
 } from "react";
 
+import { MuteToggle } from "@/components/audio/MuteToggle";
 import { playPraise, playWordAudio, stopWordAudio } from "@/lib/audio/play";
 import { useAudioMuted } from "@/lib/audio/use-audio-muted";
 import { newClientId } from "@/lib/client-id";
@@ -33,6 +35,7 @@ import {
   type Personality,
 } from "@/lib/quiz/floating";
 import { findWordById } from "@/lib/words";
+import styles from "./floating.module.css";
 
 /**
  * うごく ことばさがし — issue #172（#85 きいて えらぶ の 派生モード）
@@ -67,6 +70,12 @@ const PRESS_MS = 380;
 const NARROW_QUERY = "(max-width: 767px)";
 const WIDE_WORDS = 7;
 const NARROW_WORDS = 4;
+
+/** 風船の色。かざりで、正解とは 関係ない（濃い文字が 読める 明るさに そろえる） */
+const BALLOON_COLORS = ["#ff8fa8", "#ffd93d", "#8fe36b", "#ffab47", "#c9a7ff", "#5fe0d0", "#ff9f8a"];
+
+/** 当てたときに 飛びちる 星の 向き */
+const STAR_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
 
 const PERSONALITY_CLASS: Record<Personality, string> = {
   bouncy: "fw-hop",
@@ -131,7 +140,7 @@ function subscribeStillWithUrl(onChange: () => void): () => void {
   };
 }
 
-export function FloatingWordSearch() {
+export function FloatingWordSearch({ onExit }: { onExit: () => void }) {
   const [round, setRound] = useState<Round>(() => makeRound(0));
   const [phase, setPhase] = useState<"playing" | "correct">("playing");
   const [press, setPress] = useState<Press | null>(null);
@@ -398,118 +407,114 @@ export function FloatingWordSearch() {
     tap(hit ?? index);
   }
 
+  const alert =
+    audioHint === "muted"
+      ? "おとが オフ だよ。みぎうえの ボタンで つけてね"
+      : audioHint === "blocked" && !muted
+        ? "おとが でない ときは、きく ボタンを おしてね"
+        : null;
+
   return (
-    <div className="mt-3 flex min-h-0 flex-1 flex-col">
-      {/* 何を すれば いいか。読めなくても 遊べるが、親には 伝わる */}
-      <div className="flex shrink-0 items-center justify-center gap-2">
-        <p className="text-kid-label font-extrabold text-ink-muted">
-          おとを きいて、ことばを さがそう
+    <main className={styles.scene}>
+      <span aria-hidden className={styles.cloud} style={{ top: "14%", left: "8%" }} />
+      <span aria-hidden className={styles.cloud} style={{ top: "34%", right: "10%", scale: 0.8 }} />
+      <span aria-hidden className={styles.cloud} style={{ top: "60%", left: "38%", scale: 0.6 }} />
+      <span aria-hidden className={styles.hill} style={{ left: "-20%", width: "80%", background: "#7ed957" }} />
+      <span aria-hidden className={styles.hill} style={{ right: "-25%", width: "90%", background: "#59c23f" }} />
+
+      <header className={styles.top}>
+        <button type="button" onClick={onExit} className={styles.pill}>
+          ← レベル
+        </button>
+        <h1 className="sr-only">うごく ことばさがし</h1>
+        {/* 点数ではなく「当てた数」だけ (#172)。増えるたびに 弾ませる */}
+        <p key={found} className={`${styles.pill} ${styles.score} ${found > 0 ? "fw-tap" : ""}`}>
+          <span aria-hidden>★</span>
+          <span data-testid="floating-found">あてた {found}</span>
         </p>
-        {/* 点数ではなく「当てた数」だけを 控えめに (#172) */}
-        <span
-          data-testid="floating-found"
-          className="shrink-0 rounded-full bg-[#fff3d6] px-2.5 py-1 text-[0.7rem] font-extrabold whitespace-nowrap text-[#a85f08]"
-        >
-          あてた {found}
-        </span>
-      </div>
+        <MuteToggle className="!h-12 !w-12 border-[3px] border-[#3a2414]" />
+      </header>
 
-      {/* プレイ領域（ヘッダー・下の ボタンを 除いた ところ） */}
-      <div className="relative mt-2 min-h-[300px] flex-1 overflow-hidden rounded-[32px] border-4 border-white bg-[#e8f3ff] shadow-[0_10px_26px_rgba(122,104,87,0.14)]">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -top-16 -left-10 h-56 w-56 rounded-full bg-white/60 blur-2xl"
-        />
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -right-12 -bottom-20 h-72 w-72 rounded-full bg-[#cdeeff]/70 blur-2xl"
-        />
+      <div ref={fieldRef} className={styles.field}>
+        {visible.map((item, i) => {
+          const isFound = phase === "correct" && item.index === question.answer;
+          const isPressed = press?.index === i;
+          const personality = personalities[i] ?? "floaty";
+          const motionClass = isFound
+            ? ""
+            : isPressed
+              ? press?.kind === "hit"
+                ? "fw-tap"
+                : "fw-wiggle"
+              : PERSONALITY_CLASS[personality];
+          const spanKey = `${turn}-${i}-${isPressed ? press?.seq : "idle"}-${isFound ? "found" : ""}`;
 
-        <div ref={fieldRef} className="absolute inset-3">
-          {visible.map((item, i) => {
-            const isFound = phase === "correct" && item.index === question.answer;
-            const isPressed = press?.index === i;
-            const personality = personalities[i] ?? "floaty";
-            const motionClass = isFound
-              ? ""
-              : isPressed
-                ? press?.kind === "hit"
-                  ? "fw-tap"
-                  : "fw-wiggle"
-                : PERSONALITY_CLASS[personality];
-            const spanKey = `${turn}-${i}-${isPressed ? press?.seq : "idle"}-${isFound ? "found" : ""}`;
-
-            return (
-              <div
-                key={`${turn}-${item.label}`}
+          return (
+            <div
+              key={`${turn}-${item.label}`}
+              ref={(el) => {
+                slotRefs.current[i] = el;
+              }}
+              className="absolute top-0 left-0"
+              style={{ willChange: "transform", visibility: ready ? "visible" : "hidden" }}
+            >
+              <button
                 ref={(el) => {
-                  slotRefs.current[i] = el;
+                  buttonRefs.current[i] = el;
                 }}
-                className="absolute top-0 left-0"
-                style={{ willChange: "transform", visibility: ready ? "visible" : "hidden" }}
+                type="button"
+                data-testid="floating-word"
+                data-word={item.label}
+                aria-label={item.label}
+                disabled={phase !== "playing"}
+                onPointerDown={(event) => onPointerDown(event, i)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    tap(i);
+                  }
+                }}
+                className={`${styles.balloon} focus-visible:ring-4 focus-visible:ring-focus focus-visible:outline-none ${
+                  isFound ? "fw-found fw-pop" : ""
+                } ${isPressed && !isFound ? "fw-glow" : ""}`}
               >
-                <button
-                  ref={(el) => {
-                    buttonRefs.current[i] = el;
-                  }}
-                  type="button"
-                  data-testid="floating-word"
-                  data-word={item.label}
-                  aria-label={item.label}
-                  disabled={phase !== "playing"}
-                  onPointerDown={(event) => onPointerDown(event, i)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                      event.preventDefault();
-                      tap(i);
-                    }
-                  }}
-                  className={`block min-h-[60px] min-w-[72px] touch-none rounded-[22px] border-[3px] border-white bg-white px-5 py-2.5 text-center shadow-[0_5px_0_rgba(122,104,87,0.16),0_10px_22px_rgba(122,104,87,0.14)] select-none focus-visible:ring-4 focus-visible:ring-focus focus-visible:outline-none disabled:cursor-default ${
-                    isFound ? "fw-found fw-pop" : ""
-                  } ${isPressed && !isFound ? "fw-glow" : ""}`}
+                <span
+                  key={spanKey}
+                  className={`${styles.skin} font-display text-kid-title font-semibold ${motionClass}`}
+                  style={{ "--balloon": BALLOON_COLORS[(i + turn) % BALLOON_COLORS.length] } as CSSProperties}
                 >
-                  <span
-                    key={spanKey}
-                    className={`block font-display text-kid-title leading-[1.15] font-semibold whitespace-nowrap text-ink ${motionClass}`}
-                  >
-                    {item.label}
-                  </span>
-                </button>
-              </div>
-            );
-          })}
-        </div>
+                  {item.label}
+                </span>
+              </button>
+              {isFound && (
+                <span aria-hidden data-testid="floating-burst" className={styles.burst}>
+                  {STAR_ANGLES.map((angle) => (
+                    <span key={angle} className={styles.star} style={{ "--angle": `${angle}deg` } as CSSProperties} />
+                  ))}
+                </span>
+              )}
+            </div>
+          );
+        })}
       </div>
 
-      {/* おとが 鳴らなかった ときの 案内 (#85) */}
-      <div className="mt-2 min-h-5 shrink-0 text-center">
-        {audioHint === "blocked" && !muted && (
-          <p className="text-xs font-extrabold text-[#a85f08]">
-            おとが でない ときは、したの ボタンを おしてね
-          </p>
-        )}
-        {audioHint === "muted" && (
-          <p className="text-xs font-extrabold text-[#a85f08]">
-            おとが オフ だよ。みぎうえの 🔊 で つけてね
-          </p>
-        )}
-      </div>
-
-      {/* 下の ボタン（プレイ領域の 外） */}
-      <div className="mt-1 flex shrink-0 items-center gap-3">
-        <button
-          type="button"
-          onClick={replayWord}
-          disabled={muted}
-          aria-label="もう いちど きく"
-          className="inline-flex min-h-14 flex-1 items-center justify-center gap-2 rounded-full bg-[#4dc9f6] px-6 py-3 text-base font-extrabold text-white shadow-[0_5px_0_rgba(26,111,149,0.4)] transition hover:-translate-y-0.5 active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
-        >
-          <span aria-hidden className="text-xl">
+      <div className={styles.bottom}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す */}
+        <img
+          src={`/missions/otukai/${phase === "correct" ? "bear-happy" : "bear"}.webp`}
+          alt=""
+          className={`${styles.bear} ${phase === "correct" ? "fw-tap" : ""}`}
+        />
+        <p className={styles.say} data-alert={alert !== null}>
+          {alert ?? (phase === "correct" ? "やったね！" : "おとを きいて、ことばを さがそう")}
+        </p>
+        <button type="button" onClick={replayWord} disabled={muted} aria-label="もう いちど きく" className={styles.speaker}>
+          <span aria-hidden className="text-2xl">
             {muted ? "🔇" : "🔊"}
           </span>
-          {muted ? "おと オフ" : "もう いちど きく"}
+          {muted ? "おと オフ" : "もう いちど"}
         </button>
       </div>
-    </div>
+    </main>
   );
 }

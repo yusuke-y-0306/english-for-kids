@@ -105,6 +105,32 @@ test.describe("うごく ことばさがし", () => {
     );
   });
 
+  test("どの向きでも はみ出さず、ことばが 全部 見える", async ({ page }) => {
+    for (const viewport of [
+      { width: 844, height: 390 },
+      { width: 1024, height: 768 },
+      { width: 390, height: 844 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await openFloating(page);
+      const outside = await page.getByRole("button").evaluateAll((nodes) =>
+        nodes
+          .filter((node) => {
+            const rect = node.getBoundingClientRect();
+            return rect.left < -1 || rect.top < -1 || rect.right > innerWidth + 1 || rect.bottom > innerHeight + 1;
+          })
+          .map((node) => node.getAttribute("aria-label") ?? node.textContent),
+      );
+      expect(outside, `${viewport.width}x${viewport.height}`).toEqual([]);
+    }
+  });
+
+  test("「← レベル」で 一覧に 戻れる", async ({ page }) => {
+    await openFloating(page);
+    await page.getByRole("button", { name: "← レベル" }).click();
+    await expect(page.locator('[data-level="floating"]')).toBeVisible();
+  });
+
   test("動きを 減らす 設定では 止まったまま 遊べる", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await openFloating(page);

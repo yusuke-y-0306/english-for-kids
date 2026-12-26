@@ -392,15 +392,20 @@ export default function QuizPage() {
 
   const stars = starsFor(correctCount, total);
 
+  /* うごく ことばさがしは 画面ぜんたいを 使う (#172) */
+  if (screen === "floating") {
+    return <FloatingWordSearch onExit={() => setScreen("title")} />;
+  }
+
   return (
     <main
-      className={`app-shell ${screen === "floating" ? "" : "app-shell--practice"} app-main flex flex-col`}
+      className="app-shell app-shell--practice app-main flex flex-col"
     >
       {burst > 0 && <Confetti burstKey={burst} />}
 
       {/* ヘッダー */}
       <header className="flex items-center justify-between gap-3 rounded-full border-2 border-white bg-white/85 px-3 py-2.5 shadow-[0_5px_16px_rgba(122,104,87,0.12)] sm:px-4">
-        {screen === "playing" || screen === "floating" ? (
+        {screen === "playing" ? (
           <button
             onClick={() => {
               stopWordAudio();
@@ -509,11 +514,6 @@ export default function QuizPage() {
           </ul>
         </div>
       )}
-
-      {/* ---------------------------------------------------------------- *
-       * うごく ことばさがし (#172)
-       * ---------------------------------------------------------------- */}
-      {screen === "floating" && <FloatingWordSearch />}
 
       {/* ---------------------------------------------------------------- *
        * プレイ中
