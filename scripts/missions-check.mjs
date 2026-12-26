@@ -50,6 +50,22 @@ async function checkAssets(manifest) {
       }
     }
 
+    /* ゲーム画面の絵 (scripts/cutout-art.mjs の出力) */
+    /* 表情違いは全ミッション共通 (otukai)。背景と料理はミッションごと */
+    const art = [
+      mission.backgroundUrl,
+      mission.coverUrl,
+      ...(mission.dish ? [mission.dish.potUrl, mission.dish.resultUrl] : []),
+      ...mission.steps.flatMap((step) => [step.wearUrl, step.place?.furnitureUrl].filter(Boolean)),
+      ...["bear", "bunny"].flatMap((who) => [
+        `/missions/otukai/${who}-happy.webp`,
+        `/missions/otukai/${who}-sad.webp`,
+      ]),
+    ];
+    for (const src of art) {
+      if ((await fileSize(src)) === 0) report(`${mission.id}: ${src} がありません`);
+    }
+
     const recorded = manifest.missions?.[mission.id];
     if (!recorded) {
       report(`${mission.id}: ${MANIFEST} に記録がありません（npm run missions:generate）`);
@@ -57,6 +73,9 @@ async function checkAssets(manifest) {
     }
 
     const wanted = [
+      ...mission.items
+        .filter((item) => item.wordAudioUrl.startsWith("/audio/missions/"))
+        .map((item) => ({ group: "words", key: item.id, text: item.word, src: item.wordAudioUrl })),
       ...mission.steps.map((step) => ({
         group: "steps",
         key: step.id,

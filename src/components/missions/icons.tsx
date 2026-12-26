@@ -14,15 +14,6 @@ export function SpeakerIcon({ className = "h-6 w-6" }: { className?: string }) {
   );
 }
 
-export function FlagIcon({ className = "h-7 w-7" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className={className} fill="none">
-      <path d="M6 21V3" stroke="var(--color-ink)" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M6.6 4.2h12l-3 4 3 4h-12Z" fill="var(--color-rainbow-red)" />
-    </svg>
-  );
-}
-
 export function CloseIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden className={className} fill="none">

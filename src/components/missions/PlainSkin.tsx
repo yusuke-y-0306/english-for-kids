@@ -6,6 +6,7 @@ import { Button, LinkButton } from "@/components/ui";
 import { cn } from "@/components/ui/cn";
 import { SpeakerIcon } from "./icons";
 import type { MissionView } from "./skin-types";
+import { TidyRoom } from "./TidySpot";
 
 /**
  * 見た目 A: 今のアプリの見た目（カード・ボタン・ヘッダー）に、ミッションの流れだけを足したもの。
@@ -20,10 +21,10 @@ export default function PlainSkin({ view }: { view: MissionView }) {
     <main className="app-shell app-shell--practice app-main flex flex-col gap-4" data-skin="plain">
       <header className="flex items-center justify-between gap-2 rounded-full border-2 border-white bg-white/85 px-3 py-2 shadow-card sm:px-4">
         <Link
-          href="/"
+          href="/missions"
           className="rounded-full px-2 py-1.5 text-kid-label font-extrabold whitespace-nowrap text-ink-muted transition hover:bg-surface-muted hover:text-ink"
         >
-          ← ホーム
+          ← もどる
         </Link>
         <h1 className="truncate text-base font-extrabold text-ink">{mission.title}</h1>
         <MuteToggle />
@@ -34,7 +35,7 @@ export default function PlainSkin({ view }: { view: MissionView }) {
           <div className="flex flex-col items-center gap-4 py-6 text-center">
             <p className="text-kid-title font-extrabold text-primary-ink">{view.buddyText}</p>
             <p className="text-kid-label font-bold text-ink-muted">
-              おきゃくさんの えいごを きいて、ただしい ものを えらんでね。4 もん あるよ。
+              えいごを きいて、ただしい ものを えらんでね。4 もん あるよ。
             </p>
             <Button size="lg" onClick={view.onStart}>
               はじめる
@@ -133,8 +134,21 @@ export default function PlainSkin({ view }: { view: MissionView }) {
               {state.score} / {view.total}
             </p>
             <p className="text-kid-body font-extrabold text-ink">{view.resultText}</p>
+            {mission.steps.at(-1)?.wearUrl && (
+              // eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す
+              <img src={mission.steps.at(-1)!.wearUrl} alt="したくが できた ウサギ" className="h-40 object-contain" />
+            )}
+            {mission.steps.some((step) => step.place) && (
+              <div className="w-64">
+                <TidyRoom mission={mission} />
+              </div>
+            )}
+            {mission.dish && (
+              // eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す
+              <img src={mission.dish.resultUrl} alt={mission.dish.name} className="h-40 object-contain" />
+            )}
             <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
-              <LinkButton href="/" variant="secondary" size="lg">
+              <LinkButton href="/missions" variant="secondary" size="lg">
                 やめる
               </LinkButton>
               <Button size="lg" onClick={view.onRestart}>

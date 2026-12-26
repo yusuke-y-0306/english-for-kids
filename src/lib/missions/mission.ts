@@ -15,8 +15,21 @@ export const MISSION_CHOICE_COUNT = 3;
 export const BUDDY_LINE_IDS = ["intro", "ask", "correct", "wrong", "end"] as const;
 export type BuddyLineId = (typeof BUDDY_LINE_IDS)[number];
 
+/**
+ * 単語の区分 — issue #184 の条件。
+ * 選択肢の単語は Cambridge Pre A1 Starters / A1 Movers のもの。それ以外は、
+ * 日本でカタカナ語として定着している身近な物の名前に限り、理由を書いて例外にする。
+ * リスト全体はリポジトリに持たない (再利用条件が未確認のため)。
+ */
+export type MissionVocab =
+  | { list: "starters" | "movers" }
+  | { list: "exception"; reason: string };
+
 export type MissionItem = {
   id: string;
+  vocab: MissionVocab;
+  /** 似た品物のまとまり（ハンバーガーの具ちがいなど）。まちがいの候補を、同じまとまりから先に出す */
+  group?: string;
   /** 表示・読み上げる英単語 */
   word: string;
   /** 日本語（かな）。「milk は ぎゅうにゅう だよ」に使う */
@@ -27,7 +40,19 @@ export type MissionItem = {
   wordAudioUrl: string;
 };
 
+/** 片づけのように、選んだ物を置く場所 — issue #189 */
+export type MissionPlace = {
+  /** 家具の絵（背景が透明） */
+  furnitureUrl: string;
+  position: "on" | "under" | "in";
+  /** 家具の名前（かな）。絵の代替テキストに使う */
+  name: string;
+};
+
 export type MissionStep = {
+  place?: MissionPlace;
+  /** この問いが終わると、お客さんが着替える絵（背景が透明）— issue #188 */
+  wearUrl?: string;
   id: string;
   /** 正解のアイテム id */
   targetId: string;
@@ -42,10 +67,28 @@ export type BuddyLine = {
   audioUrl: string;
 };
 
+/** 料理のように、正解を渡すごとに出来上がっていくもの — issue #186 */
+export type MissionDish = {
+  /** 材料がたまる入れ物（なべ）の絵 */
+  potUrl: string;
+  /** 全部そろったら出てくる絵（カレー） */
+  resultUrl: string;
+  /** 出来上がりの名前（かな）。絵の代替テキストにも使う */
+  name: string;
+};
+
 export type Mission = {
   id: string;
   title: string;
   en: string;
+  /** ミッション一覧に出す絵。public パス */
+  coverUrl: string;
+  /** ミッション一覧の一言（かな） */
+  summary: string;
+  /** ゲーム画面の背景。public パス */
+  backgroundUrl: string;
+  /** あるミッションだけ、出来上がっていく様子を見せる */
+  dish?: MissionDish;
   items: MissionItem[];
   steps: MissionStep[];
   buddy: Record<BuddyLineId, BuddyLine>;
@@ -114,10 +157,56 @@ function rejectUnknownKeys(
   if (unknown.length > 0) fail(path, where, `未知のフィールド: ${unknown.join(", ")}`);
 }
 
-const MISSION_KEYS = ["id", "title", "en", "items", "steps", "buddy"] as const;
-const ITEM_KEYS = ["id", "word", "ja", "imageUrl", "wordAudioUrl"] as const;
-const STEP_KEYS = ["id", "targetId", "english", "audioUrl"] as const;
+const MISSION_KEYS = ["id", "title", "en", "coverUrl", "summary", "backgroundUrl", "dish", "items", "steps", "buddy"] as const;
+const ITEM_KEYS = ["id", "word", "ja", "imageUrl", "wordAudioUrl", "vocab", "group"] as const;
+const STEP_KEYS = ["id", "targetId", "english", "audioUrl", "wearUrl", "place"] as const;
 const BUDDY_KEYS = ["text", "audioUrl"] as const;
+
+function asVocab(value: unknown, path: string, where: string): MissionVocab {
+  const vocab = asObject(value, path, where);
+  if (vocab.list === "starters" || vocab.list === "movers") {
+    rejectUnknownKeys(vocab, ["list"], path, where);
+    return { list: vocab.list };
+  }
+  if (vocab.list !== "exception") {
+    fail(path, `${where}.list`, "starters / movers / exception のいずれかにしてください");
+  }
+  rejectUnknownKeys(vocab, ["list", "reason"], path, where);
+  return { list: "exception", reason: asString(vocab.reason, path, `${where}.reason`, { max: 80 }) };
+}
+
+const ITEM_IMAGE = /^\/(books\/.+\.png|missions\/.+\.webp)$/;
+const WORD_AUDIO = /^\/audio\/(books|missions)\/.+\.mp3$/;
+
+function asPublicPath(value: unknown, path: string, where: string): string {
+  const url = asString(value, path, where, { max: 160 });
+  if (!url.startsWith("/")) fail(path, where, "public パスにしてください");
+  return url;
+}
+
+function asDish(value: unknown, path: string): MissionDish {
+  const dish = asObject(value, path, "dish");
+  rejectUnknownKeys(dish, ["potUrl", "resultUrl", "name"], path, "dish");
+  return {
+    potUrl: asPublicPath(dish.potUrl, path, "dish.potUrl"),
+    resultUrl: asPublicPath(dish.resultUrl, path, "dish.resultUrl"),
+    name: asKana(dish.name, path, "dish.name", { max: 20 }),
+  };
+}
+
+function asPlace(value: unknown, path: string, where: string): MissionPlace {
+  const place = asObject(value, path, where);
+  rejectUnknownKeys(place, ["furnitureUrl", "position", "name"], path, where);
+  const { position } = place;
+  if (position !== "on" && position !== "under" && position !== "in") {
+    fail(path, `${where}.position`, "on / under / in のいずれかにしてください");
+  }
+  return {
+    furnitureUrl: asPublicPath(place.furnitureUrl, path, `${where}.furnitureUrl`),
+    position,
+    name: asKana(place.name, path, `${where}.name`, { max: 20 }),
+  };
+}
 
 /**
  * 1 つのミッションを検証して返す。**1 か所でも壊れていたら例外**（黙って欠けさせない）。
@@ -136,6 +225,11 @@ export function buildMission(source: MissionSource): Mission {
   const title = asString(root.title, path, "title", { max: 80 });
   const en = asString(root.en, path, "en", { max: 60 });
 
+  const coverUrl = asPublicPath(root.coverUrl, path, "coverUrl");
+  const backgroundUrl = asPublicPath(root.backgroundUrl, path, "backgroundUrl");
+  const dish = root.dish === undefined ? undefined : asDish(root.dish, path);
+  const summary = asKana(root.summary, path, "summary", { max: 40 });
+
   const rawItems = asArray(root.items, path, "items");
   if (rawItems.length < MISSION_CHOICE_COUNT) {
     fail(path, "items", `${MISSION_CHOICE_COUNT} 個以上にしてください (${rawItems.length})`);
@@ -150,15 +244,15 @@ export function buildMission(source: MissionSource): Mission {
       fail(path, `${where}.id`, `lower-kebab-case にしてください (${itemId})`);
     }
     const imageUrl = asString(item.imageUrl, path, `${where}.imageUrl`, { max: 160 });
-    if (!imageUrl.startsWith("/books/") || !imageUrl.endsWith(".png")) {
-      fail(path, `${where}.imageUrl`, `public パス (/books/....png) にしてください (${imageUrl})`);
+    if (!ITEM_IMAGE.test(imageUrl)) {
+      fail(path, `${where}.imageUrl`, `public パス (/books/....png か /missions/....webp) にしてください (${imageUrl})`);
     }
     const wordAudioUrl = asString(item.wordAudioUrl, path, `${where}.wordAudioUrl`, { max: 160 });
-    if (!wordAudioUrl.startsWith("/audio/books/") || !wordAudioUrl.endsWith(".mp3")) {
+    if (!WORD_AUDIO.test(wordAudioUrl)) {
       fail(
         path,
         `${where}.wordAudioUrl`,
-        `public パス (/audio/books/....mp3) にしてください (${wordAudioUrl})`,
+        `public パス (/audio/books/ か /audio/missions/ の mp3) にしてください (${wordAudioUrl})`,
       );
     }
     return {
@@ -167,6 +261,8 @@ export function buildMission(source: MissionSource): Mission {
       ja: asKana(item.ja, path, `${where}.ja`, { max: 20 }),
       imageUrl,
       wordAudioUrl,
+      vocab: asVocab(item.vocab, path, `${where}.vocab`),
+      group: item.group === undefined ? undefined : asString(item.group, path, `${where}.group`, { max: 20 }),
     };
   });
   if (new Set(items.map((item) => item.id)).size !== items.length) {
@@ -199,7 +295,10 @@ export function buildMission(source: MissionSource): Mission {
     if (audioUrl !== expected) {
       fail(path, `${where}.audioUrl`, `規約と違います (${audioUrl} / 期待 ${expected})`);
     }
-    return { id: stepId, targetId, english, audioUrl };
+    const wearUrl =
+      step.wearUrl === undefined ? undefined : asPublicPath(step.wearUrl, path, `${where}.wearUrl`);
+    const place = step.place === undefined ? undefined : asPlace(step.place, path, `${where}.place`);
+    return { id: stepId, targetId, english, audioUrl, wearUrl, place };
   });
 
   const rawBuddy = asObject(root.buddy, path, "buddy");
@@ -217,7 +316,7 @@ export function buildMission(source: MissionSource): Mission {
     buddy[line] = { text: asKana(entry.text, path, `${where}.text`, { max: 40 }), audioUrl };
   }
 
-  return { id, title, en, items, steps, buddy };
+  return { id, title, en, coverUrl, summary, backgroundUrl, dish, items, steps, buddy };
 }
 
 /** レジストリ全体を検証する。id の重複は 1 つずつでは見つからない */

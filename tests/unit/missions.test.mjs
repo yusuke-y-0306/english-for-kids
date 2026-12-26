@@ -6,6 +6,7 @@ import test, { describe } from "node:test";
 import {
   BUDDY_LINE_IDS,
   buildMission,
+  buildMissions,
   missionBuddyAudioPath,
   missionStepAudioPath,
 } from "../../src/lib/missions/mission.ts";
@@ -16,6 +17,7 @@ import {
   mulberry32,
   pickChoices,
   resultLine,
+  wearingOf,
 } from "../../src/lib/missions/mission-state.ts";
 import { findMission, missionSources, missions } from "../../src/lib/missions/missions.ts";
 
@@ -39,6 +41,7 @@ function item(id, word, ja, overrides = {}) {
     ja,
     imageUrl: `/books/otukai/items/${id}.png`,
     wordAudioUrl: `/audio/books/otukai/words/${id}.mp3`,
+    vocab: { list: "starters" },
     ...overrides,
   };
 }
@@ -54,6 +57,9 @@ function fixture(overrides = {}) {
       id: ID,
       title: "テスト",
       en: "Test",
+      coverUrl: "/books/otukai/items/milk.png",
+      summary: "テストだよ",
+      backgroundUrl: "/missions/otukai/shop-bg.webp",
       items,
       steps: [1, 2, 3, 4].map((n) => ({
         id: `step-${n}`,
@@ -241,6 +247,175 @@ describe("文言", () => {
   });
 });
 
+describe("料理 (#186)", () => {
+  const dish = { potUrl: "/missions/x/pot.webp", resultUrl: "/missions/x/curry.webp", name: "カレー" };
+  const withDish = (value) => {
+    const source = fixture();
+    source.data.dish = value;
+    return buildMission(source);
+  };
+
+  test("料理は任意。あれば絵と名前がそろっている", () => {
+    assert.equal(build().dish, undefined);
+    assert.deepEqual(withDish(dish).dish, dish);
+    assert.throws(() => withDish({ ...dish, potUrl: "pot.webp" }), /dish.potUrl/);
+    assert.throws(() => withDish({ ...dish, extra: 1 }), /未知のフィールド/);
+  });
+
+  test("レストランは 4 つの材料を使い、選択肢は全部 Starters", () => {
+    const mission = findMission("restaurant");
+    assert.equal(mission.dish.name, "カレー");
+    assert.equal(new Set(mission.steps.map((step) => step.targetId)).size, 4);
+    for (const entry of mission.items) assert.equal(entry.vocab.list, "starters", entry.id);
+  });
+
+  test("レストランの絵と音声がそろっていて、記録した文が本文と一致する", async () => {
+    const mission = findMission("restaurant");
+    const manifest = JSON.parse(await readFile(path.join("content", "missions", "_audio.json"), "utf8"));
+    const paths = [
+      mission.backgroundUrl,
+      mission.coverUrl,
+      mission.dish.potUrl,
+      mission.dish.resultUrl,
+      ...mission.items.flatMap((it) => [it.imageUrl, it.wordAudioUrl]),
+      ...mission.steps.map((step) => step.audioUrl),
+      ...BUDDY_LINE_IDS.map((line) => mission.buddy[line].audioUrl),
+    ];
+    for (const publicPath of paths) {
+      const info = await stat(path.join("public", publicPath)).catch(() => null);
+      assert.ok(info && info.size > 0, `${publicPath} がありません`);
+    }
+    for (const step of mission.steps) {
+      assert.equal(manifest.missions.restaurant.steps[step.id].text, step.english);
+    }
+  });
+});
+
+describe("ハンバーガーショップ (#187)", () => {
+  const mission = findMission("hamburger");
+  const burgers = mission.items.filter((entry) => entry.group === "burger").map((entry) => entry.id);
+
+  test("ハンバーガーの注文では、選択肢が具ちがいのハンバーガーだけになる", () => {
+    assert.equal(burgers.length, 4);
+    for (let seed = 1; seed <= 50; seed += 1) {
+      const choices = pickChoices(mission.items, "burger-cheese", mulberry32(seed));
+      assert.ok(choices.includes("burger-cheese"));
+      assert.ok(choices.every((id) => burgers.includes(id)), choices.join());
+    }
+  });
+
+  test("まとまりの無い品物は、どれからでも候補を出す", () => {
+    const seen = new Set();
+    for (let seed = 1; seed <= 200; seed += 1) {
+      for (const id of pickChoices(mission.items, "fries", mulberry32(seed))) seen.add(id);
+    }
+    assert.equal(seen.size, mission.items.length);
+  });
+
+  test("例外は理由つきの chicken nuggets だけ", () => {
+    const exceptions = mission.items.filter((entry) => entry.vocab.list === "exception");
+    assert.deepEqual(exceptions.map((entry) => entry.id), ["nuggets"]);
+    assert.ok(exceptions[0].vocab.reason);
+  });
+
+  test("絵と音声がそろっていて、記録した文が本文と一致する", async () => {
+    const manifest = JSON.parse(await readFile(path.join("content", "missions", "_audio.json"), "utf8"));
+    const paths = [
+      mission.backgroundUrl,
+      mission.coverUrl,
+      ...mission.items.flatMap((entry) => [entry.imageUrl, entry.wordAudioUrl]),
+      ...mission.steps.map((step) => step.audioUrl),
+      ...BUDDY_LINE_IDS.map((line) => mission.buddy[line].audioUrl),
+    ];
+    for (const publicPath of paths) {
+      const info = await stat(path.join("public", publicPath)).catch(() => null);
+      assert.ok(info && info.size > 0, `${publicPath} がありません`);
+    }
+    for (const step of mission.steps) {
+      assert.equal(manifest.missions.hamburger.steps[step.id].text, step.english);
+    }
+  });
+});
+
+describe("おでかけの じゅんび (#188)", () => {
+  const mission = findMission("odekake");
+  const wear = mission.steps.map((step) => step.wearUrl);
+
+  test("終わった問いの分だけ着ている", () => {
+    const at = (phase, stepIndex) => wearingOf(mission.steps, { phase, stepIndex });
+    assert.equal(at("intro", 0), null);
+    assert.equal(at("answered", 0), null, "天気の問いでは着替えない");
+    assert.equal(at("asking", 1), null);
+    assert.equal(at("answered", 1), wear[1]);
+    assert.equal(at("asking", 3), wear[2]);
+    assert.equal(at("finished", 3), wear[3]);
+  });
+
+  test("天気の問いは天気から、服の問いは服から選ぶ", () => {
+    const groupOf = (id) => mission.items.find((entry) => entry.id === id).group;
+    for (const step of mission.steps) {
+      for (let seed = 1; seed <= 30; seed += 1) {
+        const choices = pickChoices(mission.items, step.targetId, mulberry32(seed));
+        assert.deepEqual(new Set(choices.map(groupOf)), new Set([groupOf(step.targetId)]));
+      }
+    }
+  });
+
+  test("着替えの絵は public パス", () => {
+    const source = fixture();
+    source.data.steps[0].wearUrl = "coat.webp";
+    assert.throws(() => buildMission(source), /wearUrl/);
+  });
+
+  test("絵と音声がそろっていて、例外の単語は無い", async () => {
+    const paths = [
+      mission.backgroundUrl,
+      mission.coverUrl,
+      ...wear.filter(Boolean),
+      ...mission.items.flatMap((entry) => [entry.imageUrl, entry.wordAudioUrl]),
+      ...mission.steps.map((step) => step.audioUrl),
+      ...BUDDY_LINE_IDS.map((line) => mission.buddy[line].audioUrl),
+    ];
+    for (const publicPath of paths) {
+      const info = await stat(path.join("public", publicPath)).catch(() => null);
+      assert.ok(info && info.size > 0, `${publicPath} がありません`);
+    }
+    for (const entry of mission.items) assert.notEqual(entry.vocab.list, "exception", entry.id);
+  });
+});
+
+describe("おへやの おかたづけ (#189)", () => {
+  const mission = findMission("tidy");
+
+  test("問いごとに場所があり、on / under / in を全部使い、英文と合っている", () => {
+    assert.deepEqual(new Set(mission.steps.map((step) => step.place.position)), new Set(["on", "under", "in"]));
+    for (const step of mission.steps) {
+      assert.ok(step.english.includes(` ${step.place.position} the `), step.english);
+    }
+  });
+
+  test("場所の位置は on / under / in だけ", () => {
+    const source = fixture();
+    source.data.steps[0].place = { furnitureUrl: "/x.webp", position: "behind", name: "つくえ" };
+    assert.throws(() => buildMission(source), /on \/ under \/ in/);
+  });
+
+  test("絵と音声がそろっていて、例外の単語は無い", async () => {
+    const paths = [
+      mission.backgroundUrl,
+      mission.coverUrl,
+      ...mission.items.flatMap((entry) => [entry.imageUrl, entry.wordAudioUrl]),
+      ...mission.steps.flatMap((step) => [step.audioUrl, step.place.furnitureUrl]),
+      ...BUDDY_LINE_IDS.map((line) => mission.buddy[line].audioUrl),
+    ];
+    for (const publicPath of paths) {
+      const info = await stat(path.join("public", publicPath)).catch(() => null);
+      assert.ok(info && info.size > 0, `${publicPath} がありません`);
+    }
+    for (const entry of mission.items) assert.notEqual(entry.vocab.list, "exception", entry.id);
+  });
+});
+
 describe("実コンテンツ（おみせやさん）", () => {
   test("レジストリは content/missions/*.ts と一致する", async () => {
     const files = (await readdir(path.join("content", "missions")))
@@ -272,5 +447,70 @@ describe("実コンテンツ（おみせやさん）", () => {
     for (const line of BUDDY_LINE_IDS) {
       assert.equal(manifest.missions.otukai.buddy[line].text, mission.buddy[line].text.trim());
     }
+  });
+});
+
+describe("単語の区分 (#184)", () => {
+  const withVocab = (vocab) => {
+    const source = fixture();
+    source.data.items[0] = item("milk", "Milk", "ぎゅうにゅう", { vocab });
+    return buildMission(source);
+  };
+
+  test("starters / movers / 理由つきの例外を受け付ける", () => {
+    for (const vocab of [{ list: "starters" }, { list: "movers" }, { list: "exception", reason: "カタカナ語" }]) {
+      assert.deepEqual(withVocab(vocab).items[0].vocab, vocab);
+    }
+  });
+
+  test("区分が無い・知らない区分・理由の無い例外は拒む", () => {
+    assert.throws(() => withVocab(undefined), /vocab/);
+    assert.throws(() => withVocab({ list: "flyers" }), /starters \/ movers \/ exception/);
+    assert.throws(() => withVocab({ list: "exception" }), /reason/);
+    assert.throws(() => withVocab({ list: "starters", reason: "不要" }), /未知のフィールド/);
+  });
+
+  test("表紙の絵は public パス", () => {
+    const source = fixture();
+    source.data.coverUrl = "milk.png";
+    assert.throws(() => buildMission(source), /coverUrl/);
+  });
+
+  test("実コンテンツの全単語に区分があり、表紙の絵がある", async () => {
+    for (const mission of missionSources.map((source) => buildMission(source))) {
+      for (const entry of mission.items) assert.ok(entry.vocab.list, `${mission.id}/${entry.id}`);
+      const info = await stat(path.join("public", mission.coverUrl));
+      assert.ok(info.size > 0);
+    }
+  });
+});
+
+describe("壊れた定義は 1 か所ずつ拒む", () => {
+  const cases = [
+    ["品物の id の書き方", (d) => (d.items[0].id = "Milk"), /lower-kebab-case/],
+    ["絵の置き場所", (d) => (d.items[0].imageUrl = "/x/milk.png"), /books/],
+    ["単語の音声の置き場所", (d) => (d.items[0].wordAudioUrl = "/x/milk.mp3"), /audio\/books/],
+    ["品物の id の重複", (d) => (d.items[1].id = d.items[0].id), /重複/],
+    ["問題の id の連番", (d) => (d.steps[0].id = "step-9"), /連番/],
+    ["問題の答えが品物にない", (d) => (d.steps[0].targetId = "egg"), /items にない/],
+    ["英文の終わり", (d) => (d.steps[0].english = "Milk please"), /終えてください/],
+    ["問題の音声の規約", (d) => (d.steps[0].audioUrl = "/x.mp3"), /規約と違います/],
+    ["バディの音声の規約", (d) => (d.buddy.intro.audioUrl = "/x.mp3"), /規約と違います/],
+    ["ミッションの id の書き方", (d) => (d.id = "Test"), /lower-kebab-case/],
+  ];
+  for (const [name, breakIt, message] of cases) {
+    test(name, () => {
+      const source = fixture();
+      breakIt(source.data);
+      assert.throws(() => buildMission(source), message);
+    });
+  }
+
+  test("同じ id のミッションは 2 つ置けない", () => {
+    assert.throws(() => buildMissions([fixture(), fixture()]), /同じ id/);
+  });
+
+  test("知らない ID を引くと null", () => {
+    assert.equal(findMission("nothing"), null);
   });
 });

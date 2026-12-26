@@ -58,3 +58,7 @@ next-env.d.ts
 /.e2e/
 /test-results/
 /playwright-report/
+
+# 画像生成 (issue #177): 原画と回数の記録はコミットしない
+/art-raw/
+/.art-usage.json

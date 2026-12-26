@@ -56,6 +56,8 @@ const SECURITY_HEADERS = [
 const nextConfig: NextConfig = {
   // サーバの種類を晒さない
   poweredByHeader: false,
+  /* E2E のカバレッジ計測 (scripts/e2e/mission-coverage.mjs) のときだけ、元のソースを引けるようにする */
+  productionBrowserSourceMaps: process.env.E2E_COVERAGE === "1",
   /*
    * 出力先を差し替え可能にする (issue #111)。
    * デプロイ時は `.next-build` にビルドしてから、稼働中の `.next` と

@@ -27,6 +27,16 @@ type Feature = {
 
 const features: Feature[] = [
   {
+    icon: "game",
+    title: "ミッション",
+    en: "Missions",
+    desc: "おみせの おてつだいなど、えいごを きいて クリアしよう。",
+    href: "/missions",
+    bg: "bg-[#fdebd8]",
+    ink: "text-[#9a4a12]",
+    ring: "#f59a2e",
+  },
+  {
     icon: "cards",
     title: "フラッシュカード",
     en: "Flashcards",
@@ -199,10 +209,10 @@ export default async function Home() {
             )}
 
             <Link
-              href="/missions/otukai"
+              href="/missions"
               className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#f0d59a] bg-[#fff3d6] px-3 py-2 text-xs font-extrabold text-[#a85f08] transition hover:-translate-y-0.5 hover:border-[#e0b21c]"
             >
-              ミッション「おみせやさん」
+              ミッション
             </Link>
 
             <div className="flex items-center gap-3 rounded-2xl bg-[#fff8e1] px-3 py-2">

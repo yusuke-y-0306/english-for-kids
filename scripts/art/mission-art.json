@@ -1,0 +1,520 @@
+{
+  "style": "Soft watercolor children's picture book illustration, thin warm brown pencil outlines, gentle pastel colors, paper texture, exactly the same art style as the reference image. No text, no letters, no watermark.",
+  "images": {
+    "shop-bg": {
+      "width": 1536,
+      "height": 704,
+      "refs": [
+        "public/books/otukai/shelf.jpg",
+        "public/books/otukai/counter.jpg"
+      ],
+      "prompt": "Background scene inside a small grocery shop in the same style as the reference images: red and white striped awning across the whole top, wooden shelves on the left and center holding fruit, bread and jars, a window with blue sky on the right, a wide empty wooden counter across the bottom third. No cash register. No characters, no people, no animals."
+    },
+    "bear-happy": {
+      "width": 768,
+      "height": 1024,
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/buddy.png"
+      ],
+      "prompt": "Exactly the same character as the reference image: same face shape, same body proportions, same colors, same clothes, same size in frame, full body. Keep a plain flat solid cyan background, no shadow. Change only the expression and pose: joyful open smile with closed curved eyes, both paws raised high in celebration."
+    },
+    "bear-sad": {
+      "width": 768,
+      "height": 1024,
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/buddy.png"
+      ],
+      "prompt": "Exactly the same character as the reference image: same face shape, same body proportions, same colors, same clothes, same size in frame, full body. Keep a plain flat solid cyan background, no shadow. Change only the expression and pose: gentle worried encouraging look, slightly lowered eyebrows, small mouth, one paw on the cheek. Not crying."
+    },
+    "bunny-happy": {
+      "width": 768,
+      "height": 1024,
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/mom.png"
+      ],
+      "prompt": "Exactly the same character as the reference image: same face shape, same body proportions, same colors, same clothes, same size in frame, full body. Keep a plain flat solid cyan background, no shadow. Change only the expression and pose: delighted, closed curved happy eyes, open smiling mouth, one paw raised in joy."
+    },
+    "bunny-sad": {
+      "width": 768,
+      "height": 1024,
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/mom.png"
+      ],
+      "prompt": "Exactly the same character as the reference image: same face shape, same body proportions, same colors, same clothes, same size in frame, full body. Keep a plain flat solid cyan background, no shadow. Change only the expression and pose: puzzled, head slightly tilted, small mouth, one paw at the chin. Not crying."
+    },
+    "kitchen-bg": {
+      "width": 1536,
+      "height": 704,
+      "out": "public/missions/restaurant",
+      "refs": [
+        "public/books/otukai/shelf.jpg",
+        "public/books/otukai/counter.jpg"
+      ],
+      "prompt": "Background scene inside a cozy home kitchen in the same style as the reference images: wooden cupboards and shelves with jars and pans on the left, a window with blue sky and a small curtain on the right, tiled wall, a wide empty wooden kitchen table across the bottom third. No characters, no people, no animals, no food on the table."
+    },
+    "potato": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/restaurant",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "Two whole brown potatoes, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "carrot": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/restaurant",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "One whole orange carrot with green leaves, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "onion": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/restaurant",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "One whole golden-brown onion, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "meat": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/restaurant",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A piece of raw red meat, a thick steak with white fat edge, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "tomato": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/restaurant",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "One whole ripe red tomato with a green stem, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "egg": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/restaurant",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "Two whole cream-white eggs, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "pot": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/restaurant",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A large round red cooking pot with two handles, open with no lid, empty, seen slightly from above, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "curry": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/restaurant",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A plate of Japanese curry and rice with visible pieces of potato, carrot and meat, a spoon beside it, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face."
+    },
+    "burger-bg": {
+      "width": 1536,
+      "height": 704,
+      "out": "public/missions/hamburger",
+      "refs": [
+        "public/books/otukai/shelf.jpg",
+        "public/books/otukai/counter.jpg"
+      ],
+      "prompt": "Background scene of the order counter of a modern fast food hamburger restaurant, front view, in the same art style as the reference images: a row of large lit menu boards hanging above showing only small pictures of burgers, fries and drinks, behind the counter a bright kitchen with stainless steel fryers, a warming shelf and a drink dispenser machine, a wide empty service counter with a red front panel across the bottom third, two cash registers at the far left and far right ends, a few empty trays. No characters, no people, no animals. No logos, no brand names, no letters, no numbers anywhere."
+    },
+    "burger": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A simple plain hamburger: sesame bun and one brown meat patty only, no cheese, no vegetables, no plate, side view, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "burger-cheese": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "art-raw/burger.png"
+      ],
+      "prompt": "The same hamburger as in the reference image, same size and angle, but with a thick bright yellow cheese slice with corners hanging down over the sides added on top of the patty, very large and clearly visible, sticking out of the bun, same art style as the reference. Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "burger-tomato": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "art-raw/burger.png"
+      ],
+      "prompt": "The same hamburger as in the reference image, same size and angle, but with two thick bright red tomato slices added on top of the patty, very large and clearly visible, sticking out of the bun, same art style as the reference. Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "burger-egg": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "art-raw/burger.png"
+      ],
+      "prompt": "The same hamburger as in the reference image, same size and angle, but with a big fried egg with white edge and yellow yolk added on top of the patty, very large and clearly visible, sticking out of the bun, same art style as the reference. Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "fries": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A red paper carton full of golden french fries, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "nuggets": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "Five golden chicken nuggets in a small paper tray, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "salad": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A bowl of fresh green salad with lettuce, cucumber and small tomatoes, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "coffee": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A white cup of hot brown coffee on a saucer with a little steam, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "ice-cream": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/hamburger",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "An ice cream cone with one pink scoop and one white scoop, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "entrance-bg": {
+      "width": 1536,
+      "height": 704,
+      "out": "public/missions/odekake",
+      "refs": [
+        "public/books/otukai/shelf.jpg",
+        "public/books/otukai/counter.jpg"
+      ],
+      "prompt": "Background scene of the entrance hall inside a cozy home, in the same art style as the reference images: a wooden front door, a large window in the middle showing a snowy winter garden outside, coat hooks and a small wooden shelf, a warm rug and wooden floor across the bottom third. No characters, no people, no animals, no text."
+    },
+    "sun": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A big bright orange-yellow sun with rays, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "rain": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A grey rain cloud with many blue rain drops falling, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "snow": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A small light grey cloud with a few very big bold deep-blue six-pointed snowflakes falling below it, the snowflakes are much larger than raindrops and clearly visible, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "cloud": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "One fluffy white cloud with grey shading, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "coat": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A warm long red winter coat with buttons, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "hat": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A yellow knitted winter hat with a pompom, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "boots": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A pair of green rubber boots, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "shirt": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A blue short-sleeved collared shirt, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "skirt": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A purple pleated skirt, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "dress": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A pink one-piece dress, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "jacket": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A brown zip-up jacket, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "wear-coat": {
+      "width": 768,
+      "height": 1024,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/mom.png"
+      ],
+      "prompt": "Exactly the same rabbit character as the reference image: same face, same body proportions, same size in frame, full body, standing, front view, gentle smile. Keep a plain flat solid cyan background, no shadow. Change only the clothes: the rabbit now wears a warm long red winter coat with buttons."
+    },
+    "wear-hat": {
+      "width": 768,
+      "height": 1024,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "art-raw/wear-coat.png"
+      ],
+      "prompt": "Exactly the same rabbit character as the reference image: same face, same body proportions, same size in frame, full body, standing, front view, gentle smile. Keep a plain flat solid cyan background, no shadow. Keep the red coat. Add a yellow knitted winter hat with a pompom on the head, the long ears coming out of the hat."
+    },
+    "wear-boots": {
+      "width": 768,
+      "height": 1024,
+      "out": "public/missions/odekake",
+      "flatten": "#00e5ff",
+      "refs": [
+        "art-raw/wear-hat.png"
+      ],
+      "prompt": "Exactly the same rabbit character as the reference image: same face, same body proportions, same size in frame, full body, standing, front view, gentle smile. Keep a plain flat solid cyan background, no shadow. Keep the red coat and the yellow hat. Add green rubber boots on both feet."
+    },
+    "room-bg": {
+      "width": 1536,
+      "height": 704,
+      "out": "public/missions/tidy",
+      "refs": [
+        "public/books/otukai/shelf.jpg",
+        "public/books/otukai/counter.jpg"
+      ],
+      "prompt": "Background scene of a cozy child's bedroom in the same art style as the reference images: a window with curtains, pale wallpaper, a few framed drawings without text on the wall, a small empty wall shelf, a soft rug and wooden floor across the bottom third. No furniture in the middle, no toys on the floor, no characters, no people, no animals."
+    },
+    "book": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A closed thick red picture book, slightly angled, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "ball": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00ff00",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A round rubber ball with red, yellow and blue stripes, drawn in the same art style as the reference image (but do not draw apples). Strong saturated colors. Single centered object, large in frame, plain flat solid bright green background, no shadow, no face, no text."
+    },
+    "doll": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00ff00",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A cute cloth rag doll girl toy with a smiling face with two dot eyes, brown yarn hair and a red dress, sitting, drawn in the same art style as the reference image (but do not draw apples). Strong saturated colors. Single centered object, large in frame, perfectly uniform flat solid pure bright green #00ff00 studio backdrop with no paint texture, no floor line, no shadow, no text."
+    },
+    "shoes": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A pair of brown children's shoes, side by side, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "cup": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#ff00ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A deep blue drinking mug with one handle, drawn in the same art style as the reference image (but do not draw apples). Strong saturated colors. Single centered object, large in frame, plain flat solid bright magenta background, no shadow, no face, no text."
+    },
+    "pencil": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "One long yellow pencil, diagonal, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "robot": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A small toy robot made of grey and orange metal, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "kite": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00ff00",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A diamond-shaped kite with red and yellow panels and a red tail, drawn in the same art style as the reference image (but do not draw apples). Strong saturated colors. Single centered object, large in frame, plain flat solid bright green background, no shadow, no face, no text."
+    },
+    "desk": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A brown wooden school study desk seen from the front: a flat completely empty top, a column of three drawers with round red knobs on the right side, two legs on the left, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "table": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00e5ff",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A low round-cornered wooden table seen straight from the front: a flat completely empty top, two legs at the far sides and a large empty open space underneath, drawn in the same art style as the reference image (but do not draw apples). Single centered object, large in frame, plain flat solid cyan background, no shadow, no face, no text."
+    },
+    "bed": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00ff00",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "A child's bed seen straight from the side, with a red blanket and a cream pillow, raised high on tall wooden legs with a large empty open space underneath, drawn in the same art style as the reference image (but do not draw apples). Strong saturated colors. Single centered object, large in frame, plain flat solid bright green background, no shadow, no face, no text."
+    },
+    "box": {
+      "width": 768,
+      "height": 768,
+      "out": "public/missions/tidy",
+      "flatten": "#00ff00",
+      "refs": [
+        "public/books/otukai/items/apples.png"
+      ],
+      "prompt": "An open empty brown cardboard toy box with no lid, flaps folded down, seen from the front and slightly above, drawn in the same art style as the reference image (but do not draw apples). Strong saturated colors. Single centered object, large in frame, plain flat solid bright green background, no shadow, no face, no text."
+    }
+  }
+}

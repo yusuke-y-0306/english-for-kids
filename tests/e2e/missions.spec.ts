@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./mission-fixtures";
 
 /**
  * ミッション「おみせやさん」— issue #177
