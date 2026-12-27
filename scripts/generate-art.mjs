@@ -22,7 +22,7 @@ if (!account || !token) throw new Error("CLOUDFLARE_ACCOUNT_ID / CLOUDFLARE_API_
 const args = process.argv.slice(2);
 const force = args.includes("--force");
 const names = args.filter((a) => !a.startsWith("--"));
-const manifest = JSON.parse(await readFile("scripts/art/mission-art.json", "utf8"));
+const manifest = JSON.parse(await readFile(process.env.ART_MANIFEST ?? "scripts/art/mission-art.json", "utf8"));
 
 const today = new Date().toISOString().slice(0, 10);
 const ledger = existsSync(LEDGER) ? JSON.parse(await readFile(LEDGER, "utf8")) : {};

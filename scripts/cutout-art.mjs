@@ -9,7 +9,7 @@ import { mkdir, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 
-const { images } = JSON.parse(await readFile("scripts/art/mission-art.json", "utf8"));
+const { images } = JSON.parse(await readFile(process.env.ART_MANIFEST ?? "scripts/art/mission-art.json", "utf8"));
 const only = process.argv.slice(2);
 /** 背景の濃さ（0 = 原画のまま、1 = いちばん濃い） */
 const BG_DEPTH = 0.8;

@@ -1,0 +1,220 @@
+/*
+ * うごく ことばさがし の 見た目 — issue #172
+ * 画面ぜんたいが 海の中。ことばは 泡に 入り、生き物が はこぶ。下に ダイバーの クマと「きく」ボタン。
+ */
+.scene {
+  --ink: #3a2414;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
+  background: #0e6fc4 url("/quiz/sea/sea-wide.webp") center bottom / cover no-repeat;
+  color: var(--ink);
+  user-select: none;
+}
+
+@media (orientation: portrait) {
+  .scene {
+    background-image: url("/quiz/sea/sea-tall.webp");
+  }
+}
+
+/* ---- 上の 帯 ---- */
+.top,
+.bottom {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+}
+.top {
+  justify-content: space-between;
+}
+.pill,
+.speaker {
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 4px 0 rgb(58 36 20 / 35%);
+}
+.pill {
+  min-height: 46px;
+  padding: 6px 18px;
+  background: #fff;
+}
+.score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffe04a;
+  font-size: 1.3rem;
+}
+
+/* ---- 泡が およぐ ところ ---- */
+.field {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  margin: 6px 0;
+}
+.balloon {
+  --size: clamp(72px, min(17dvh, 25vw), 150px);
+  position: relative;
+  display: block;
+  border: 0;
+  border-radius: 40px;
+  padding: 0;
+  background: transparent;
+  touch-action: none;
+}
+.unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.bubble {
+  display: flex;
+  height: var(--size);
+  min-width: var(--size);
+  align-items: center;
+  justify-content: center;
+  padding: 0 22px;
+  background: url("/quiz/sea/bubble.webp") center / 100% 100% no-repeat;
+  font-size: clamp(28px, 4.6vmin, 40px) !important;
+  white-space: nowrap;
+}
+.creature {
+  position: relative;
+  width: calc(var(--size) * 0.96);
+  height: calc(var(--size) * 0.66);
+  margin-top: calc(var(--size) * -0.12);
+  object-fit: contain;
+  pointer-events: none;
+}
+/* 押した 手応え: 泡の まわりが 光る */
+.glow .bubble {
+  filter: drop-shadow(0 0 10px #ffe04a) drop-shadow(0 0 6px #ffe04a);
+}
+
+/* ---- 当てたとき: しぶきと、よろこぶ 生き物 ---- */
+.burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 230px;
+  max-width: none;
+  translate: -50% -60%;
+  pointer-events: none;
+  animation: burst 0.8s ease-out forwards;
+}
+.cheer {
+  animation: cheer 0.6s ease-in-out infinite alternate;
+}
+@keyframes burst {
+  from {
+    scale: 0.3;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    scale: 1.3;
+    opacity: 0;
+  }
+}
+@keyframes cheer {
+  to {
+    translate: 0 -22px;
+    scale: 1.25;
+  }
+}
+
+/* ---- 下の 帯 ---- */
+.bottom {
+  height: clamp(84px, 18dvh, 160px);
+  align-items: flex-end;
+}
+.bear {
+  height: 100%;
+  width: auto;
+}
+.say {
+  align-self: center;
+  min-width: 0;
+  padding: 8px 14px;
+  border: 3px solid var(--ink);
+  border-radius: 20px;
+  background: #fff;
+  font-size: clamp(0.85rem, 1.8vw, 1.15rem);
+  font-weight: 800;
+  line-height: 1.35;
+}
+.speaker {
+  align-self: center;
+  display: flex;
+  flex-shrink: 0;
+  min-height: 64px;
+  margin-left: auto;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 26px;
+  background: #ff8a1f;
+  color: #fff;
+  font-size: 1.15rem;
+}
+.speaker:active {
+  translate: 0 4px;
+  box-shadow: none;
+}
+.speaker:disabled {
+  opacity: 0.6;
+}
+
+@media (max-width: 500px) {
+  .say {
+    display: none;
+  }
+  .say[data-alert="true"] {
+    display: block;
+  }
+  .speaker {
+    padding: 8px 18px;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burst,
+  .cheer {
+    animation: none;
+  }
+}
+
+/* iPhone 横。高さが 足りないので、泡と 下の帯を 小さくして 重ならない 余裕を 作る */
+@media (max-height: 500px) {
+  .balloon {
+    --size: 64px;
+  }
+  .bubble {
+    padding: 0 14px;
+  }
+  .creature {
+    height: calc(var(--size) * 0.56);
+    margin-top: calc(var(--size) * -0.2);
+  }
+  .field {
+    margin: 0;
+  }
+  .bottom {
+    height: 72px;
+  }
+  .speaker {
+    min-height: 52px;
+  }
+}

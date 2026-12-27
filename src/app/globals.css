@@ -435,6 +435,123 @@
   animation: kids-bob 2.4s ease-in-out infinite;
 }
 
+/* ------------------------------------------------------------------ *
+ * うごく ことばさがし (#172)
+ * ことばの 個性は 色ではなく 動きで つける:
+ *   fw-hop    … ぴょんぴょん（はやめに 弾む）
+ *   fw-breathe… ふわふわ（ゆっくり ふくらんで しぼむ）
+ *   fw-sway   … ゆらゆら（左右に ゆれる）
+ * ------------------------------------------------------------------ */
+@keyframes floating-word-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-7px) scale(1.05);
+  }
+  62% {
+    transform: translateY(-2px) scale(1.02);
+  }
+}
+
+@keyframes floating-word-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.9;
+  }
+}
+
+@keyframes floating-word-sway {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+/* 押した 瞬間の 弾み / 外したときの やわらかい ゆれ */
+@keyframes floating-word-tap {
+  0% {
+    transform: scale(1);
+  }
+  38% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes floating-word-wiggle {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-6deg) scale(0.97);
+  }
+  75% {
+    transform: rotate(6deg) scale(0.97);
+  }
+}
+
+/* 当てたとき: 弾んで 消える（ミスの 色や 採点は 出さない） */
+@keyframes floating-word-pop {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  28% {
+    transform: scale(1.16) rotate(-3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.25) rotate(8deg);
+    opacity: 0;
+  }
+}
+
+.fw-hop {
+  animation: floating-word-hop 1.15s ease-in-out infinite;
+}
+.fw-breathe {
+  animation: floating-word-breathe 2.6s ease-in-out infinite;
+}
+.fw-sway {
+  animation: floating-word-sway 2.1s ease-in-out infinite;
+}
+.fw-tap {
+  animation: floating-word-tap 0.26s cubic-bezier(0.22, 1.4, 0.36, 1) both;
+}
+.fw-wiggle {
+  animation: floating-word-wiggle 0.34s ease-in-out both;
+}
+.fw-pop {
+  animation: floating-word-pop 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* 押せることが 見える 常時の枠に、光りを 足す */
+.fw-glow {
+  border-color: var(--color-primary);
+  box-shadow:
+    0 0 0 5px rgba(244, 128, 31, 0.32),
+    0 8px 18px rgba(122, 104, 87, 0.18);
+}
+.fw-found {
+  border-color: var(--color-success);
+  box-shadow:
+    0 0 0 5px rgba(53, 112, 38, 0.25),
+    0 8px 18px rgba(122, 104, 87, 0.18);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .anim-float,
   .anim-bob,
