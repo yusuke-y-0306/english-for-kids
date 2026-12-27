@@ -6,6 +6,7 @@ import { MuteToggle } from "@/components/audio/MuteToggle";
 import { SpeakButton } from "@/components/audio/SpeakButton";
 import { playWordAudio, stopWordAudio } from "@/lib/audio/play";
 import { newClientId } from "@/lib/client-id";
+import { sendProgress } from "@/lib/progress/client";
 import { categories, type Word } from "@/lib/words";
 
 /**
@@ -78,13 +79,13 @@ export default function SightWordsPanel() {
   function recordView(id: string) {
     if (recordedRef.current.has(id)) return;
     recordedRef.current.add(id);
-    void fetch("/api/progress/cards", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      keepalive: true,
-      body: JSON.stringify({ eventId: newClientId(), wordId: id }),
-    }).catch(() => {
-      recordedRef.current.delete(id);
+    /* 失敗したら印を戻す (次の 1 語で再挑戦できる) — #183 */
+    void sendProgress(
+      "/api/progress/cards",
+      { eventId: newClientId(), wordId: id },
+      { keepalive: true },
+    ).then((ok) => {
+      if (!ok) recordedRef.current.delete(id);
     });
   }
 

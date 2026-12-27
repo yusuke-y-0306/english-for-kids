@@ -6,6 +6,7 @@ import { MuteToggle } from "@/components/audio/MuteToggle";
 import { SpeakButton } from "@/components/audio/SpeakButton";
 import { Button, Chip } from "@/components/ui";
 import { newClientId } from "@/lib/client-id";
+import { sendProgress } from "@/lib/progress/client";
 /* #88: フォニックス (アルファベット / word family) は専用画面で練習するので
    カードの一覧には出さない。進捗の記録には載っている必要がある (`categories`) */
 import { playCategories as categories } from "@/lib/words";
@@ -38,14 +39,13 @@ export default function FlashcardsPage() {
     if (recordedRef.current.has(id)) return;
     recordedRef.current.add(id);
 
-    /* 失敗したら印を戻す (次のめくりで再挑戦できる)。遊びは止めない */
-    void fetch("/api/progress/cards", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      keepalive: true,
-      body: JSON.stringify({ eventId: newClientId(), wordId: id }),
-    }).catch(() => {
-      recordedRef.current.delete(id);
+    /* 失敗したら印を戻す (次のめくりで再挑戦できる)。遊びは止めない (#183) */
+    void sendProgress(
+      "/api/progress/cards",
+      { eventId: newClientId(), wordId: id },
+      { keepalive: true },
+    ).then((ok) => {
+      if (!ok) recordedRef.current.delete(id);
     });
   }
 

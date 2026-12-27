@@ -5,6 +5,7 @@ import Link from "next/link";
 import { MuteToggle } from "@/components/audio/MuteToggle";
 import { playWordAudio, stopWordAudio } from "@/lib/audio/play";
 import { newClientId } from "@/lib/client-id";
+import { sendProgress } from "@/lib/progress/client";
 import {
   PHONICS_ROUND_SIZE,
   familyChoices,
@@ -155,13 +156,12 @@ export default function PhonicsPanel() {
   function recordView(wordId: string) {
     if (recordedRef.current.has(wordId)) return;
     recordedRef.current.add(wordId);
-    void fetch("/api/progress/cards", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      keepalive: true,
-      body: JSON.stringify({ eventId: newClientId(), wordId }),
-    }).catch(() => {
-      recordedRef.current.delete(wordId);
+    void sendProgress(
+      "/api/progress/cards",
+      { eventId: newClientId(), wordId },
+      { keepalive: true },
+    ).then((ok) => {
+      if (!ok) recordedRef.current.delete(wordId);
     });
   }
 

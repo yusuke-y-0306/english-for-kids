@@ -8,6 +8,7 @@ import { FloatingWordSearch } from "@/components/quiz/FloatingWordSearch";
 import { playPraise, playWordAudio, stopWordAudio } from "@/lib/audio/play";
 import { useAudioMuted } from "@/lib/audio/use-audio-muted";
 import { newClientId } from "@/lib/client-id";
+import { sendProgress } from "@/lib/progress/client";
 import {
   isListeningTextVisible,
   subscribeListeningText,
@@ -311,20 +312,18 @@ export default function QuizPage() {
      * 送るのは「その時点までの回答」なので、途中の送信が失敗しても
      * 次の回答の送信に前の回答が載り、自然に追いつく。
      * ラウンド数は 8 問そろった送信でサーバが 1 回だけ数える。
+     * サーバが HTTP エラーを返しても失敗として扱い、数回やり直す (#183)。
      */
     const round = roundRef.current;
-    void fetch("/api/progress/quiz", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      keepalive: true,
-      body: JSON.stringify({
+    void sendProgress(
+      "/api/progress/quiz",
+      {
         roundId: round.id,
         level: level.id,
         results: round.results,
-      }),
-    }).catch(() => {
-      /* 通信できなくても プレイは続けられる */
-    });
+      },
+      { keepalive: true },
+    );
 
     if (choice === question.answer) {
       const nextStreak = streak + 1;

@@ -52,3 +52,41 @@ describe("カード画面の記録配線", () => {
     assert.match(source, /UUID_PATTERN/);
   });
 });
+
+/**
+ * HTTP エラーを失敗として扱う — issue #183
+ *
+ * 以前はどの画面も `void fetch(...).catch(...)` で送っていた。`fetch` は HTTP 500 /
+ * 401 では resolve するので `catch` が呼ばれず、記録が黙って消えていた。
+ * 送信は `sendProgress()` にまとめ、画面ごとに `fetch` を直接呼ばないことを固定する。
+ */
+const PROGRESS_SCREENS = [
+  "src/app/(protected)/flashcards/page.tsx",
+  "src/app/(protected)/phonics/PhonicsPanel.tsx",
+  "src/app/(protected)/sight-words/SightWordsPanel.tsx",
+  "src/app/(protected)/books/[id]/BookReader.tsx",
+  "src/app/(protected)/books/[id]/InteractiveBookReader.tsx",
+  "src/app/(protected)/books/[id]/TouchTalkReader.tsx",
+  "src/app/(protected)/quiz/page.tsx",
+];
+
+describe("進捗の送信は HTTP エラーも失敗として扱う (#183)", () => {
+  for (const file of PROGRESS_SCREENS) {
+    test(`${file} は sendProgress() で送る`, async () => {
+      const source = await readFile(file, "utf8");
+      assert.match(source, /sendProgress\(/, "共通の送信関数を使う");
+      assert.match(source, /from "@\/lib\/progress\/client"/);
+      assert.doesNotMatch(
+        source,
+        /void fetch\(\s*"\/api\/progress/,
+        "fetch を直接呼ばない (HTTP 500 でも catch が呼ばれない)",
+      );
+    });
+  }
+
+  test("sendProgress は res.ok を見て、5xx だけやり直す", async () => {
+    const source = await readFile("src/lib/progress/client.ts", "utf8");
+    assert.match(source, /if \(res\.ok\) return true/);
+    assert.match(source, /if \(!isRetryableStatus\(res\.status\)\) return false/);
+  });
+});

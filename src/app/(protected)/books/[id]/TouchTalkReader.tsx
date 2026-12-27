@@ -12,6 +12,7 @@ import {
   type TouchTalkBook,
   type TouchTalkObject,
 } from "@/lib/books/touch-talk";
+import { sendProgress } from "@/lib/progress/client";
 
 /**
  * タッチ＆トーク絵本のリーダー — issue #155 / #158
@@ -59,12 +60,9 @@ export default function TouchTalkReader({ book, alreadyRead }: Props) {
   useEffect(() => {
     if (!done || recorded.current) return;
     recorded.current = true;
-    void fetch("/api/progress/books", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ bookId: book.id }),
-    }).catch(() => {
-      /* 記録できなくても、読めた事実は消えない */
+    void sendProgress("/api/progress/books", { bookId: book.id }).then((ok) => {
+      /* 送れなかったら印を戻す (もう一度読めば再挑戦する) — #183 */
+      if (!ok) recorded.current = false;
     });
   }, [done, book.id]);
 
