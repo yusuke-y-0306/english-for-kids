@@ -1,0 +1,86 @@
+{
+  "style": "Bold flat cartoon style for young children: very thick dark clean outlines, bright saturated solid colors, simple big shapes, high contrast, glossy highlights.",
+  "images": {
+    "sea-wide": {
+      "width": 1536,
+      "height": 704,
+      "out": "public/quiz/sea",
+      "style": "Detailed children's animation background with depth: clean thin outlines, soft cel shading, rich vivid colors.",
+      "prompt": "Underwater sea scene for a children's game: bright turquoise water getting deeper blue toward the bottom, soft sun rays from the surface, colorful corals, seaweed and a few shells only along the bottom edge and the far left and right edges, a large calm open area of clear water in the middle. No fish, no animals, no bubbles in the middle, no text."
+    },
+    "sea-tall": {
+      "width": 704,
+      "height": 1536,
+      "out": "public/quiz/sea",
+      "style": "Detailed children's animation background with depth: clean thin outlines, soft cel shading, rich vivid colors.",
+      "prompt": "Underwater sea scene for a children's game: bright turquoise water getting deeper blue toward the bottom, soft sun rays from the surface, colorful corals, seaweed and a few shells only along the bottom edge and the far left and right edges, a large calm open area of clear water in the middle. No fish, no animals, no bubbles in the middle, no text."
+    },
+    "bubble": {
+      "width": 768,
+      "height": 768,
+      "out": "public/quiz/sea",
+      "prompt": "A big round glossy soap bubble seen from the front: perfectly circular, thick bright sky-blue rim, opaque very pale white-blue center that is completely empty and smooth, two white shine highlights near the upper left edge, single centered subject, large in frame. Plain perfectly uniform flat solid pure green #00ff00 backdrop, no floor, no shadow, no text."
+    },
+    "fish": {
+      "width": 768,
+      "height": 768,
+      "out": "public/quiz/sea",
+      "prompt": "A cute round orange clownfish with white stripes, big happy eyes, swimming sideways, single centered subject, large in frame. Plain perfectly uniform flat solid pure green #00ff00 backdrop, no floor, no shadow, no text."
+    },
+    "turtle": {
+      "width": 768,
+      "height": 768,
+      "out": "public/quiz/sea",
+      "prompt": "A cute green baby sea turtle with big happy eyes, swimming, single centered subject, large in frame. Plain perfectly uniform flat solid pure magenta #ff00ff backdrop, no floor, no shadow, no text."
+    },
+    "octopus": {
+      "width": 768,
+      "height": 768,
+      "out": "public/quiz/sea",
+      "prompt": "A cute pink-purple baby octopus with big happy eyes, waving its arms, single centered subject, large in frame. Plain perfectly uniform flat solid pure green #00ff00 backdrop, no floor, no shadow, no text."
+    },
+    "crab": {
+      "width": 768,
+      "height": 768,
+      "out": "public/quiz/sea",
+      "prompt": "A cute bright red crab with big happy eyes, claws raised, single centered subject, large in frame. Plain perfectly uniform flat solid pure green #00ff00 backdrop, no floor, no shadow, no text."
+    },
+    "puffer": {
+      "width": 768,
+      "height": 768,
+      "out": "public/quiz/sea",
+      "prompt": "A cute round yellow pufferfish with big happy eyes and tiny fins, single centered subject, large in frame. Plain perfectly uniform flat solid pure green #00ff00 backdrop, no floor, no shadow, no text."
+    },
+    "whale": {
+      "width": 768,
+      "height": 768,
+      "out": "public/quiz/sea",
+      "prompt": "A cute small blue baby whale with big happy eyes and a water spout, single centered subject, large in frame. Plain perfectly uniform flat solid pure magenta #ff00ff backdrop, no floor, no shadow, no text."
+    },
+    "splash": {
+      "width": 768,
+      "height": 768,
+      "out": "public/quiz/sea",
+      "prompt": "A cartoon pop burst effect: a ring of bright yellow and white sparkle stars and small water droplets flying outward, empty in the middle, single centered subject, large in frame. Plain perfectly uniform flat solid pure magenta #ff00ff backdrop, no floor, no shadow, no text."
+    },
+    "diver": {
+      "width": 768,
+      "height": 1024,
+      "out": "public/quiz/sea",
+      "prompt": "The same bear as the reference image wearing a red diving mask and snorkel and a yellow swim ring, waving, full body, single centered subject, large in frame. Plain perfectly uniform flat solid pure green #00ff00 backdrop, no floor, no shadow, no text.",
+      "refs": [
+        "public/missions/otukai/bear.webp"
+      ],
+      "flatten": "#00ff00"
+    },
+    "diver-happy": {
+      "width": 768,
+      "height": 1024,
+      "out": "public/quiz/sea",
+      "prompt": "The same diving bear as the reference image, identical design, cheering with both paws up, eyes closed in a big laughing smile, full body, single centered subject, large in frame. Plain perfectly uniform flat solid pure green #00ff00 backdrop, no floor, no shadow, no text.",
+      "refs": [
+        "art-raw/diver.png"
+      ]
+    }
+  }
+}

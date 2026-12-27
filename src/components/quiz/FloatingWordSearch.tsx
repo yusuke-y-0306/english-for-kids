@@ -49,6 +49,8 @@ import styles from "./floating.module.css";
  *
  * 物理・当たり判定の 計算は `src/lib/quiz/floating.ts` の 純関数。
  * ここは「DOM に 反映する」だけ。
+ *
+ * 見た目は 海の中: ことばは 泡に 入り、生き物が はこぶ。
  */
 
 type Round = { turn: number; question: QuizQuestion };
@@ -71,11 +73,10 @@ const NARROW_QUERY = "(max-width: 767px)";
 const WIDE_WORDS = 7;
 const NARROW_WORDS = 4;
 
-/** 風船の色。かざりで、正解とは 関係ない（濃い文字が 読める 明るさに そろえる） */
-const BALLOON_COLORS = ["#ff8fa8", "#ffd93d", "#8fe36b", "#ffab47", "#c9a7ff", "#5fe0d0", "#ff9f8a"];
-
-/** 当てたときに 飛びちる 星の 向き */
-const STAR_ANGLES = [0, 45, 90, 135, 180, 225, 270, 315];
+/** 海の 絵（scripts/art/sea-art.json で 作る） */
+const SEA = "/quiz/sea";
+/** 泡を はこぶ 生き物。かざりで、正解とは 関係ない */
+const CREATURES = ["fish", "turtle", "octopus", "crab", "puffer", "whale"];
 
 const PERSONALITY_CLASS: Record<Personality, string> = {
   bouncy: "fw-hop",
@@ -191,6 +192,11 @@ export function FloatingWordSearch({ onExit }: { onExit: () => void }) {
   const packetRef = useRef<Packet | null>(null);
 
   if (packetRef.current == null) packetRef.current = { id: newClientId(), results: [] };
+
+  /* --- 当てた瞬間に 出す 絵は、先に 読んでおく --- */
+  useEffect(() => {
+    for (const name of ["splash", "diver-happy"]) new window.Image().src = `${SEA}/${name}.webp`;
+  }, []);
 
   /* --- フォントが あとから 来たら 文字の 幅を 測り直す --- */
   useEffect(() => {
@@ -416,12 +422,6 @@ export function FloatingWordSearch({ onExit }: { onExit: () => void }) {
 
   return (
     <main className={styles.scene}>
-      <span aria-hidden className={styles.cloud} style={{ top: "14%", left: "8%" }} />
-      <span aria-hidden className={styles.cloud} style={{ top: "34%", right: "10%", scale: 0.8 }} />
-      <span aria-hidden className={styles.cloud} style={{ top: "60%", left: "38%", scale: 0.6 }} />
-      <span aria-hidden className={styles.hill} style={{ left: "-20%", width: "80%", background: "#7ed957" }} />
-      <span aria-hidden className={styles.hill} style={{ right: "-25%", width: "90%", background: "#59c23f" }} />
-
       <header className={styles.top}>
         <button type="button" onClick={onExit} className={styles.pill}>
           ← レベル
@@ -475,23 +475,25 @@ export function FloatingWordSearch({ onExit }: { onExit: () => void }) {
                   }
                 }}
                 className={`${styles.balloon} focus-visible:ring-4 focus-visible:ring-focus focus-visible:outline-none ${
-                  isFound ? "fw-found fw-pop" : ""
-                } ${isPressed && !isFound ? "fw-glow" : ""}`}
+                  isPressed && !isFound ? styles.glow : ""
+                }`}
               >
-                <span
-                  key={spanKey}
-                  className={`${styles.skin} font-display text-kid-title font-semibold ${motionClass}`}
-                  style={{ "--balloon": BALLOON_COLORS[(i + turn) % BALLOON_COLORS.length] } as CSSProperties}
-                >
-                  {item.label}
+                <span key={spanKey} className={`${styles.unit} ${motionClass}`}>
+                  <span className={`${styles.bubble} font-display text-kid-title font-semibold ${isFound ? "fw-pop" : ""}`}>
+                    {item.label}
+                  </span>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す */}
+                  <img
+                    src={`${SEA}/${CREATURES[(i + turn) % CREATURES.length]}.webp`}
+                    alt=""
+                    draggable={false}
+                    className={`${styles.creature} ${isFound ? styles.cheer : ""}`}
+                  />
                 </span>
               </button>
               {isFound && (
-                <span aria-hidden data-testid="floating-burst" className={styles.burst}>
-                  {STAR_ANGLES.map((angle) => (
-                    <span key={angle} className={styles.star} style={{ "--angle": `${angle}deg` } as CSSProperties} />
-                  ))}
-                </span>
+                // eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す
+                <img src={`${SEA}/splash.webp`} alt="" data-testid="floating-burst" className={styles.burst} />
               )}
             </div>
           );
@@ -501,7 +503,7 @@ export function FloatingWordSearch({ onExit }: { onExit: () => void }) {
       <div className={styles.bottom}>
         {/* eslint-disable-next-line @next/next/no-img-element -- 背景透明の絵をそのまま出す */}
         <img
-          src={`/missions/otukai/${phase === "correct" ? "bear-happy" : "bear"}.webp`}
+          src={`${SEA}/${phase === "correct" ? "diver-happy" : "diver"}.webp`}
           alt=""
           className={`${styles.bear} ${phase === "correct" ? "fw-tap" : ""}`}
         />

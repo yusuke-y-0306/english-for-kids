@@ -122,6 +122,18 @@ test.describe("うごく ことばさがし", () => {
           .map((node) => node.getAttribute("aria-label") ?? node.textContent),
       );
       expect(outside, `${viewport.width}x${viewport.height}`).toEqual([]);
+
+      /* ことば どうしが 重なると、下の ことばが 押せなくなる */
+      const overlaps = await page.getByTestId("floating-word").evaluateAll((nodes) => {
+        const rects = nodes.map((node) => [node.getAttribute("data-word"), node.getBoundingClientRect()] as const);
+        return rects.flatMap(([word, a], i) =>
+          rects
+            .slice(i + 1)
+            .filter(([, b]) => a.left < b.right - 2 && b.left < a.right - 2 && a.top < b.bottom - 2 && b.top < a.bottom - 2)
+            .map(([other]) => `${word}/${other}`),
+        );
+      });
+      expect(overlaps, `${viewport.width}x${viewport.height}`).toEqual([]);
     }
   });
 

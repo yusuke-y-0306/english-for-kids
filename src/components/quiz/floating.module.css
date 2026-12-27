@@ -1,6 +1,6 @@
 /*
  * うごく ことばさがし の 見た目 — issue #172
- * 画面ぜんたいが 空。ことばは 風船。下に クマと「きく」ボタン。
+ * 画面ぜんたいが 海の中。ことばは 泡に 入り、生き物が はこぶ。下に ダイバーの クマと「きく」ボタン。
  */
 .scene {
   --ink: #3a2414;
@@ -12,47 +12,15 @@
   overflow: hidden;
   padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right))
     max(8px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
-  background: linear-gradient(#53bdf5 0%, #9fdcfb 55%, #d9f3ff 100%);
+  background: #0e6fc4 url("/quiz/sea/sea-wide.webp") center bottom / cover no-repeat;
   color: var(--ink);
   user-select: none;
 }
 
-/* ---- 雲と丘 ---- */
-.cloud,
-.hill {
-  position: absolute;
-  pointer-events: none;
-}
-.cloud {
-  width: 150px;
-  height: 46px;
-  border-radius: 999px;
-  background: #fff;
-  opacity: 0.85;
-}
-.cloud::before,
-.cloud::after {
-  content: "";
-  position: absolute;
-  bottom: 14px;
-  border-radius: 50%;
-  background: inherit;
-}
-.cloud::before {
-  left: 22px;
-  width: 64px;
-  height: 64px;
-}
-.cloud::after {
-  right: 24px;
-  width: 46px;
-  height: 46px;
-}
-.hill {
-  bottom: -12dvh;
-  height: 28dvh;
-  border: 3px solid var(--ink);
-  border-radius: 50% 50% 0 0;
+@media (orientation: portrait) {
+  .scene {
+    background-image: url("/quiz/sea/sea-tall.webp");
+  }
 }
 
 /* ---- 上の 帯 ---- */
@@ -88,7 +56,7 @@
   font-size: 1.3rem;
 }
 
-/* ---- 風船が とぶ ところ ---- */
+/* ---- 泡が およぐ ところ ---- */
 .field {
   position: relative;
   min-height: 0;
@@ -96,80 +64,74 @@
   margin: 6px 0;
 }
 .balloon {
+  --size: clamp(72px, min(17dvh, 25vw), 150px);
   position: relative;
   display: block;
-  border-radius: 50%;
   border: 0;
+  border-radius: 40px;
   padding: 0;
   background: transparent;
   touch-action: none;
 }
-.skin {
-  position: relative;
+.unit {
   display: flex;
-  height: clamp(66px, 16dvh, 132px);
-  min-width: clamp(112px, 15vw, 184px);
+  flex-direction: column;
+  align-items: center;
+}
+.bubble {
+  display: flex;
+  height: var(--size);
+  min-width: var(--size);
   align-items: center;
   justify-content: center;
-  padding: 0 28px;
-  font-size: clamp(28px, 5vmin, 44px) !important;
-  border: 3px solid var(--ink);
-  border-radius: 50%;
-  background: var(--balloon);
-  box-shadow:
-    inset -10px -12px 0 rgb(0 0 0 / 10%),
-    0 8px 14px rgb(20 70 110 / 25%);
+  padding: 0 22px;
+  background: url("/quiz/sea/bubble.webp") center / 100% 100% no-repeat;
+  font-size: clamp(28px, 4.6vmin, 40px) !important;
   white-space: nowrap;
 }
-/* 光の 反射 */
-.skin::before {
-  content: "";
-  position: absolute;
-  top: 12%;
-  left: 14%;
-  width: 18%;
-  height: 24%;
-  border-radius: 50%;
-  background: rgb(255 255 255 / 75%);
-  rotate: 35deg;
+.creature {
+  position: relative;
+  width: calc(var(--size) * 0.96);
+  height: calc(var(--size) * 0.66);
+  margin-top: calc(var(--size) * -0.12);
+  object-fit: contain;
+  pointer-events: none;
 }
-/* ひも */
-.skin::after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  width: 3px;
-  height: 26px;
-  background: var(--ink);
-  opacity: 0.55;
-  rotate: 8deg;
-  transform-origin: top;
+/* 押した 手応え: 泡の まわりが 光る */
+.glow .bubble {
+  filter: drop-shadow(0 0 10px #ffe04a) drop-shadow(0 0 6px #ffe04a);
 }
 
-/* ---- 当てたときの 星 ---- */
+/* ---- 当てたとき: しぶきと、よろこぶ 生き物 ---- */
 .burst {
   position: absolute;
   top: 50%;
   left: 50%;
+  width: 230px;
+  max-width: none;
+  translate: -50% -60%;
   pointer-events: none;
+  animation: burst 0.8s ease-out forwards;
 }
-.star {
-  position: absolute;
-  width: 34px;
-  height: 34px;
-  margin: -17px;
-  background: #ffd21f;
-  clip-path: polygon(50% 0, 63% 35%, 100% 38%, 71% 61%, 81% 98%, 50% 77%, 19% 98%, 29% 61%, 0 38%, 37% 35%);
-  animation: fly 0.8s ease-out forwards;
+.cheer {
+  animation: cheer 0.6s ease-in-out infinite alternate;
 }
-@keyframes fly {
+@keyframes burst {
   from {
-    transform: rotate(var(--angle)) translateY(0) scale(0.4);
+    scale: 0.3;
+  }
+  70% {
+    opacity: 1;
   }
   to {
-    transform: rotate(var(--angle)) translateY(-120px) scale(1.2);
+    scale: 1.3;
     opacity: 0;
+  }
+}
+@keyframes cheer {
+  to {
+    translate: 0 -22px;
+    scale: 1.25;
   }
 }
 
@@ -228,7 +190,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .star {
-    display: none;
+  .burst,
+  .cheer {
+    animation: none;
   }
 }
