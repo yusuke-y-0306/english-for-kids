@@ -155,7 +155,7 @@ function placeOne(
   bounds: Bounds,
   placed: readonly Rect[],
   rng: Rng,
-): { x: number; y: number } {
+): { x: number; y: number } | null {
   const maxX = Math.max(0, bounds.width - width);
   const maxY = Math.max(0, bounds.height - height);
 
@@ -178,13 +178,16 @@ function placeOne(
       }
     }
   }
-  return { x: 0, y: 0 };
+  return null;
 }
+
+/** 置き直す 回数の 上限 */
+const LAYOUT_ATTEMPTS = 40;
 
 /**
  * 単語の 初期配置と 初速を シードから 決める。
  *
- * - 重ならない（重なりを見つけられなければ グリッド走査で必ず置く）
+ * - 重ならない（空きが 無ければ 全体を 置き直し、最後は ます目に 並べる）
  * - 個性は 3 つを 順番に配る（偏らない）。開始位置はシードでずらす
  *   （画面側が 表示順に合わせて 個性を渡すこともできる）
  * - 速さは 個性ごとの 範囲で 120〜250px/s
@@ -196,40 +199,60 @@ export function initialBodies(
   personalities?: readonly Personality[],
 ): FloatingBody[] {
   const offset = Math.floor(rng() * PERSONALITIES.length);
-  const placed: Rect[] = [];
-  const bodies: FloatingBody[] = [];
-
-  inputs.forEach((input, i) => {
-    const personality =
-      personalities?.[i] ?? PERSONALITIES[(i + offset) % PERSONALITIES.length];
-    const { x, y } = placeOne(input.width, input.height, bounds, placed, rng);
-    placed.push({ x, y, width: input.width, height: input.height });
-
-    const angle = rng() * Math.PI * 2;
-    const range = SPEED_RANGE[personality];
-    const speed = range.min + rng() * (range.max - range.min);
-
-    const floaty = personality === "floaty";
-    const pauseEvery = floaty ? 2.2 + rng() * 2.6 : 0;
-    const pauseLength = floaty ? 0.4 + rng() * 0.5 : 0;
-    const pauseIn = floaty ? pauseEvery * (0.35 + rng() * 0.6) : 0;
-
-    bodies.push({
-      id: input.id,
-      x,
-      y,
-      width: input.width,
-      height: input.height,
-      personality,
-      vx: Math.cos(angle) * speed,
-      vy: Math.sin(angle) * speed,
-      pauseFor: 0,
-      pauseIn,
-      pauseEvery,
-      pauseLength,
-      phase: rng() * Math.PI * 2,
-    });
+  /*
+   * 1 語ずつ 置くと、先に 置いた 語の せいで 空きが 足りなくなることが ある。
+   * そのときは 最初から 置き直し、最後の 回は ます目に 並べる。
+   */
+  const cellWidth = Math.max(...inputs.map((input) => input.width));
+  const cellHeight = Math.max(...inputs.map((input) => input.height));
+  const columns = Math.max(1, Math.floor(bounds.width / cellWidth));
+  const cellOf = (input: FloatingWordInput, i: number) => ({
+    x: Math.min((i % columns) * cellWidth, Math.max(0, bounds.width - input.width)),
+    y: Math.min(Math.floor(i / columns) * cellHeight, Math.max(0, bounds.height - input.height)),
   });
+
+  let bodies: FloatingBody[] = [];
+  for (let attempt = 0; attempt <= LAYOUT_ATTEMPTS && bodies.length < inputs.length; attempt++) {
+    const placed: Rect[] = [];
+    bodies = [];
+
+    for (const [i, input] of inputs.entries()) {
+      const personality =
+        personalities?.[i] ?? PERSONALITIES[(i + offset) % PERSONALITIES.length];
+      const position =
+        attempt < LAYOUT_ATTEMPTS
+          ? placeOne(input.width, input.height, bounds, placed, rng)
+          : cellOf(input, i);
+      if (!position) break;
+      const { x, y } = position;
+      placed.push({ x, y, width: input.width, height: input.height });
+  
+      const angle = rng() * Math.PI * 2;
+      const range = SPEED_RANGE[personality];
+      const speed = range.min + rng() * (range.max - range.min);
+  
+      const floaty = personality === "floaty";
+      const pauseEvery = floaty ? 2.2 + rng() * 2.6 : 0;
+      const pauseLength = floaty ? 0.4 + rng() * 0.5 : 0;
+      const pauseIn = floaty ? pauseEvery * (0.35 + rng() * 0.6) : 0;
+  
+      bodies.push({
+        id: input.id,
+        x,
+        y,
+        width: input.width,
+        height: input.height,
+        personality,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        pauseFor: 0,
+        pauseIn,
+        pauseEvery,
+        pauseLength,
+        phase: rng() * Math.PI * 2,
+      });
+    }
+  }
 
   return bodies;
 }

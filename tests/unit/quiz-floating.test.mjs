@@ -547,3 +547,21 @@ describe("うごく ことばさがしの 出題 (#172)", () => {
     }
   });
 });
+
+describe("混み合う 画面の 初期配置", () => {
+  const overlapping = (bodies) => bodies.some((a, i) => bodies.slice(i + 1).some((b) => overlaps(a, b)));
+
+  test("iPhone 横の 大きさで、何問 進んでも 重ならない", () => {
+    const inputs = [100, 118, 82, 154, 136, 118, 100].map((width, i) => ({ id: String(i), width, height: 93 }));
+    for (let turn = 0; turn < 300; turn++) {
+      const bodies = initialBodies(inputs, { width: 824, height: 244 }, createRng(hashSeed(`crowded:${turn}`)));
+      assert.equal(overlapping(bodies), false, `turn ${turn}`);
+    }
+  });
+
+  test("乱数で 空きが 見つからないほど 詰まっていても、ます目に 並ぶ", () => {
+    const inputs = Array.from({ length: 6 }, (_, i) => ({ id: String(i), width: 100, height: 60 }));
+    const bodies = initialBodies(inputs, { width: 300, height: 120 }, createRng(1));
+    assert.equal(overlapping(bodies), false);
+  });
+});

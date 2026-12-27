@@ -195,3 +195,26 @@
     animation: none;
   }
 }
+
+/* iPhone 横。高さが 足りないので、泡と 下の帯を 小さくして 重ならない 余裕を 作る */
+@media (max-height: 500px) {
+  .balloon {
+    --size: 64px;
+  }
+  .bubble {
+    padding: 0 14px;
+  }
+  .creature {
+    height: calc(var(--size) * 0.56);
+    margin-top: calc(var(--size) * -0.2);
+  }
+  .field {
+    margin: 0;
+  }
+  .bottom {
+    height: 72px;
+  }
+  .speaker {
+    min-height: 52px;
+  }
+}

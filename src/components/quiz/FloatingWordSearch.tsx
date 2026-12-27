@@ -9,7 +9,6 @@ import {
   useState,
   useSyncExternalStore,
   type PointerEvent as ReactPointerEvent,
-  type CSSProperties,
 } from "react";
 
 import { MuteToggle } from "@/components/audio/MuteToggle";
