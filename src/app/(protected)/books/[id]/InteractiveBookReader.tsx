@@ -9,6 +9,7 @@ import { playBookPage, stopBookPlayback } from "@/lib/audio/book-playback";
 import { isMuted, subscribeMuted } from "@/lib/audio/settings";
 import { useAudioMuted } from "@/lib/audio/use-audio-muted";
 import type { InteractiveBook } from "@/lib/books/interactive";
+import { sendProgress } from "@/lib/progress/client";
 
 /**
  * 分岐絵本のリーダー — issue #91
@@ -52,12 +53,9 @@ export default function InteractiveBookReader({ book, alreadyRead }: Props) {
   useEffect(() => {
     if (!finished || recorded.current) return;
     recorded.current = true;
-    void fetch("/api/progress/books", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ bookId: book.id }),
-    }).catch(() => {
-      /* 記録できなくても、読めた事実は消えない */
+    void sendProgress("/api/progress/books", { bookId: book.id }).then((ok) => {
+      /* 送れなかったら印を戻す (はじめから読めば再挑戦する) — #183 */
+      if (!ok) recorded.current = false;
     });
   }, [finished, book.id]);
 
