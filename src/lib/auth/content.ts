@@ -1,5 +1,7 @@
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { withUserLock } from "../store/lock";
+import { writeFileAtomic } from "./atomic-write";
 import { contentDir } from "./config";
 
 /**
@@ -46,24 +48,27 @@ export async function getUserContent(userId: string): Promise<UserContent> {
 async function saveContent(content: UserContent): Promise<void> {
   const file = fileFor(content.userId);
   await mkdir(path.dirname(file), { recursive: true, mode: 0o700 });
-  const tmp = `${file}.${process.pid}.${Date.now()}.tmp`;
-  await writeFile(tmp, `${JSON.stringify(content, null, 2)}\n`, {
-    encoding: "utf8",
-    mode: 0o600,
-  });
-  await rename(tmp, file);
+  /* tmp + rename。Windows の EPERM はやり直し、失敗したら .tmp を消す (#182) */
+  await writeFileAtomic(file, `${JSON.stringify(content, null, 2)}\n`);
 }
 
-/** ログイン時に来訪を記録する */
+/**
+ * ログイン時に来訪を記録する
+ *
+ * 読み → 書き の間に進捗の保存 (#4) が入ると、後から書いたほうで上書きされて
+ * 取りこぼす。進捗・発音と同じユーザー単位のロックを通す (#182)。
+ */
 export async function recordVisit(userId: string): Promise<UserContent> {
-  const content = await getUserContent(userId);
-  const next: UserContent = {
-    ...content,
-    visits: content.visits + 1,
-    lastSeenAt: new Date().toISOString(),
-  };
-  await saveContent(next);
-  return next;
+  return withUserLock(userId, async () => {
+    const content = await getUserContent(userId);
+    const next: UserContent = {
+      ...content,
+      visits: content.visits + 1,
+      lastSeenAt: new Date().toISOString(),
+    };
+    await saveContent(next);
+    return next;
+  });
 }
 
 /** 学習状態を部分更新する */

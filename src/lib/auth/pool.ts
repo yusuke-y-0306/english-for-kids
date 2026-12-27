@@ -1,5 +1,6 @@
-import { chmod, mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { writeFileAtomic } from "./atomic-write";
 import { findAvatar } from "./avatars";
 import { masterKey, usersFile } from "./config";
 import {
@@ -154,11 +155,8 @@ async function writePool(pool: UserPool): Promise<void> {
   const file = usersFile();
   await mkdir(path.dirname(file), { recursive: true, mode: 0o700 });
   const next: UserPool = { ...pool, version: 1, updatedAt: new Date().toISOString() };
-  const tmp = `${file}.${process.pid}.${Date.now()}.tmp`;
-  await writeFile(tmp, `${JSON.stringify(next, null, 2)}\n`, { encoding: "utf8", mode: 0o600 });
-  await chmod(tmp, 0o600);
-  await rename(tmp, file);
-  await chmod(file, 0o600);
+  /* tmp + rename。Windows の EPERM はやり直し、失敗したら .tmp を消す (#182) */
+  await writeFileAtomic(file, `${JSON.stringify(next, null, 2)}\n`, { finalMode: 0o600 });
 }
 
 /** プロセス内の書き込みを直列化する (同時リクエストでの取りこぼし防止) */
