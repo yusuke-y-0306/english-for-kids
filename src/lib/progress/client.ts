@@ -9,7 +9,8 @@
  * ここに 1 つにまとめて、
  *  - `res.ok` でない応答も失敗として扱う
  *  - 一時的な失敗 (5xx / 429 / 通信断) は短い間隔で数回やり直す
- *  - 認証エラー (401) やリクエストの誤り (4xx) はやり直しても成功しないので 1 回でやめる
+ *  - 認証エラー (401) やリクエストの誤り (400 / 403 / 404 など) はやり直しても成功しないので 1 回でやめる
+ *    (4xx のうち 408 / 425 / 429 は時間をおけば通るのでやり直す)
  *
  * 各 API は `eventId` / `answerId` / `bookId` で冪等なので、やり直しても二重に数えない
  * (`store.ts` の `duplicate`)。本文は送信のたびに作り直さず、最初に 1 回だけ
@@ -32,9 +33,15 @@ export type SendProgressOptions = {
   retryDelayMs?: number;
 };
 
-/** やり直せば成功する見込みがある応答か。401 / 403 / 400 は何度送っても同じ */
+/**
+ * やり直せば成功する見込みがある応答か。401 / 403 / 400 は何度送っても同じ。
+ *
+ * 4xx は「要求を理解したうえで断られた」ので原則やり直さないが、
+ * 408 (Request Timeout) / 425 (Too Early) / 429 (Too Many Requests) は
+ * 時間をおけば通る種類なので 5xx と同じ扱いにする。
+ */
 export function isRetryableStatus(status: number): boolean {
-  return status === 429 || status >= 500;
+  return status === 408 || status === 425 || status === 429 || status >= 500;
 }
 
 function defaultSleep(ms: number): Promise<void> {

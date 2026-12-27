@@ -146,6 +146,21 @@ describe("sendProgress — HTTP エラーを失敗として扱う (#183)", () =>
     }
   });
 
+  test("4xx でも 408 / 425 はやり直す (時間をおけば通る種類)", async () => {
+    for (const status of [408, 425]) {
+      assert.equal(isRetryableStatus(status), true, `${status} はやり直す`);
+      const { fetchImpl, calls } = fakeFetch([errorResponse(status), okResponse]);
+      const { sleep } = waits();
+      const ok = await sendProgress(
+        "/api/progress/cards",
+        { eventId: "e-408", wordId: "cat-a" },
+        { fetchImpl, sleep, retryDelayMs: 1 },
+      );
+      assert.equal(ok, true, `${status} のあと成功すれば成功`);
+      assert.equal(calls.length, 2, `${status} はやり直す`);
+    }
+  });
+
   test("通信できなかったとき (fetch が reject) もやり直す", async () => {
     const { fetchImpl, calls } = fakeFetch([new Error("network"), okResponse]);
     const { sleep } = waits();
