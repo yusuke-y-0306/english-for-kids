@@ -33,6 +33,10 @@
 - `data/` は **リポジトリに含めない**（`.gitignore` 済み）。デプロイで消えないよう、
   `deploy.yml` は `git reset --hard` + `.next` 削除だけで、`data/` には触らない
 - 読み書きは必ず `getUserContent()` / `updateUserContent()` 経由（tmp + rename のアトミック更新）
+- その tmp + rename は `src/lib/auth/atomic-write.ts` の `writeFileAtomic()` に 1 つだけ置く（#182）。
+  Windows は読み手がファイルを開いていると `rename` を EPERM で拒否するので、
+  EPERM / EACCES / EBUSY は短い間隔で数回やり直し、駄目なら `.tmp` を消してから投げる。
+  同じ理由で `users.json` の保存（`pool.ts`）も同じ関数を通る
 
 ## 日付は JST
 
